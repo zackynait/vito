@@ -62,7 +62,7 @@
 							</thead>
 							<tbody>
 								<c:forEach var="documento" varStatus="status" items="${documenti}">
-									<tr class="${documento.isSimplified eq 'Y' ? 'bg-warning' : ''}">
+									<tr>
 										<td class="text-center">
 											<input type="checkbox" name="documentoEnti[${status.index}].keyDocumento" value="${documento.key}" ${documento.key eq attribute.documentoEnti[status.index].keyDocumento ? "checked" : (attribute.flagPoasSemplificato and documento.isSimplified eq 'Y' ? "checked" : "")} />
 										</td>
@@ -70,9 +70,6 @@
 											<span data-toggle="tooltip" title="${documento.descrizione}">
 												${fn:length(documento.descrizione) gt 60 ? fn:substring(documento.descrizione, 0, 60).concat('...') : documento.descrizione}
 											</span>
-											<c:if test="${documento.isSimplified eq 'Y'}">
-												<span class="badge badge-warning pull-right">POAS SEMPLIFICATO</span>
-											</c:if>
 										</td>
 										<td><c:out value="${documento.formato.descrizione}" /></td>
 										<td class="text-nowrap"><c:out value="${documento.tipologiaDocumento.descrizione}" /></td>
