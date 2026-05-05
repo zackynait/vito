@@ -86,7 +86,7 @@ public class Documento implements Serializable {
 	@Formula(value=DocumentoSql.SQL_QUERY_NUMERO_OCCORRENZE_PIANI_ORGANIZZATIVI)
 	private Long numeroOccorrenzePianiOrganizzativi;
 	
-	@Column(name="DOCUMENTO_IS_SEMPL", insertable=true, updatable=true)
+	@Column(name="IS_SIMPLIFIED", insertable=true, updatable=true)
 	private String isSimplified;
 
 	public String getKey() {
