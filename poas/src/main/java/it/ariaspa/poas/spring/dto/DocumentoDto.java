@@ -25,6 +25,7 @@ public class DocumentoDto implements Serializable {
 	private String utenteInserimento;
 	private DocumentoProceduraDto documentoProcedura;
 	private Long numeroOccorrenzePianiOrganizzativi;
+	private String isSimplified;
 	
 	public String getKey() {
 		return key;
@@ -176,5 +177,13 @@ public class DocumentoDto implements Serializable {
 	
 	public void setNumeroOccorrenzePianiOrganizzativi(Long numeroOccorrenzePianiOrganizzativi) {
 		this.numeroOccorrenzePianiOrganizzativi = numeroOccorrenzePianiOrganizzativi;
+	}
+	
+	public String getIsSimplified() {
+		return isSimplified;
+	}
+	
+	public void setIsSimplified(String isSimplified) {
+		this.isSimplified = isSimplified;
 	}
 }

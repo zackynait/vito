@@ -86,6 +86,9 @@ public class Documento implements Serializable {
 	@Formula(value=DocumentoSql.SQL_QUERY_NUMERO_OCCORRENZE_PIANI_ORGANIZZATIVI)
 	private Long numeroOccorrenzePianiOrganizzativi;
 	
+	@Column(name="IS_SIMPLIFIED", insertable=true, updatable=true)
+	private String isSimplified;
+
 	public String getKey() {
 		return key;
 	}
@@ -236,5 +239,13 @@ public class Documento implements Serializable {
 	
 	public void setNumeroOccorrenzePianiOrganizzativi(Long numeroOccorrenzePianiOrganizzativi) {
 		this.numeroOccorrenzePianiOrganizzativi = numeroOccorrenzePianiOrganizzativi;
+	}
+	
+	public String getIsSimplified() {
+		return isSimplified;
+	}
+	
+	public void setIsSimplified(String isSimplified) {
+		this.isSimplified = isSimplified;
 	}
 }
