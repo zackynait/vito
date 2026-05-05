@@ -97,6 +97,13 @@
 									<th>Data Fine Protocollazione</th>
 									<td><c:out value="${attribute.dataFineProtocollazione}" /></td>
 								</tr>
+								<tr>
+									<th>POAS semplificato</th>
+									<td>
+										<c:if test="${attribute.flagPoasSemplificato}">Si</c:if>
+										<c:if test="${not attribute.flagPoasSemplificato}">No</c:if>
+									</td>
+								</tr>
 							</tbody>
 						</table>
 					</div>
