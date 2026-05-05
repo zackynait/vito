@@ -120,6 +120,16 @@
 								<form:errors path="flagObbligatorio" cssClass="text-error" />
 							</div>
 						</div>
+						<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+							<div class="form-group">
+								<label for="isSimplified">necessario per il POAS Semplificato?&nbsp;</label>
+								<form:select path="isSimplified" cssClass="form-control" cssErrorClass="form-control input-error">
+									<form:option value="Y">Si</form:option>
+									<form:option value="N">No</form:option>
+								</form:select>
+								<form:errors path="isSimplified" cssClass="text-error" />
+							</div>
+						</div>
 					</div>
 					<div class="row">
 						<div class="col-xs-12 col-sm-12 col-md-1 col-lg-1">

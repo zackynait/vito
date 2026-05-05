@@ -25,6 +25,7 @@ public class DocumentoAttribute implements Serializable {
 	private String ordine;
 	private String dataInizioValidita;
 	private String dataFineValidita;
+	private String isSimplified;
 	
 	public String getDescrizioneFilter() {
 		return descrizioneFilter;
@@ -144,5 +145,13 @@ public class DocumentoAttribute implements Serializable {
 	
 	public void setDataFineValidita(String dataFineValidita) {
 		this.dataFineValidita = dataFineValidita;
+	}
+	
+	public String getIsSimplified() {
+		return isSimplified;
+	}
+	
+	public void setIsSimplified(String isSimplified) {
+		this.isSimplified = isSimplified;
 	}
 }
