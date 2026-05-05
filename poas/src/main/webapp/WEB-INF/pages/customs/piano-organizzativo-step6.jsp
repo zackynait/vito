@@ -25,6 +25,7 @@
 	<form:hidden path="dataFineValidita" />
 	<form:hidden path="dataInizioProtocollazione" />
 	<form:hidden path="dataFineProtocollazione" />
+	<form:hidden path="flagPoasSemplificato" />
 	<c:forEach var="documentoEnte" varStatus="status" items="${attribute.documentoEnti}">
 		<c:if test='${not empty documentoEnte.keyDocumento}'>
 			<form:hidden path="documentoEnti[${status.index}].keyDocumento" value="${documentoEnte.keyDocumento}" />
@@ -44,6 +45,7 @@
 	<form:hidden path="dataFineValidita" />
 	<form:hidden path="dataInizioProtocollazione" />
 	<form:hidden path="dataFineProtocollazione" />
+	<form:hidden path="flagPoasSemplificato" />
 	
 	<div class="row">
 		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">

@@ -42,7 +42,28 @@
 					</div>
 				</div>
 			</div>
-			
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<div class="panel panel-default">
+						<div class="panel-heading">
+							<strong>Opzioni Aggiuntive</strong>
+						</div>
+						<div class="panel-body">
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+									<div class="checkbox">
+										<label>
+											<form:checkbox path="flagPoasSemplificato" />
+											&nbsp;&nbsp;Abilita POAS Semplificato
+										</label>
+									</div>
+									<form:errors path="flagPoasSemplificato" cssClass="text-error" />
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 			<div id="well-buttons" class="well well-transparent well-sm">
 				<a href="${pageContext.request.contextPath}${SpringConstants.REQUEST_MAPPING_PIANI_ORGANIZZATIVI}${SpringConstants.REQUEST_MAPPING_PAGING_LOAD}" class="btn btn-default btn-lg" role="button">Indietro</a>
 				<span class="pull-right">

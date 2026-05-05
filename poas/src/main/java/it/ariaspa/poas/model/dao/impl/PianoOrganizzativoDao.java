@@ -173,6 +173,8 @@ public class PianoOrganizzativoDao extends GenericDao implements IPianoOrganizza
 				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATETIME, new Timestamp(System.currentTimeMillis()))
 				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_USERNAME, username);
 
+			logger.info("[LOG CONFERMA PIANO ORGANIZZATIVO] Parametri procedura controllo - Key POAS: " + keyPianoOrganizzativo + ", Codice Processo: " + codiceProcesso + ", Username: " + username + ", Timestamp: " + new Timestamp(System.currentTimeMillis()));
+
 			Long result = simpleJdbcCall.executeObject(Long.class, sqlParameterSource);
 			logger.info("La procedura di controllo ha restituito il codice: " + result);
 
@@ -186,6 +188,8 @@ public class PianoOrganizzativoDao extends GenericDao implements IPianoOrganizza
 	@Override
 	public void changeStatusPianiOrganizzativi(String keyPianoOrganizzativo, String keyStato, String username) throws ApplicationException, DaoException {
 		try {
+			logger.info("[LOG CONFERMA PIANO ORGANIZZATIVO] Inizio cambio stato - Key Piano: " + keyPianoOrganizzativo + ", Nuovo Stato: " + keyStato + ", Username: " + username);
+			
 			Session session = sessionFactory.getCurrentSession();
 
 			CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
@@ -205,8 +209,10 @@ public class PianoOrganizzativoDao extends GenericDao implements IPianoOrganizza
 			);
 
 			session.createQuery(criteriaUpdate).executeUpdate();
-	        session.flush();
-	        session.clear();
+		    session.flush();
+		    session.clear();
+		    
+		    logger.info("[LOG CONFERMA PIANO ORGANIZZATIVO] Cambio stato completato - Key Piano: " + keyPianoOrganizzativo + ", Nuovo Stato: " + keyStato);
 		} catch (Exception exception) {
 			logger.error(ExceptionUtils.getStackTrace(exception));
 			throw new DaoException(exception.getMessage(), exception.getCause());

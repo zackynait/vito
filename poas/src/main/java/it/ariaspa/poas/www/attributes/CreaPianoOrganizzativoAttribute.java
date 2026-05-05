@@ -8,6 +8,7 @@ public class CreaPianoOrganizzativoAttribute implements Serializable {
 	private static final long serialVersionUID = -6869619267032608492L;
 
 	private Integer scelta;
+	private Boolean flagPoasSemplificato = false;
 	private String periodoDa;
 	private String periodoA;
 	private String keyTempo;
@@ -79,6 +80,14 @@ public class CreaPianoOrganizzativoAttribute implements Serializable {
 	
 	public void setDataFineProtocollazione(String dataFineProtocollazione) {
 		this.dataFineProtocollazione = dataFineProtocollazione;
+	}
+	
+	public Boolean getFlagPoasSemplificato() {
+		return flagPoasSemplificato;
+	}
+	
+	public void setFlagPoasSemplificato(Boolean flagPoasSemplificato) {
+		this.flagPoasSemplificato = flagPoasSemplificato;
 	}
 	
 	public DocumentoEnteDto[] getDocumentoEnti() {

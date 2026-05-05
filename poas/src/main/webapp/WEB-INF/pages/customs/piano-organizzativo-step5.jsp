@@ -25,6 +25,7 @@
 	<form:hidden path="dataFineValidita" />
 	<form:hidden path="dataInizioProtocollazione" />
 	<form:hidden path="dataFineProtocollazione" />
+	<form:hidden path="flagPoasSemplificato" />
 </form:form>
 
 <form:form id="nextForm" action="${pageContext.request.contextPath}${SpringConstants.REQUEST_MAPPING_PIANI_ORGANIZZATIVI_NUOVI}${SpringConstants.REQUEST_MAPPING_STEP}/${step+1}" method="post" role="form" modelAttribute="attribute">
@@ -36,6 +37,7 @@
 	<form:hidden path="dataFineValidita" />
 	<form:hidden path="dataInizioProtocollazione" />
 	<form:hidden path="dataFineProtocollazione" />
+	<form:hidden path="flagPoasSemplificato" />
 	
 	<div class="row">
 		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">

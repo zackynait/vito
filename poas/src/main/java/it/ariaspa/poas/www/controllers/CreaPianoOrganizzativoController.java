@@ -110,6 +110,9 @@ public class CreaPianoOrganizzativoController {
 			String dataInizioProtocollazione = attribute.getDataInizioProtocollazione();
 			String dataFineProtocollazione = attribute.getDataFineProtocollazione();
 			DocumentoEnteDto[] documentoEnti = attribute.getDocumentoEnti();
+			Boolean flagPoasSemplificato = attribute.getFlagPoasSemplificato();
+			
+			logger.info("[LOG CREAZIONE PIANO] POAS Semplificato flaggato: " + (flagPoasSemplificato != null ? flagPoasSemplificato : "false") + " - Step: " + step + " - Scelta: " + scelta);
 			
 			Set<TempoDto> tempiDto = new LinkedHashSet<>();
 			Set<DocumentoDto> documentiDto = new LinkedHashSet<>();

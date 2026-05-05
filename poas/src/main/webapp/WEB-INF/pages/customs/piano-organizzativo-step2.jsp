@@ -18,10 +18,12 @@
 
 <form:form id="previousForm" action="#" method="post" role="form" modelAttribute="attribute">
 	<form:hidden path="scelta" />
+	<form:hidden path="flagPoasSemplificato" />
 </form:form>
 
 <form:form id="nextForm" action="${pageContext.request.contextPath}${SpringConstants.REQUEST_MAPPING_PIANI_ORGANIZZATIVI_NUOVI}${SpringConstants.REQUEST_MAPPING_STEP}/${attribute.scelta eq 1 ? step+1 : step+2}" method="post" role="form" modelAttribute="attribute">
 	<form:hidden path="scelta" />
+	<form:hidden path="flagPoasSemplificato" />
 	
 	<div class="row">
 		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">

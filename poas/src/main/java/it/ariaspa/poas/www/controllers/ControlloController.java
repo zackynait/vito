@@ -158,7 +158,11 @@ public class ControlloController {
 			UtenteViewDto utenteViewDto = (UtenteViewDto) authentication.getPrincipal();
 			
 			String codiceProcesso = UUID.randomUUID().toString();
+			logger.info("[LOG CONFERMA PIANO ORGANIZZATIVO] Inizio controllo - Key Piano: " + keyPianoOrganizzativo + ", Codice Processo: " + codiceProcesso + ", Utente: " + utenteViewDto.getUsername());
+			
 			Long result = pianoOrganizzativoService.controlPianoOrganizzativo(keyPianoOrganizzativo, codiceProcesso, utenteViewDto.getUsername());
+			
+			logger.info("[LOG CONFERMA PIANO ORGANIZZATIVO] Risultato controllo: " + result + " per Key Piano: " + keyPianoOrganizzativo + ", Codice Processo: " + codiceProcesso);
 
 			if (result.compareTo(Long.valueOf(0)) >= 0) {
 				model.addAttribute(AttributeConstants.ATTRIBUTE_MESSAGE, messageSource.getMessage(PropertyConstants.PROPERTY_MESSAGE_INFO_VERIFY_PIANO_ORGANIZZATIVO, null, null));
