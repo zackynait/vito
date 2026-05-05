@@ -89,7 +89,6 @@
 										<td><c:out value="${attribute.dataFineValidita}" /></td>
 									</tr>
 								</c:if>
-								<c:if test="${not attribute.flagPoasSemplificato}">
 								<tr>
 									<th>Data Inizio Protocollazione</th>
 									<td><c:out value="${attribute.dataInizioProtocollazione}" /></td>
@@ -98,7 +97,6 @@
 									<th>Data Fine Protocollazione</th>
 									<td><c:out value="${attribute.dataFineProtocollazione}" /></td>
 								</tr>
-								</c:if>
 								<tr>
 									<th>POAS semplificato</th>
 									<td>
