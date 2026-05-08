@@ -13,22 +13,25 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 
+import org.hibernate.Session;
+
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
 
 import it.ariaspa.poas.app.exceptions.ApplicationException;
 import it.ariaspa.poas.app.exceptions.DaoException;
+import it.ariaspa.poas.app.generals.constants.ConfigConstants;
 import it.ariaspa.poas.app.generals.constants.GenericConstants;
 import it.ariaspa.poas.app.generals.constants.PropertyConstants;
 import it.ariaspa.poas.model.dao.IUnitaOrganizzativaViewDao;
 import it.ariaspa.poas.model.entities.UnitaOrganizzativaView;
 import it.ariaspa.poas.model.generals.fields.AzioneField;
 import it.ariaspa.poas.model.generals.fields.CategoriaField;
+import it.ariaspa.poas.model.generals.fields.ConfigField;
 import it.ariaspa.poas.model.generals.fields.PianoOrganizzativoField;
 import it.ariaspa.poas.model.generals.fields.TipologiaStrutturaField;
 import it.ariaspa.poas.model.generals.fields.UnitaOrganizzativaViewField;
@@ -105,6 +108,17 @@ public class UnitaOrganizzativaViewDao extends GenericDao implements IUnitaOrgan
 				predicates.add(criteriaBuilder.lessThanOrEqualTo(criteriaBuilder.function("TRUNC", Date.class, criteriaBuilder.coalesce(root_UnitaOrganizzativaView.get(UnitaOrganizzativaViewField.FIELD_DATA_MODIFICA), root_UnitaOrganizzativaView.get(UnitaOrganizzativaViewField.FIELD_DATA_INSERIMENTO))), DateUtils.parseDate(dataModificaAFilter, GenericConstants.FORMAT_DATE_DEFAULT)));
 			predicates.add(criteriaBuilder.equal(root_UnitaOrganizzativaView.get(UnitaOrganizzativaViewField.FIELD_CATEGORIA).get(CategoriaField.FIELD_KEY), keyCategoria));
 			predicates.add(criteriaBuilder.equal(root_UnitaOrganizzativaView.get(UnitaOrganizzativaViewField.FIELD_PIANO_ORGANIZZATIVO).get(PianoOrganizzativoField.FIELD_KEY), keyPianoOrganizzativo));
+
+			// Filtro per POAS semplificato: esclude strutture complesse (SC) e articolazioni (ART)
+			// Escludi strutture complesse e articolazioni se il POAS è semplificato
+			Predicate excludeComplexStructures = criteriaBuilder.not(
+				criteriaBuilder.or(
+					criteriaBuilder.equal(root_UnitaOrganizzativaView.get(UnitaOrganizzativaViewField.FIELD_TIPOLOGIA_STRUTTURA).get(TipologiaStrutturaField.FIELD_CONFIG).get(ConfigField.FIELD_CODICE), ConfigConstants.CONFIG_CODICE_TIPO_STRUTTURA_COMPLESSA),
+					criteriaBuilder.equal(root_UnitaOrganizzativaView.get(UnitaOrganizzativaViewField.FIELD_TIPOLOGIA_STRUTTURA).get(TipologiaStrutturaField.FIELD_CONFIG).get(ConfigField.FIELD_CODICE), ConfigConstants.CONFIG_CODICE_TIPO_STRUTTURA_ARTICOLAZIONI)
+				)
+			);
+
+			predicates.add(excludeComplexStructures);
 
 			criteriaQuery.where(criteriaBuilder.and(predicates.toArray(new Predicate[predicates.size()])));
 			criteriaQuery.orderBy(
