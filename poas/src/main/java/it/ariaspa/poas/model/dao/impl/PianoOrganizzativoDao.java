@@ -272,27 +272,9 @@ public class PianoOrganizzativoDao extends GenericDao implements IPianoOrganizza
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_FINE_VALIDITA, OracleTypes.VARCHAR),
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_INIZIO_PROTOCOLLAZIONE, OracleTypes.VARCHAR),
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_FINE_PROTOCOLLAZIONE, OracleTypes.VARCHAR),
-					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_IS_SEMPLIFICATO, OracleTypes.VARCHAR),
+					new SqlParameter("PARAM_IS_SEMPLIFICATO", OracleTypes.VARCHAR),
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DOCUMENTI_ENTI, Types.ARRAY, ModelConstants.TYPE_DOCUMENTI_ENTI),
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_UUID, OracleTypes.VARCHAR),
-					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_USERNAME, OracleTypes.VARCHAR),
-					new SqlOutParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_RESULT_VALUE, OracleTypes.BIGINT)
-				)
-				.withoutProcedureColumnMetaDataAccess();
-
-			MapSqlParameterSource sqlParameterSource = new MapSqlParameterSource();
-			sqlParameterSource
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_SCELTA, scelta)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_PERIODO_DA, periodoDa)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_PERIODO_A, periodoA)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_TEMPO_KEY, keyTempo)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_INIZIO_VALIDITA, dataInizioValidita)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_FINE_VALIDITA, dataFineValidita)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_INIZIO_PROTOCOLLAZIONE, dataInizioProtocollazione)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_FINE_PROTOCOLLAZIONE, dataFineProtocollazione)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_IS_SEMPLIFICATO, isSimplified)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DOCUMENTI_ENTI, new AbstractSqlTypeValue() {
-				
                 @Override
                 protected Object createTypeValue(Connection connection, int sqlType, String typeName) throws SQLException {
                     OracleConnection oracleConnection = connection.unwrap(OracleConnection.class);
@@ -325,7 +307,6 @@ public class PianoOrganizzativoDao extends GenericDao implements IPianoOrganizza
 
         Long result = simpleJdbcCall.executeObject(Long.class, sqlParameterSource);
         logger.info("La procedura di creazione nuovo piano organizzativo ha restituito il codice: " + result);
-		return result;
 		} catch (Exception exception) {
 			logger.error(ExceptionUtils.getStackTrace(exception));
 			throw new DaoException(exception.getMessage(), exception.getCause());
