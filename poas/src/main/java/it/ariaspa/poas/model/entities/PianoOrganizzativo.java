@@ -87,6 +87,9 @@ public class PianoOrganizzativo implements Serializable {
 	@Column(name="POAS_USER_INS", insertable=true, updatable=false)
 	private String utenteInserimento;
 	
+	@Column(name="POAS_IS_SEMPLIFICATO", insertable=true, updatable=true)
+	private String isSimplified;
+	
 	@OneToMany(fetch=FetchType.LAZY, cascade=CascadeType.ALL, mappedBy=PianoOrganizzativoDocumentoField.FIELD_PIANO_ORGANIZZATIVO, orphanRemoval=true)
 	@SortComparator(value=PianoOrganizzativoDocumentoComparator.class)
 	private Set<PianoOrganizzativoDocumento> pianoOrganizzativoDocumenti = new LinkedHashSet<>();
@@ -248,5 +251,13 @@ public class PianoOrganizzativo implements Serializable {
 	
 	public void setUltimaProtocollazione(PianoOrganizzativoProtocollo ultimaProtocollazione) {
 		this.ultimaProtocollazione = ultimaProtocollazione;
+	}
+	
+	public String getIsSimplified() {
+		return isSimplified;
+	}
+	
+	public void setIsSimplified(String isSimplified) {
+		this.isSimplified = isSimplified;
 	}
 }

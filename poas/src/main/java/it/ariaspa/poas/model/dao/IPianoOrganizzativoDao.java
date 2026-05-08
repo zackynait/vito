@@ -16,7 +16,7 @@ public interface IPianoOrganizzativoDao {
 	public Long controlPianoOrganizzativo(String keyPianoOrganizzativo, String codiceProcesso, String username) throws ApplicationException, DaoException;
 	public void changeStatusPianiOrganizzativi(String keyPianoOrganizzativo, String keyStato, String username) throws ApplicationException, DaoException;
 	public void changeStatusPianiOrganizzativi(String keyPianoOrganizzativo, String keyStato, String dataApprovazione, String codiceProcessoDelibera, String numeroDelibera, String username) throws ApplicationException, DaoException;
-	public Long insert(Integer scelta, Integer periodoDa, Integer periodoA, String keyTempo, String dataInizioValidita, String dataFineValidita, String dataInizioProtocollazione, String dataFineProtocollazione, Multimap<String, String> mapDocumentoEnte, String codiceProcesso, String username) throws ApplicationException, DaoException;
+	public Long insert(Integer scelta, Integer periodoDa, Integer periodoA, String keyTempo, String dataInizioValidita, String dataFineValidita, String dataInizioProtocollazione, String dataFineProtocollazione, String isSimplified, Multimap<String, String> mapDocumentoEnte, String codiceProcesso, String username) throws ApplicationException, DaoException;
 	public void modify(PianoOrganizzativo pianoOrganizzativo) throws ApplicationException, DaoException;
 	public void delete(PianoOrganizzativo pianoOrganizzativo) throws ApplicationException, DaoException;
 }

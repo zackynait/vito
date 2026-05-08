@@ -258,7 +258,7 @@ public class PianoOrganizzativoDao extends GenericDao implements IPianoOrganizza
 	}
 
 	@Override
-	public Long insert(Integer scelta, Integer periodoDa, Integer periodoA, String keyTempo, String dataInizioValidita, String dataFineValidita, String dataInizioProtocollazione, String dataFineProtocollazione, Multimap<String, String> mapDocumentoEnte, String codiceProcesso, String username) throws ApplicationException, DaoException {
+	public Long insert(Integer scelta, Integer periodoDa, Integer periodoA, String keyTempo, String dataInizioValidita, String dataFineValidita, String dataInizioProtocollazione, String dataFineProtocollazione, String isSimplified, Multimap<String, String> mapDocumentoEnte, String codiceProcesso, String username) throws ApplicationException, DaoException {
 		try {
 			SimpleJdbcCall simpleJdbcCall = new SimpleJdbcCall(dataSource);
 			simpleJdbcCall
@@ -272,58 +272,41 @@ public class PianoOrganizzativoDao extends GenericDao implements IPianoOrganizza
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_FINE_VALIDITA, OracleTypes.VARCHAR),
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_INIZIO_PROTOCOLLAZIONE, OracleTypes.VARCHAR),
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_FINE_PROTOCOLLAZIONE, OracleTypes.VARCHAR),
+					new SqlParameter("PARAM_IS_SEMPLIFICATO", OracleTypes.VARCHAR),
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DOCUMENTI_ENTI, Types.ARRAY, ModelConstants.TYPE_DOCUMENTI_ENTI),
 					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_UUID, OracleTypes.VARCHAR),
-					new SqlParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_USERNAME, OracleTypes.VARCHAR),
-					new SqlOutParameter(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_RESULT_VALUE, OracleTypes.BIGINT)
-				)
-				.withoutProcedureColumnMetaDataAccess();
+                @Override
+                protected Object createTypeValue(Connection connection, int sqlType, String typeName) throws SQLException {
+                    OracleConnection oracleConnection = connection.unwrap(OracleConnection.class);
 
-			MapSqlParameterSource sqlParameterSource = new MapSqlParameterSource();
-			sqlParameterSource
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_SCELTA, scelta)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_PERIODO_DA, periodoDa)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_PERIODO_A, periodoA)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_TEMPO_KEY, keyTempo)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_INIZIO_VALIDITA, dataInizioValidita)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_FINE_VALIDITA, dataFineValidita)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_INIZIO_PROTOCOLLAZIONE, dataInizioProtocollazione)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DATA_FINE_PROTOCOLLAZIONE, dataFineProtocollazione)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_DOCUMENTI_ENTI, new AbstractSqlTypeValue() {
-					@Override
-					protected Object createTypeValue(Connection connection, int sqlType, String typeName) throws SQLException {
-						OracleConnection oracleConnection = connection.unwrap(OracleConnection.class);
+                    List<Struct> listDocumentoEnte = new ArrayList<>();
+                    CollectionUtils.forAllDo(mapDocumentoEnte.entries(), new Closure() {
+                        @Override
+                        public void execute(Object input) {
+                            Map.Entry<?, ?> documentoEnte = (Map.Entry<?, ?>) input;
 
-						List<Struct> listDocumentoEnte = new ArrayList<>();
-						CollectionUtils.forAllDo(mapDocumentoEnte.entries(), new Closure() {
-							@Override
-							public void execute(Object input) {
-								Map.Entry<?, ?> documentoEnte = (Map.Entry<?, ?>) input;
+                            String keyDocumento = (String) documentoEnte.getKey();
+                            String keyEnte = (String) documentoEnte.getValue();
 
-								String keyDocumento = (String) documentoEnte.getKey();
-								String keyEnte = (String) documentoEnte.getValue();
+                            try {
+                                listDocumentoEnte.add(oracleConnection.createStruct(ModelConstants.TYPE_DOCUMENTO_ENTE, new Object[] {keyDocumento, keyEnte}));
+                            } catch (Exception exception) {
+                                logger.warn("Non è stato possibile aggiungere il documento " + keyDocumento + " e l'ente " + keyEnte);
+                            }
+                        }
+                    });
 
-								try {
-									listDocumentoEnte.add(oracleConnection.createStruct(ModelConstants.TYPE_DOCUMENTO_ENTE, new Object[] {keyDocumento, keyEnte}));
-								} catch (Exception exception) {
-									logger.warn("Non è stato possibile aggiungere il documento " + keyDocumento + " e l'ente " + keyEnte);
-								}
-							}
-						});
+                    Object[] arrayDocumentoEnte = new Object[mapDocumentoEnte.size()];
+                    listDocumentoEnte.toArray(arrayDocumentoEnte);
 
-						Object[] arrayDocumentoEnte = new Object[mapDocumentoEnte.size()];
-						listDocumentoEnte.toArray(arrayDocumentoEnte);
+                    return oracleConnection.createOracleArray(ModelConstants.TYPE_DOCUMENTI_ENTI, arrayDocumentoEnte);
+                }
+            })
+            .addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_UUID, codiceProcesso)
+            .addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_USERNAME, username);
 
-						return oracleConnection.createOracleArray(ModelConstants.TYPE_DOCUMENTI_ENTI, arrayDocumentoEnte);
-					}
-				})
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_UUID, codiceProcesso)
-				.addValue(it.ariaspa.poas.model.generals.procedures.parameters.PianoOrganizzativoParameter.PROCEDURE_PARAMETER_USERNAME, username);
-
-			Long result = simpleJdbcCall.executeObject(Long.class, sqlParameterSource);
-			logger.info("La procedura di creazione nuovo piano organizzativo ha restituito il codice: " + result);
-
-			return result;
+        Long result = simpleJdbcCall.executeObject(Long.class, sqlParameterSource);
+        logger.info("La procedura di creazione nuovo piano organizzativo ha restituito il codice: " + result);
 		} catch (Exception exception) {
 			logger.error(ExceptionUtils.getStackTrace(exception));
 			throw new DaoException(exception.getMessage(), exception.getCause());

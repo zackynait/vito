@@ -196,7 +196,7 @@ public class PianoOrganizzativoService implements IPianoOrganizzativoService {
 	}
 	
 	@Override
-	public Long insert(Integer scelta, Integer periodoDa, Integer periodoA, String keyTempo, String dataInizioValidita, String dataFineValidita, String dataInizioProtocollazione, String dataFineProtocollazione, List<DocumentoEnteDto> documentoEnti, String codiceProcesso, String username) throws ApplicationException, ServiceException, DaoException {
+	public Long insert(Integer scelta, Integer periodoDa, Integer periodoA, String keyTempo, String dataInizioValidita, String dataFineValidita, String dataInizioProtocollazione, String dataFineProtocollazione, String isSimplified, List<DocumentoEnteDto> documentoEnti, String codiceProcesso, String username) throws ApplicationException, ServiceException, DaoException {
 		try {
 			Multimap<String, String> mapDocumentoEnte = ArrayListMultimap.create();
 			
@@ -214,7 +214,7 @@ public class PianoOrganizzativoService implements IPianoOrganizzativoService {
 				}
 			}
 			
-			return pianoOrganizzativoDao.insert(scelta, periodoDa, periodoA, keyTempo, dataInizioValidita, dataFineValidita, dataInizioProtocollazione, dataFineProtocollazione, mapDocumentoEnte, codiceProcesso, username);
+			return pianoOrganizzativoDao.insert(scelta, periodoDa, periodoA, keyTempo, dataInizioValidita, dataFineValidita, dataInizioProtocollazione, dataFineProtocollazione, isSimplified, mapDocumentoEnte, codiceProcesso, username);
 		} catch (ApplicationException exception) {
 			throw exception;
 		} catch (DaoException exception) {
