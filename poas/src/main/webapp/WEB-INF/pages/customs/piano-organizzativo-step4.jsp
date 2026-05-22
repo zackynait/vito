@@ -69,8 +69,13 @@
 						<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
 							<label class="control-label" for="dataInizioProtocollazione">Data Inizio Protocollazione:&nbsp;<strong class="text-danger">(*)</strong></label>
 							<div class="input-group date">
-								<form:input path="dataInizioProtocollazione" autocomplete="off" cssClass="form-control" cssErrorClass="form-control input-error" />
-								<div class="input-group-addon">
+								<c:if test="${attribute.flagPoasSemplificato}">
+									<form:input path="dataInizioProtocollazione" disabled="true" autocomplete="off" cssClass="form-control" cssErrorClass="form-control input-error" />
+								</c:if>
+								<c:if test="${not attribute.flagPoasSemplificato}">
+									<form:input path="dataInizioProtocollazione" autocomplete="off" cssClass="form-control" cssErrorClass="form-control input-error" />
+								</c:if>							
+									<div class="input-group-addon">
 									<span class="fas fa-calendar-alt"></span>
 								</div>
 							</div>

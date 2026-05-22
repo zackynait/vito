@@ -113,7 +113,11 @@ public class CreaPianoOrganizzativoController {
 			Boolean flagPoasSemplificato = attribute.getFlagPoasSemplificato();
 			
 			logger.info("[LOG CREAZIONE PIANO] POAS Semplificato flaggato: " + (flagPoasSemplificato != null ? flagPoasSemplificato : "false") + " - Step: " + step + " - Scelta: " + scelta);
-			
+						// Se POAS semplificato è attivo, salta lo step 4 (date di protocollazione)
+			if (flagPoasSemplificato != null && flagPoasSemplificato && step.compareTo(Integer.valueOf(4)) == 0 && !hasError) {
+				logger.info("[LOG CREAZIONE PIANO] POAS Semplificato attivo: salto step 4 (date di protocollazione)");
+				return step(authentication, attribute, bindingResult, model, step + 1, false);
+			}
 			Set<TempoDto> tempiDto = new LinkedHashSet<>();
 			Set<DocumentoDto> documentiDto = new LinkedHashSet<>();
 			Set<EnteDto> entiDto = new LinkedHashSet<>();
