@@ -41,7 +41,7 @@
 					<c:forEach items="${ATTRIBUTE_GLOBAL_PIANI_ORGANIZZATIVI}" var="pianoOrganizzativo">
 						<option value="${pianoOrganizzativo.key}" ${pianoOrganizzativo.key eq ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.key ? "selected" : ""}>
 							Periodo: ${pianoOrganizzativo.tempo.descrizione} - 
-							Versione: ${pianoOrganizzativo.versione.descrizione} - 
+							Versione: ${pianoOrganizzativo.versione.descrizione}<c:if test="${pianoOrganizzativo.isSimplified eq 'Y'}">_S</c:if> - 
 							Stato: ${pianoOrganizzativo.stato.descrizione}
 						</option>
 					</c:forEach>
@@ -68,7 +68,7 @@
 				</tr>
 				<tr>
 					<td>Periodo:&nbsp;<strong><c:out value="${ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.tempo.descrizione}" /></strong></td>
-					<td>Versione:&nbsp;<strong><c:out value="${ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.versione.descrizione}" /></strong></td>
+					<td>Versione:&nbsp;<strong><c:out value="${ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.versione.descrizione}" /><c:if test="${ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.isSimplified eq 'Y'}">_S</c:if></strong></td>
 					<td>
 						<c:choose>
 							<c:when test="${fn:contains(ConfigConstants.CONFIG_STATI_APPROVATI, ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.stato.config.codice)}">

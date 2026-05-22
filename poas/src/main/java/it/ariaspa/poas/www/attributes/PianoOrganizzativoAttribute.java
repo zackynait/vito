@@ -46,6 +46,7 @@ public class PianoOrganizzativoAttribute implements Serializable {
 	private String utenteModifica;
 	private Timestamp dataInserimento;
 	private String utenteInserimento;	
+	private String isSimplified;	
 	private Collection<PianoOrganizzativoDocumentoDto> pianoOrganizzativoDocumenti = new ArrayList<>();
 	private PianoOrganizzativoProtocolloDto ultimaProtocollazione;
 	
@@ -248,4 +249,13 @@ public class PianoOrganizzativoAttribute implements Serializable {
 	public void setUltimaProtocollazione(PianoOrganizzativoProtocolloDto ultimaProtocollazione) {
 		this.ultimaProtocollazione = ultimaProtocollazione;
 	}
+
+	public String getIsSimplified() {
+	return isSimplified;
+	}
+
+	public void setIsSimplified(String isSimplified) {
+		this.isSimplified = isSimplified;
+	}
+
 }

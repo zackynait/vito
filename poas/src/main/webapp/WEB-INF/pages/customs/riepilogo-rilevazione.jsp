@@ -41,7 +41,7 @@
 					<c:forEach items="${ATTRIBUTE_GLOBAL_RILEVAZIONI}" var="rilevazionePianoOrganizzativo">
 						<option value="${rilevazionePianoOrganizzativo.key}" ${rilevazionePianoOrganizzativo.key eq ATTRIBUTE_CURRENT_RILEVAZIONE.key ? "selected" : ""}>
 							Periodo: ${rilevazionePianoOrganizzativo.pianoOrganizzativo.tempo.descrizione} - 
-							Versione: ${rilevazionePianoOrganizzativo.pianoOrganizzativo.versione.descrizione} - 
+							Versione: ${rilevazionePianoOrganizzativo.pianoOrganizzativo.versione.descrizione}<c:if test="${rilevazionePianoOrganizzativo.pianoOrganizzativo.isSimplified eq 'Y'}">_S</c:if> - 
 							Stato: ${rilevazionePianoOrganizzativo.pianoOrganizzativo.stato.descrizione} - 
 							Data Rilevazione: ${rilevazionePianoOrganizzativo.rilevazione.dataRilevazione}
 						</option>
@@ -69,7 +69,7 @@
 				</tr>
 				<tr>
 					<td>Periodo:&nbsp;<strong><c:out value="${ATTRIBUTE_CURRENT_RILEVAZIONE.pianoOrganizzativo.tempo.descrizione}" /></strong></td>
-					<td>Versione:&nbsp;<strong><c:out value="${ATTRIBUTE_CURRENT_RILEVAZIONE.pianoOrganizzativo.versione.descrizione}" /></strong></td>
+					<td>Versione:&nbsp;<strong><c:out value="${ATTRIBUTE_CURRENT_RILEVAZIONE.pianoOrganizzativo.versione.descrizione}" /><c:if test="${ATTRIBUTE_CURRENT_RILEVAZIONE.pianoOrganizzativo.isSimplified eq 'Y'}">_S</c:if></strong></td>
 					<td colspan="2">
 						<c:choose>
 							<c:when test="${fn:contains(ConfigConstants.CONFIG_STATI_APPROVATI, ATTRIBUTE_CURRENT_RILEVAZIONE.pianoOrganizzativo.stato.config.codice)}">

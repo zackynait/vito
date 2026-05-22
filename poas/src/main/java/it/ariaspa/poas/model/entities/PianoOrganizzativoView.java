@@ -95,6 +95,9 @@ public class PianoOrganizzativoView implements Serializable {
 	@Column(name="POAS_USER_INS")
 	private String utenteInserimento;
 	
+	@Column(name="POAS_IS_SEMPLIFICATO")
+	private String isSimplified;
+
 	@OneToOne(optional=true, fetch=FetchType.LAZY)
 	@JoinColumnsOrFormulas({
 		@JoinColumnOrFormula(column=@JoinColumn(name="POAS_KEY", referencedColumnName="PP_POAS_KEY", insertable=false, updatable=false)),
@@ -283,4 +286,11 @@ public class PianoOrganizzativoView implements Serializable {
 	public int hashCode() {
 		return Objects.hash(this.key);
 	}
+	public String getIsSimplified() {
+	return isSimplified;
+}
+
+public void setIsSimplified(String isSimplified) {
+	this.isSimplified = isSimplified;
+}
 }

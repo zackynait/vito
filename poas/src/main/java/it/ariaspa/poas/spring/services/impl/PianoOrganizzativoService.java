@@ -90,7 +90,7 @@ public class PianoOrganizzativoService implements IPianoOrganizzativoService {
 					
 					PianoOrganizzativoDto pianoOrganizzativoDto = mapper.map(pianoOrganizzativo, PianoOrganizzativoDto.class);
 					pianoOrganizzativoDto.setEnte(enteDto);
-					
+					logger.info("DEBUG - PianoOrganizzativo loaded: key=" + pianoOrganizzativoDto.getKey() + ", versione.key=" + (pianoOrganizzativoDto.getVersione() != null ? pianoOrganizzativoDto.getVersione().getKey() : "null") + ", versione.valore=" + (pianoOrganizzativoDto.getVersione() != null ? pianoOrganizzativoDto.getVersione().getValore() : "null") + ", versione.descrizione=" + (pianoOrganizzativoDto.getVersione() != null ? pianoOrganizzativoDto.getVersione().getDescrizione() : "null") + ", isSimplified=" + pianoOrganizzativoDto.getIsSimplified());
 					pianiOrganizzativiDto.add(pianoOrganizzativoDto);
 				}
 			}

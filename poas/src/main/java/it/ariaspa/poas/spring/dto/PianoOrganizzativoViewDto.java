@@ -31,7 +31,8 @@ public class PianoOrganizzativoViewDto implements Serializable {
 	private Timestamp dataInserimento;
 	private String utenteInserimento;
 	private MonitoraggioProtocolloViewDto ultimaProtocollazione;
-	
+	private String isSimplified;
+
 	public String getKey() {
 		return key;
 	}
@@ -191,7 +192,13 @@ public class PianoOrganizzativoViewDto implements Serializable {
 	public void setUtenteInserimento(String utenteInserimento) {
 		this.utenteInserimento = utenteInserimento;
 	}
-	
+	public String getIsSimplified() {
+    return isSimplified;
+	}
+
+	public void setIsSimplified(String isSimplified) {
+    	this.isSimplified = isSimplified;
+	}
 	public MonitoraggioProtocolloViewDto getUltimaProtocollazione() {
 		return ultimaProtocollazione;
 	}
@@ -199,4 +206,5 @@ public class PianoOrganizzativoViewDto implements Serializable {
 	public void setUltimaProtocollazione(MonitoraggioProtocolloViewDto ultimaProtocollazione) {
 		this.ultimaProtocollazione = ultimaProtocollazione;
 	}
+
 }

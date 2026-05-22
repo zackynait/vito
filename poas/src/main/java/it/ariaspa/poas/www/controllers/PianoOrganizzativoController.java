@@ -174,6 +174,7 @@ public class PianoOrganizzativoController {
 			
 			if (StringUtils.isNotEmpty(operation) && !StringUtils.equals(operation, GenericConstants.OPERATION_INSERT)) {
 				PianoOrganizzativoDto pianoOrganizzativoDto = pianoOrganizzativoService.getPianoOrganizzativoByKey(attribute.getKey());
+				logger.info("DEBUG - Versione loaded: key=" + pianoOrganizzativoDto.getVersione().getKey() + ", valore=" + pianoOrganizzativoDto.getVersione().getValore() + ", descrizione=" + pianoOrganizzativoDto.getVersione().getDescrizione());
 				if (!bindingResult.hasErrors()) BeanUtils.copyProperties(pianoOrganizzativoDto, attribute);
 				else BeanUtils.copyProperties(pianoOrganizzativoDto, attribute, "dataInizioValidita", "dataFineValidita", "dataInizioProtocollazione", "dataFineProtocollazione");
 			}

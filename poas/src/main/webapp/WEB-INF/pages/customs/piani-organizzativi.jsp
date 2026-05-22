@@ -131,7 +131,7 @@
 										<c:forEach var="pianoOrganizzativo" items="${pianiOrganizzativi}">
 											<tr data-piano-organizzativo-key="${pianoOrganizzativo.key}">
 												<td class="text-nowrap"><c:out value="${pianoOrganizzativo.tempo.descrizione}" /></td>
-												<td class="text-nowrap"><c:out value="${pianoOrganizzativo.versione.descrizione}" /></td>
+												<td class="text-nowrap"><c:out value="${pianoOrganizzativo.versione.descrizione}" /><c:if test="${pianoOrganizzativo.isSimplified eq 'Y'}">_S</c:if></td>
 												<td class="text-nowrap">
 													<span data-toggle="tooltip" title="${pianoOrganizzativo.ente.descrizioneEstesa}">
 														${fn:length(pianoOrganizzativo.ente.descrizioneEstesa) gt 55 ? fn:substring(pianoOrganizzativo.ente.descrizioneEstesa, 0, 55).concat('...') : pianoOrganizzativo.ente.descrizioneEstesa}

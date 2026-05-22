@@ -325,6 +325,7 @@ public class PianoOrganizzativoDao extends GenericDao implements IPianoOrganizza
 
         Long result = simpleJdbcCall.executeObject(Long.class, sqlParameterSource);
         logger.info("La procedura di creazione nuovo piano organizzativo ha restituito il codice: " + result);
+		return result;
 		} catch (Exception exception) {
 			logger.error(ExceptionUtils.getStackTrace(exception));
 			throw new DaoException(exception.getMessage(), exception.getCause());

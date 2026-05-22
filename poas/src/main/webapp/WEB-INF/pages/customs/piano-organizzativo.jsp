@@ -47,7 +47,7 @@
 						<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
 							<div class="form-group">
 								<label class="wmaxperc">Versione:&nbsp;</label>
-								<c:out value="${attribute.versione.valore}" />
+								<c:out value="${attribute.versione.descrizione}" /><c:if test="${attribute.isSimplified eq 'Y'}">_S</c:if>
 								<form:hidden path="versione.key" />
 							</div>
 						</div>

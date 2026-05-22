@@ -126,7 +126,7 @@
 										<c:forEach var="monitoraggioProtocollo" items="${monitoraggioProtocolli}">
 											<tr data-piano-organizzativo-key="${monitoraggioProtocollo.pianoOrganizzativo.key}">
 												<td class="text-nowrap"><c:out value="${monitoraggioProtocollo.pianoOrganizzativo.tempo.descrizione}" /></td>
-												<td class="text-nowrap"><c:out value="${monitoraggioProtocollo.pianoOrganizzativo.versione.descrizione}" /></td>
+												<td class="text-nowrap"><c:out value="${monitoraggioProtocollo.pianoOrganizzativo.versione.descrizione}" /><c:if test="${monitoraggioProtocollo.pianoOrganizzativo.isSimplified eq 'Y'}">_S</c:if></td>
 												<td class="text-nowrap">
 													<span data-toggle="tooltip" title="${monitoraggioProtocollo.pianoOrganizzativo.ente.descrizioneEstesa}">
 														${fn:length(monitoraggioProtocollo.pianoOrganizzativo.ente.descrizioneEstesa) gt 40 ? fn:substring(monitoraggioProtocollo.pianoOrganizzativo.ente.descrizioneEstesa, 0, 40).concat('...') : monitoraggioProtocollo.pianoOrganizzativo.ente.descrizioneEstesa}
