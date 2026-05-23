@@ -337,8 +337,8 @@ public class UnitaOrganizzativaDipartimentaleController {
 				attribute.setCategoria(categoriaDto);
 				attribute.setDataModifica(new Timestamp(System.currentTimeMillis()));
 				attribute.setUtenteModifica(utenteViewDto.getUsername());
+				logger.info("DEBUG - Incarico key before save: " + (attribute.getIncarico() != null ? attribute.getIncarico().getKey() : "null") + " (length: " + (attribute.getIncarico() != null && attribute.getIncarico().getKey() != null ? attribute.getIncarico().getKey().length() : "0") + ")");
 				unitaOrganizzativaService.modify(attribute);
-
 				model.addAttribute(AttributeConstants.ATTRIBUTE_MESSAGE, messageSource.getMessage(PropertyConstants.PROPERTY_MESSAGE_INFO_MODIFY_FEMALE, new String[] {environment.getProperty(PropertyConstants.PROPERTY_LABEL_STRUTTURA)}, null));
 				model.addAttribute(AttributeConstants.ATTRIBUTE_MESSAGE_TYPE, GenericConstants.FLAG_SUCCESS);
 			} else if (StringUtils.isNotEmpty(operation) && StringUtils.equals(operation, GenericConstants.OPERATION_DELETE)) {

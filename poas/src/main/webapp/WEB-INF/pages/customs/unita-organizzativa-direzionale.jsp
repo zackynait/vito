@@ -199,11 +199,10 @@
 						<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
 							<div class="form-group">
 								<label for="incarico.key">Incarico:&nbsp;</label>
-								<form:select path="incarico.key" disabled="${attribute.azione.config.codice ne ConfigConstants.CONFIG_CODICE_AZIONE_ATTIVARE}" cssClass="form-control" cssErrorClass="form-control input-error">
+								<form:select path="incarico.key" cssClass="form-control" cssErrorClass="form-control input-error">
 									<form:option value="">Seleziona un incarico...</form:option>
 									<form:options items="${incarichi}" itemLabel="descrizione" itemValue="key" />
 								</form:select>
-								<form:hidden path="incarico.key" disabled="${attribute.azione.config.codice ne ConfigConstants.CONFIG_CODICE_AZIONE_ATTIVARE ? false : true}" />
 							</div>
 						</div>
 						<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
@@ -265,7 +264,7 @@
 								<c:forEach var="unitaOrganizzativaFunzione" varStatus="status" items="${attribute.unitaOrganizzativaFunzioni}">
 									<form:hidden path="unitaOrganizzativaFunzioni[${status.index}].funzioneSource.codice" value="${unitaOrganizzativaFunzione.funzioneSource.codice}" />
 								</c:forEach>
-								<select name="funzioniSourceSelect" multiple="true" ${attribute.flagFunzione eq "Y" ? "" : "disabled"} title="Seleziona una o più funzioni..." class="form-control" data-selected-text-format="count">
+								<select name="funzioniSourceSelect" multiple="true" ${attribute.flagFunzione eq "Y" ? "" : "disabled"} title="Seleziona una o piï¿½ funzioni..." class="form-control" data-selected-text-format="count">
 									<c:forEach var="funzione" items="${funzioni}">
 										<c:set var="hasUnitaOrganizzativaFunzione" value="" />
 										<c:forEach var="unitaOrganizzativaFunzione" varStatus="status" items="${attribute.unitaOrganizzativaFunzioni}">
