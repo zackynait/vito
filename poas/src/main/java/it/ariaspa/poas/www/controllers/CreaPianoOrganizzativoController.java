@@ -187,7 +187,7 @@ public class CreaPianoOrganizzativoController {
 				UtenteViewDto utenteViewDto = (UtenteViewDto) authentication.getPrincipal();
 				String codiceProcesso = UUID.randomUUID().toString();
 				
-				Long result = pianoOrganizzativoService.insert(scelta, StringUtils.isNotEmpty(periodoDa) ? Integer.valueOf(periodoDa) : null, StringUtils.isNotEmpty(periodoA) ? Integer.valueOf(periodoA) : null, keyTempo, dataInizioValidita, dataFineValidita, dataInizioProtocollazione, dataFineProtocollazione, null, Arrays.asList(documentoEnti), codiceProcesso, utenteViewDto.getUsername());
+				Long result = pianoOrganizzativoService.insert(scelta, StringUtils.isNotEmpty(periodoDa) ? Integer.valueOf(periodoDa) : null, StringUtils.isNotEmpty(periodoA) ? Integer.valueOf(periodoA) : null, keyTempo, dataInizioValidita, dataFineValidita, dataInizioProtocollazione, dataFineProtocollazione, flagPoasSemplificato ? "Y" : "N", Arrays.asList(documentoEnti), codiceProcesso, utenteViewDto.getUsername());
 				if (result.compareTo(Long.valueOf(0))>=0) {
 					Set<ProcessoPianoOrganizzativoDto> esecuzioniDto = processoPianoOrganizzativoService.getDati(codiceProcesso);
 					
