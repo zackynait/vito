@@ -151,7 +151,9 @@
 								<form:select path="tipologiaStruttura.key" disabled='${(operation eq "MODIFY" and empty param["suboperation"] and attribute.tipologiaStruttura.config.codice eq "TIPO_STRUTTURA_SC" and attribute.unitaOrganizzativeLivello2.size() gt 0) or (attribute.azione.config.codice ne ConfigConstants.CONFIG_CODICE_AZIONE_ATTIVARE)}' cssClass="form-control" cssErrorClass="form-control input-error">
 									<form:option value="">Seleziona una tipologia...</form:option>
 									<c:forEach items="${tipologieStrutture}" var="tipologiaStruttura">
-										<form:option value="${tipologiaStruttura.key}" data-config-codice="${tipologiaStruttura.config.codice}">${tipologiaStruttura.descrizione}</form:option>
+										<c:if test="${not (ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.isSimplified eq 'Y' and tipologiaStruttura.config.codice eq 'TIPO_STRUTTURA_SC')}">
+											<form:option value="${tipologiaStruttura.key}" data-config-codice="${tipologiaStruttura.config.codice}">${tipologiaStruttura.descrizione}</form:option>
+										</c:if>
 									</c:forEach>
 								</form:select>
 								<form:hidden path="tipologiaStruttura.key" disabled='${(operation eq "MODIFY" and empty param["suboperation"] and attribute.tipologiaStruttura.config.codice eq "TIPO_STRUTTURA_SC" and attribute.unitaOrganizzativeLivello2.size() gt 0) or (attribute.azione.config.codice ne ConfigConstants.CONFIG_CODICE_AZIONE_ATTIVARE) ? false : true}' />

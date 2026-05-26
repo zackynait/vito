@@ -128,7 +128,7 @@
 								</thead>
 								<tbody>
 									<c:choose>
-										<c:when test="${ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.isSimplified eq 'Y' and not fn:contains(ConfigConstants.CONFIG_RUOLI_AMMINISTRATIVI, ATTRIBUTE_CODICE_TIPOLOGIA_RUOLO_TRSC)}">
+										<c:when test="${ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.isSimplified eq 'Y'}">
 											<tr><td class="text-center" colspan="10">Nel POAS semplificato non sei abilitato a modificare.</td></tr>
 										</c:when>
 										<c:when test="${empty dipartimentiFunzionali}">
