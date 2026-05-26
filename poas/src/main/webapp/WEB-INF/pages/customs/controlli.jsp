@@ -83,10 +83,10 @@
 													<c:if test='${fn:contains(ConfigConstants.CONFIG_RUOLI_CONTROLLI, ATTRIBUTE_CODICE_TIPOLOGIA_RUOLO_TRSC) and ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.stato.config.codice eq ConfigConstants.CONFIG_CODICE_STATO_PROPOSTO and ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.ente.dataFineValidita.getTime() ge ATTRIBUTE_CURRENT_DATE and ATTRIBUTE_CURRENT_DATE ge ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.dataInizioProtocollazione.getTime() and ATTRIBUTE_CURRENT_DATE le ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.dataFineProtocollazione.getTime()}'>
 														<td class="text-nowrap text-center w50p">
 															<c:choose>
-																<c:when test="${fn:contains([1, 2], controllo.statoControllo.priorita) and controllo.flagProtocollazioneAttiva and controllo.ultimoCodiceProcesso eq controllo.codiceProcesso}">
+																<c:when test="${fn:contains([1, 2], controllo.statoControllo.priorita) and controllo.flagProtocollazioneAttiva and controllo.ultimoCodiceProcesso eq controllo.codiceProcesso and not ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.isSimplified}">
 																	<a href="${pageContext.request.contextPath}${SpringConstants.REQUEST_MAPPING_CONTROLLI}${SpringConstants.REQUEST_MAPPING_PROTOCOL}" id="protocolla" data-toggle="tooltip" title="Protocolla"><span class="fas fa-cogs"></span></a>
 																</c:when>
-																<c:when test="${not fn:contains([1, 2], controllo.statoControllo.priorita) and controllo.flagProtocollazioneAttiva and controllo.ultimoCodiceProcesso eq controllo.codiceProcesso}">
+																<c:when test="${not fn:contains([1, 2], controllo.statoControllo.priorita) and controllo.flagProtocollazioneAttiva and controllo.ultimoCodiceProcesso eq controllo.codiceProcesso and not ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO.isSimplified}">
 																	<span class="fas fa-cogs fa-disabled" data-toggle="tooltip" title="Protocolla"></span>
 																</c:when>
 																<c:otherwise>

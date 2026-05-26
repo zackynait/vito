@@ -68,6 +68,7 @@ import it.ariaspa.poas.app.generals.constants.GlobalConstants;
 import it.ariaspa.poas.app.generals.constants.JasperReportParameterConstants;
 import it.ariaspa.poas.app.generals.constants.PropertyConstants;
 import it.ariaspa.poas.app.generals.constants.SpringConstants;
+import it.ariaspa.poas.spring.dto.ConfigDto;
 import it.ariaspa.poas.spring.dto.MonitoraggioControlloViewDto;
 import it.ariaspa.poas.spring.dto.NotificaDto;
 import it.ariaspa.poas.spring.dto.PianoOrganizzativoDocumentoDto;
@@ -83,6 +84,8 @@ import it.ariaspa.poas.spring.services.IPianoOrganizzativoService;
 import it.ariaspa.poas.spring.services.IReportControlloService;
 import it.ariaspa.poas.www.attributes.ControlloAttribute;
 import it.lispa.edma.documenti.po.DocumentoFile;
+import it.ariaspa.poas.model.dao.IPianoOrganizzativoDao;
+import it.ariaspa.poas.spring.services.IConfigService;
 
 @Controller
 @RequestMapping(value={SpringConstants.REQUEST_MAPPING_CONTROLLI})
@@ -111,6 +114,10 @@ public class ControlloController {
 	private EmailExecutor emailExecutor;
 	@Autowired
 	private JasperReportProcess jasperReportProcess;
+	@Autowired
+	private IPianoOrganizzativoDao pianoOrganizzativoDao;
+	@Autowired
+	private IConfigService configService;
 
 	@RequestMapping(value=SpringConstants.REQUEST_MAPPING_PAGING_LOAD, method={RequestMethod.GET, RequestMethod.POST})
 	public ModelAndView load(
@@ -171,7 +178,6 @@ public class ControlloController {
 				model.addAttribute(AttributeConstants.ATTRIBUTE_MESSAGE, messageSource.getMessage(PropertyConstants.PROPERTY_MESSAGE_ERROR_VERIFY_PIANO_ORGANIZZATIVO, null, null));
 				model.addAttribute(AttributeConstants.ATTRIBUTE_MESSAGE_TYPE, GenericConstants.FLAG_ERROR);
 			}
-			
 			logger.info("FINE EXECUTE " + getClass().getName());
 		} catch (ApplicationException exception) {
 			logger.error(ExceptionUtils.getStackTrace(exception));

@@ -126,6 +126,7 @@ public class UnitaOrganizzativaDirezionaleController {
 	
 	@RequestMapping(value=SpringConstants.REQUEST_MAPPING_PAGING_LOAD, method={RequestMethod.GET, RequestMethod.POST})
 	public ModelAndView load(
+			@CurrentSecurityContext(expression="authentication") Authentication authentication,
 			@ModelAttribute("attribute") UnitaOrganizzativaDto attribute, ModelMap model,
 			@RequestParam(name="currentPage", required=false, defaultValue="1") Long currentPage) throws Exception {
 		try {
@@ -142,6 +143,8 @@ public class UnitaOrganizzativaDirezionaleController {
 			String keyEnte = (String) request.getSession().getAttribute(AttributeConstants.ATTRIBUTE_CURRENT_ENTE_KEY);
 			String keyPianoOrganizzativo = (String) request.getSession().getAttribute(AttributeConstants.ATTRIBUTE_CURRENT_PIANO_ORGANIZZATIVO_KEY);
 			
+			String codiceTipologiaRuoloTrascodificato = (String) request.getAttribute(AttributeConstants.ATTRIBUTE_CODICE_TIPOLOGIA_RUOLO_TRSC);
+			
 			Set<TipologiaStrutturaDto> tipologieStruttureDto = new LinkedHashSet<>();
 			Set<AzioneDto> azioniDto = new LinkedHashSet<>();
 			Set<UnitaOrganizzativaViewDto> unitaOrganizzativeViewDto = new LinkedHashSet<>();
@@ -152,6 +155,12 @@ public class UnitaOrganizzativaDirezionaleController {
 				EnteDto enteDto = enteService.getEnteByKey(keyEnte);
 				
  				tipologieStruttureDto.addAll(tipologiaStrutturaService.getTipologieStrutture());
+				PianoOrganizzativoDto pianoOrganizzativoDto = pianoOrganizzativoService.getPianoOrganizzativoByKey(keyPianoOrganizzativo);
+				// Per POAS semplificati, rimuovi le strutture SC e ART
+				if (pianoOrganizzativoDto != null && "Y".equals(pianoOrganizzativoDto.getIsSimplified())) {
+					tipologieStruttureDto.removeIf(t -> t.getCodice() != null && (t.getCodice().startsWith("SC") || t.getCodice().startsWith("ART")));
+				}
+				
  				azioniDto.addAll(azioneService.getAzioni(enteDto.getTipologiaEnte().getKey(), categoriaDto.getKey()));
  				unitaOrganizzativeViewDto.addAll(unitaOrganizzativaViewService.getUnitaOrganizzativeByFiltri(codiceDipartimentoGestionaleFilter, codiceFilter, descrizioneFilter, keyTipologiaStrutturaFilter, keyAzioneFilter, dataModificaDaFilter, dataModificaAFilter, categoriaDto.getKey(), keyPianoOrganizzativo, currentPage));
 

@@ -144,6 +144,11 @@ public class UnitaOrganizzativaDipartimentaleController {
 				EnteDto enteDto = enteService.getEnteByKey(keyEnte);
 				
  				tipologieStruttureDto.addAll(tipologiaStrutturaService.getTipologieStrutture());
+				PianoOrganizzativoDto pianoOrganizzativoDto = pianoOrganizzativoService.getPianoOrganizzativoByKey(keyPianoOrganizzativo);
+				if (pianoOrganizzativoDto != null && "Y".equals(pianoOrganizzativoDto.getIsSimplified())) {
+					tipologieStruttureDto.removeIf(t -> t.getCodice() != null && (t.getCodice().startsWith("SC") || t.getCodice().startsWith("ART")));
+				}
+
  				azioniDto.addAll(azioneService.getAzioni(enteDto.getTipologiaEnte().getKey(), categoriaDto.getKey()));
  				unitaOrganizzativeViewDto.addAll(unitaOrganizzativaViewService.getUnitaOrganizzativeByFiltri(codiceDipartimentoGestionaleFilter, codiceFilter, descrizioneFilter, keyTipologiaStrutturaFilter, keyAzioneFilter, dataModificaDaFilter, dataModificaAFilter, categoriaDto.getKey(), keyPianoOrganizzativo, currentPage));
 

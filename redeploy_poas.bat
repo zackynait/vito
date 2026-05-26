@@ -25,13 +25,7 @@ set "JAVA_TOOL_OPTIONS="
 set "MAVEN_OPTS=-Xshare:off"
 
 set "MVN=C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.3\plugins\maven\lib\maven3\bin\mvn.cmd"
-if not exist "%MVN%" (
-    echo ERRORE: mvn.cmd non trovato. Impostare MVN nello script o usare Maven sul PATH.
-    pause
-    exit /b 1
-)
-
-call "%MVN%" clean package -DskipTests
+call "%MVN%" compile package -DskipTests
 if %ERRORLEVEL% neq 0 (
     echo ERRORE DURANTE LA COMPILAZIONE!
     pause
@@ -53,5 +47,7 @@ call startup.bat
 echo ========================================
 echo     REDEPLOY COMPLETATO CON SUCCESSO!
 echo ========================================
+
+
 pause
 endlocal
