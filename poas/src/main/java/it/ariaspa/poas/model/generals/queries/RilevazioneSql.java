@@ -1,0 +1,5 @@
+package it.ariaspa.poas.model.generals.queries;
+
+public interface RilevazioneSql {
+	public static final String SQL_QUERY_FLAG_ULTIMA_RILEVAZIONE = "SELECT RIL2.RILEVAZ_KEY FROM (SELECT RIL.RILEVAZ_KEY, RANK() OVER(ORDER BY RIL.RILEVAZ_DATA_RILEVAZIONE DESC) AS RIL_RANK FROM PS_RILEVAZIONE_T RIL) RIL2 WHERE RIL2.RIL_RANK=1";
+}

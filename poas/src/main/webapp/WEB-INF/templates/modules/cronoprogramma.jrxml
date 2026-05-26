@@ -1,0 +1,859 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final utlizzo versione della libreria JasperReports6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="cronoprogramma" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0eea9227-cb27-48f6-a09b-043aac22d6b4">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="647"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="353"/>
+	<property name="net.sf.jasperreports.export.character.encoding" value="ISO-8859-1"/>
+	<property name="net.sf.jasperreports.default.font.name" value="Arial"/>
+	<style name="Table_TH" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Dataset_DipGestionali" uuid="b5652949-404d-4036-950d-4b036173a3e0">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="DIPGEST_PARAM_POAS_KEY" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT  
+	DIPGEST.DIPGEST_DIP_COD, 
+	DIPGEST.DIPGEST_COD, 
+	DIPGEST.DIPGEST_DESC,
+	AZIONE.AZIONE_COD AS DIPGEST_AZIONE_COD,
+    AZIONE.AZIONE_DESC AS DIPGEST_AZIONE_DESC, 
+    CONF.CONFIG_COD AS DIPGEST_AZIONE_CONF_COD,
+	CASE 
+		WHEN DIPGEST.DIPGEST_DATA_ATTUAZIONE IS NOT NULL THEN TO_CHAR(DIPGEST.DIPGEST_DATA_ATTUAZIONE,'DD/MM/YYYY')
+		WHEN DIPGEST_FLAG_APPROVAZIONE_DTA='Y' THEN 'da data approvazione POAS'
+		ELSE ''
+	END AS DIPGEST_DATA_ATTUAZIONE,
+	CASE 
+		WHEN DIPGEST.DIPGEST_DATA_TERMINE IS NOT NULL THEN TO_CHAR(DIPGEST.DIPGEST_DATA_TERMINE,'DD/MM/YYYY')
+		WHEN DIPGEST_FLAG_APPROVAZIONE_DTT='Y' THEN 'da data approvazione POAS'
+		ELSE ''
+	END AS DIPGEST_DATA_TERMINE
+FROM PS_DIPARTIMENTO_GEST_T DIPGEST
+	INNER JOIN PS_POAS_T POAS ON POAS.POAS_KEY=DIPGEST.DIPGEST_POAS_KEY
+	INNER JOIN PS_AZIONE_T AZIONE ON AZIONE.AZIONE_KEY=DIPGEST.DIPGEST_AZIONE_KEY
+	INNER JOIN PS_CONFIG_T CONF ON CONF.CONFIG_REFERENCE_COD=AZIONE.AZIONE_KEY
+WHERE 
+	DIPGEST.DIPGEST_AZIONE_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD IN ('AZIONE_SOPPRIMERE', 'AZIONE_ATTIVARE'))
+	AND POAS.POAS_KEY=$P{DIPGEST_PARAM_POAS_KEY}
+ORDER BY AZIONE.AZIONE_DESC ASC]]>
+		</queryString>
+		<field name="DIPGEST_DIP_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_DIP_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_DIP_COD"/>
+		</field>
+		<field name="DIPGEST_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_COD"/>
+		</field>
+		<field name="DIPGEST_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_DESC"/>
+		</field>
+		<field name="DIPGEST_AZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_AZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_AZIONE_COD"/>
+		</field>
+		<field name="DIPGEST_AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_AZIONE_DESC"/>
+		</field>
+		<field name="DIPGEST_AZIONE_CONF_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_AZIONE_CONF_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_AZIONE_CONF_COD"/>
+		</field>
+		<field name="DIPGEST_DATA_ATTUAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_DATA_ATTUAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_DATA_ATTUAZIONE"/>
+		</field>
+		<field name="DIPGEST_DATA_TERMINE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_DATA_TERMINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_DATA_TERMINE"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_DipFunzionaliAz" uuid="7d98c647-7dc3-4926-a4b8-bd894d4b5132">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="DIPFUNZAZ_PARAM_POAS_KEY" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT  
+	DIPFUNZ.DIPFUNZ_DIP_COD, 
+	DIPFUNZ.DIPFUNZ_COD, 
+	DIPFUNZ.DIPFUNZ_DESC,
+	AZIONE.AZIONE_COD AS DIPFUNZ_AZIONE_COD,
+    AZIONE.AZIONE_DESC AS DIPFUNZ_AZIONE_DESC, 
+    CONF.CONFIG_COD AS DIPFUNZ_AZIONE_CONF_COD,
+	CASE 
+		WHEN DIPFUNZ.DIPFUNZ_DATA_ATTUAZIONE IS NOT NULL THEN TO_CHAR(DIPFUNZ.DIPFUNZ_DATA_ATTUAZIONE,'DD/MM/YYYY')
+		WHEN DIPFUNZ_FLAG_APPROVAZIONE_DTA='Y' THEN 'da data approvazione POAS'
+		ELSE ''
+	END AS DIPFUNZ_DATA_ATTUAZIONE,
+	CASE 
+		WHEN DIPFUNZ.DIPFUNZ_DATA_TERMINE IS NOT NULL THEN TO_CHAR(DIPFUNZ.DIPFUNZ_DATA_TERMINE,'DD/MM/YYYY')
+		WHEN DIPFUNZ_FLAG_APPROVAZIONE_DTT='Y' THEN 'da data approvazione POAS'
+		ELSE ''
+	END AS DIPFUNZ_DATA_TERMINE
+FROM PS_DIPARTIMENTO_FUNZ_T DIPFUNZ
+	INNER JOIN PS_POAS_T POAS ON POAS.POAS_KEY=DIPFUNZ.DIPFUNZ_POAS_KEY
+	INNER JOIN PS_AZIONE_T AZIONE ON AZIONE.AZIONE_KEY=DIPFUNZ.DIPFUNZ_AZIONE_KEY
+	INNER JOIN PS_CONFIG_T CONF ON CONF.CONFIG_REFERENCE_COD=AZIONE.AZIONE_KEY
+WHERE 
+	DIPFUNZ.DIPFUNZ_AZIONE_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD IN ('AZIONE_SOPPRIMERE', 'AZIONE_ATTIVARE'))
+	AND DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_AZ')
+	AND POAS.POAS_KEY=$P{DIPFUNZAZ_PARAM_POAS_KEY}
+ORDER BY AZIONE.AZIONE_DESC ASC]]>
+		</queryString>
+		<field name="DIPFUNZ_DIP_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DIP_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DIP_COD"/>
+		</field>
+		<field name="DIPFUNZ_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_COD"/>
+		</field>
+		<field name="DIPFUNZ_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DESC"/>
+		</field>
+		<field name="DIPFUNZ_AZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_AZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_AZIONE_COD"/>
+		</field>
+		<field name="DIPFUNZ_AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_AZIONE_DESC"/>
+		</field>
+		<field name="DIPFUNZ_AZIONE_CONF_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_AZIONE_CONF_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_AZIONE_CONF_COD"/>
+		</field>
+		<field name="DIPFUNZ_DATA_ATTUAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DATA_ATTUAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DATA_ATTUAZIONE"/>
+		</field>
+		<field name="DIPFUNZ_DATA_TERMINE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DATA_TERMINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DATA_TERMINE"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_DipFunzionaliIaz" uuid="3c4ed2d6-b680-4c4f-9982-b01307118990">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="DIPFUNZIAZ_PARAM_POAS_KEY" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT  
+	DIPFUNZ.DIPFUNZ_DIP_COD, 
+	DIPFUNZ.DIPFUNZ_COD, 
+	DIPFUNZ.DIPFUNZ_DESC,
+	AZIONE.AZIONE_COD AS DIPFUNZ_AZIONE_COD,
+    AZIONE.AZIONE_DESC AS DIPFUNZ_AZIONE_DESC, 
+    CONF.CONFIG_COD AS DIPFUNZ_AZIONE_CONF_COD,
+	CASE 
+		WHEN DIPFUNZ.DIPFUNZ_DATA_ATTUAZIONE IS NOT NULL THEN TO_CHAR(DIPFUNZ.DIPFUNZ_DATA_ATTUAZIONE,'DD/MM/YYYY')
+		WHEN DIPFUNZ_FLAG_APPROVAZIONE_DTA='Y' THEN 'da data approvazione POAS'
+		ELSE ''
+	END AS DIPFUNZ_DATA_ATTUAZIONE,
+	CASE 
+		WHEN DIPFUNZ.DIPFUNZ_DATA_TERMINE IS NOT NULL THEN TO_CHAR(DIPFUNZ.DIPFUNZ_DATA_TERMINE,'DD/MM/YYYY')
+		WHEN DIPFUNZ_FLAG_APPROVAZIONE_DTT='Y' THEN 'da data approvazione POAS'
+		ELSE ''
+	END AS DIPFUNZ_DATA_TERMINE
+FROM PS_DIPARTIMENTO_FUNZ_T DIPFUNZ
+	INNER JOIN PS_POAS_T POAS ON POAS.POAS_KEY=DIPFUNZ.DIPFUNZ_POAS_KEY
+	INNER JOIN PS_AZIONE_T AZIONE ON AZIONE.AZIONE_KEY=DIPFUNZ.DIPFUNZ_AZIONE_KEY
+	INNER JOIN PS_CONFIG_T CONF ON CONF.CONFIG_REFERENCE_COD=AZIONE.AZIONE_KEY
+	INNER JOIN (
+		SELECT DIPFUNZ_POAS_KEY, DIPFUNZ_KEY, MIN(DFE_PRIORITA) AS MIN_DFE_PRIORITA
+		FROM (
+			SELECT 
+				YY.DIPFUNZ_POAS_KEY,
+				YY.DIPFUNZ_KEY,
+				CASE 
+					WHEN XX.DFE_FLAG_ACCETTAZIONE='Y' THEN 1 
+					WHEN XX.DFE_FLAG_ACCETTAZIONE='N' THEN -1 
+					ELSE 0 
+				END AS DFE_PRIORITA 
+			FROM PS_DIPARTIMENTO_FUNZ_ENTE_T XX
+				INNER JOIN PS_DIPARTIMENTO_FUNZ_T YY ON YY.DIPFUNZ_KEY=XX.DFE_DIPFUNZ_KEY
+		) 
+		GROUP BY DIPFUNZ_POAS_KEY, DIPFUNZ_KEY
+	) DIPFUNZ_ENTE ON 
+		DIPFUNZ_ENTE.DIPFUNZ_POAS_KEY=DIPFUNZ.DIPFUNZ_POAS_KEY
+		AND DIPFUNZ_ENTE.DIPFUNZ_KEY=DIPFUNZ.DIPFUNZ_KEY
+WHERE 
+	DIPFUNZ.DIPFUNZ_AZIONE_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD IN ('AZIONE_SOPPRIMERE', 'AZIONE_ATTIVARE'))
+	AND DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_IAZ')
+	AND DIPFUNZ_ENTE.MIN_DFE_PRIORITA=1
+	AND POAS.POAS_KEY=$P{DIPFUNZIAZ_PARAM_POAS_KEY}
+ORDER BY AZIONE.AZIONE_DESC ASC]]>
+		</queryString>
+		<field name="DIPFUNZ_DIP_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DIP_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DIP_COD"/>
+		</field>
+		<field name="DIPFUNZ_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_COD"/>
+		</field>
+		<field name="DIPFUNZ_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DESC"/>
+		</field>
+		<field name="DIPFUNZ_AZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_AZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_AZIONE_COD"/>
+		</field>
+		<field name="DIPFUNZ_AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_AZIONE_DESC"/>
+		</field>
+		<field name="DIPFUNZ_AZIONE_CONF_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_AZIONE_CONF_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_AZIONE_CONF_COD"/>
+		</field>
+		<field name="DIPFUNZ_DATA_ATTUAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DATA_ATTUAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DATA_ATTUAZIONE"/>
+		</field>
+		<field name="DIPFUNZ_DATA_TERMINE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DATA_TERMINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DATA_TERMINE"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_Strutture" uuid="4828fea9-f4f9-49be-ad76-52cd02d44a91">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="233"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="760"/>
+		<parameter name="UORG_PARAM_POAS_KEY" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT
+    UORG.UORG_DIPGEST_COD AS UORG_PARENT_COD,
+    CASE 
+        WHEN CONF_CAT.CONFIG_COD='CATEGORIA_STRUTTURA_DIP' THEN DIPGEST.DIPGEST_DESC 
+        WHEN CONF_CAT.CONFIG_COD='CATEGORIA_STRUTTURA_DIR' THEN FL_UORG.UORG_DESC
+        ELSE '' 
+    END AS UORG_PARENT_DESC,
+	UORG.UORG_COD, 
+	UORG.UORG_DESC,
+	UORG.UORG_PRESIDIO_COD,
+	FL_STRUTT.STRUTTURA_DESC AS UORG_PRESIDIO_DESC,
+	TIPO_STR.TIPOLOGIA_STRUTTURA_COD AS UORG_TIPOLOGIA_STRUTTURA_COD,
+	AZIONE.AZIONE_COD AS UORG_AZIONE_COD,
+    AZIONE.AZIONE_DESC AS UORG_AZIONE_DESC, 
+    CONF_AZIONE.CONFIG_COD AS UORG_AZIONE_CONF_COD,
+	CASE 
+		WHEN UORG.UORG_DATA_ATTUAZIONE IS NOT NULL THEN TO_CHAR(UORG.UORG_DATA_ATTUAZIONE,'DD/MM/YYYY')
+		WHEN UORG.UORG_FLAG_APPROVAZIONE_DTA='Y' THEN 'da data approvazione POAS'
+		ELSE ''
+	END AS UORG_DATA_ATTUAZIONE,
+	CASE 
+		WHEN UORG.UORG_DATA_TERMINE IS NOT NULL THEN TO_CHAR(UORG.UORG_DATA_TERMINE,'DD/MM/YYYY')
+		WHEN UORG.UORG_FLAG_APPROVAZIONE_DTT='Y' THEN 'da data approvazione POAS'
+		ELSE ''
+	END AS UORG_DATA_TERMINE
+FROM PS_UNITA_ORGANIZZATIVA_T UORG
+	INNER JOIN PS_POAS_T POAS ON POAS.POAS_KEY=UORG.UORG_POAS_KEY
+	INNER JOIN PS_ENTE_T ENTE ON ENTE.ENTE_KEY=POAS.POAS_ENTE_KEY
+	INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO_ENTE ON TIPO_ENTE.TIPOLOGIA_ENTE_KEY=ENTE.ENTE_TIPOLOGIA_ENTE_KEY
+	INNER JOIN PS_AZIONE_T AZIONE ON AZIONE.AZIONE_KEY=UORG.UORG_AZIONE_KEY
+	INNER JOIN PS_CONFIG_T CONF_AZIONE ON CONF_AZIONE.CONFIG_REFERENCE_COD=AZIONE.AZIONE_KEY
+    INNER JOIN PS_CATEGORIA_T CAT ON CAT.CATEGORIA_KEY=UORG.UORG_CATEGORIA_KEY
+	INNER JOIN PS_CONFIG_T CONF_CAT ON CONF_CAT.CONFIG_REFERENCE_COD=CAT.CATEGORIA_KEY
+    INNER JOIN PS_TIPOLOGIA_STRUTTURA_T TIPO_STR ON TIPO_STR.TIPOLOGIA_STRUTTURA_KEY=UORG.UORG_TIPOLOGIA_STRUTTURA_KEY
+	INNER JOIN FL_STRUTTURA_T FL_STRUTT ON
+		FL_STRUTT.STRUTTURA_COD=UORG.UORG_PRESIDIO_COD
+		AND FL_STRUTT.STRUTTURA_ENTE_COD=ENTE.ENTE_COD
+		AND UORG.UORG_DATA_INS BETWEEN FL_STRUTT.STRUTTURA_DATA_INIZIO_VAL AND FL_STRUTT.STRUTTURA_DATA_FINE_VAL
+	LEFT JOIN PS_DIPARTIMENTO_GEST_T DIPGEST ON 
+		DIPGEST.DIPGEST_POAS_KEY=UORG.UORG_POAS_KEY
+		AND DIPGEST.DIPGEST_COD=UORG.UORG_DIPGEST_COD
+	LEFT JOIN FL_UNITA_ORGANIZZATIVA_T FL_UORG ON
+		FL_UORG.UORG_COD=UORG.UORG_STRUTTURA_COD
+		AND FL_UORG.UORG_TIPOLOGIA_ENTE_COD=TIPO_ENTE.TIPOLOGIA_ENTE_COD
+		AND UORG.UORG_DATA_INS BETWEEN FL_UORG.UORG_DATA_INIZIO_VAL AND FL_UORG.UORG_DATA_FINE_VAL
+WHERE 
+	UORG.UORG_AZIONE_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD IN ('AZIONE_SOPPRIMERE', 'AZIONE_ATTIVARE'))
+	AND POAS.POAS_KEY=$P{UORG_PARAM_POAS_KEY}
+ORDER BY 
+	AZIONE.AZIONE_DESC ASC, 
+	CAT.CATEGORIA_DESC ASC, 
+	CASE 
+        WHEN CONF_CAT.CONFIG_COD='CATEGORIA_STRUTTURA_DIP' THEN DIPGEST.DIPGEST_DESC 
+        WHEN CONF_CAT.CONFIG_COD='CATEGORIA_STRUTTURA_DIR' THEN FL_UORG.UORG_DESC
+        ELSE '' 
+    END ASC,
+	UORG.UORG_COD ASC]]>
+		</queryString>
+		<field name="UORG_PARENT_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_PARENT_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_PARENT_COD"/>
+		</field>
+		<field name="UORG_PARENT_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_PARENT_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_PARENT_DESC"/>
+		</field>
+		<field name="UORG_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_COD"/>
+		</field>
+		<field name="UORG_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DESC"/>
+		</field>
+		<field name="UORG_PRESIDIO_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_PRESIDIO_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_PRESIDIO_COD"/>
+		</field>
+		<field name="UORG_PRESIDIO_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_PRESIDIO_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_PRESIDIO_DESC"/>
+		</field>
+		<field name="UORG_TIPOLOGIA_STRUTTURA_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_TIPOLOGIA_STRUTTURA_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_TIPOLOGIA_STRUTTURA_COD"/>
+		</field>
+		<field name="UORG_AZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_AZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_AZIONE_COD"/>
+		</field>
+		<field name="UORG_AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_AZIONE_DESC"/>
+		</field>
+		<field name="UORG_AZIONE_CONF_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_AZIONE_CONF_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_AZIONE_CONF_COD"/>
+		</field>
+		<field name="UORG_DATA_ATTUAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DATA_ATTUAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DATA_ATTUAZIONE"/>
+		</field>
+		<field name="UORG_DATA_TERMINE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DATA_TERMINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DATA_TERMINE"/>
+		</field>
+		<variable name="Variable_Dipartimento" class="java.lang.String" resetType="Group" resetGroup="Group_Dipartimento">
+			<variableExpression><![CDATA[$F{UORG_PARENT_DESC}]]></variableExpression>
+			<initialValueExpression><![CDATA[$F{UORG_PARENT_DESC}]]></initialValueExpression>
+		</variable>
+		<group name="Group_Dipartimento">
+			<groupExpression><![CDATA[$F{UORG_PARENT_COD}]]></groupExpression>
+		</group>
+	</subDataset>
+	<parameter name="PARAM_POAS_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_DATA_ELABORAZIONE" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT ENTE.ENTE_COD || ' - ' || ENTE.ENTE_DESC AS ENTE_DESC
+FROM PS_POAS_T POAS 
+	INNER JOIN PS_ENTE_T ENTE ON ENTE.ENTE_KEY=POAS.POAS_ENTE_KEY 
+WHERE POAS.POAS_KEY=$P{PARAM_POAS_KEY}]]>
+	</queryString>
+	<field name="ENTE_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="60" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="30" width="555" height="30" uuid="7a3d000e-7cd1-4d00-a892-69c0b9ab6ab6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true" pdfEncoding="Cp1252"/>
+				</textElement>
+				<text><![CDATA[CRONOPROGRAMMA]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="0" width="555" height="30" uuid="ec9970b7-e1c8-46c5-b2fe-a795dffbfe24"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true" pdfEncoding="Cp1252"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<componentElement>
+				<reportElement style="Table_CH" x="0" y="0" width="555" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f1c03a8e-5cdc-4ae7-b91e-239504cb2696">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+					<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+					<property name="com.jaspersoft.studio.components.autoresize.next" value="true"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Dataset_DipGestionali" uuid="0267cf96-43ae-4d6a-b616-cf003a2eeb54">
+						<datasetParameter name="DIPGEST_PARAM_POAS_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_POAS_KEY}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:columnGroup width="555" uuid="fb608cf7-536b-4c34-a499-eba22b1ed5ec">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonne [5]"/>
+						<jr:tableHeader style="Table_TH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="555" height="30" forecolor="#FFFFFF" backcolor="#20A842" uuid="98d21ff0-bbf2-4b51-b9d2-337eeec2e5db">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+								</reportElement>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="12" isBold="true" pdfEncoding="Cp1252"/>
+									<paragraph leftIndent="5"/>
+								</textElement>
+								<text><![CDATA[DIPARTIMENTI GESTIONALI]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:column width="60" uuid="1fd61f57-914f-4449-b5a4-39e9323c8461">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:detailCell height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="42810d7b-3858-4cca-a916-644d76c22861"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_DIP_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="9459d10c-6b3a-49a5-8b15-2c341fb9cac5">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="bac0f423-3a93-43c8-8483-e649753e2647"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="220" uuid="438d9496-53b5-47f0-8245-787746babdae">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="220" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f2349abd-0b1f-4794-8923-e8ffb7866652"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="105" uuid="84cf2ce8-0589-4da1-8d1d-bb81a608ed11">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="105" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="ac87da85-ac42-4311-bc5f-68fb409c6e0e"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_AZIONE_CONF_COD}.equals("AZIONE_SOPPRIMERE") ? $F{DIPGEST_DATA_TERMINE} : ($F{DIPGEST_AZIONE_CONF_COD}.equals("AZIONE_ATTIVARE") ? $F{DIPGEST_DATA_ATTUAZIONE} : "")]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="110" uuid="689c9faa-2ff0-4805-a00d-02202c792aec">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="110" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="6ea52849-dc7f-4017-a54f-4ebf8cf5d5eb"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" isBold="true" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_AZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+				</jr:table>
+			</componentElement>
+		</band>
+		<band height="30">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<componentElement>
+				<reportElement x="0" y="0" width="555" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="1ac96a2b-bffe-47a0-ae5f-68e0d5c5f229">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Dataset_Strutture" uuid="7d6cfe13-12c5-436c-943c-48ed2bbb884f">
+						<datasetParameter name="UORG_PARAM_POAS_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_POAS_KEY}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:columnGroup width="557" uuid="7668ad29-0d3a-4740-90ce-0557312b01f0">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonne [6]"/>
+						<jr:tableHeader style="Table_TH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="557" height="30" forecolor="#FFFFFF" backcolor="#20A842" uuid="2a10ef26-a57f-4e34-97fc-f4b906ee0ea7">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+								</reportElement>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="12" isBold="true" pdfEncoding="Cp1252"/>
+									<paragraph leftIndent="5"/>
+								</textElement>
+								<text><![CDATA[UNITÀ ORGANIZZATIVE]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:groupHeader groupName="Group_Dipartimento">
+							<jr:cell style="Table_CH" height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="557" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#FFFFFF" backcolor="#C8C8C8" uuid="cfd29a0e-7eff-4b1e-b773-4c18201e3f60">
+										<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+									</reportElement>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="12" isBold="true" pdfEncoding="Cp1252"/>
+										<paragraph leftIndent="5"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{Variable_Dipartimento}]]></textFieldExpression>
+								</textField>
+							</jr:cell>
+						</jr:groupHeader>
+						<jr:column width="60" uuid="4464d79e-2ae7-4486-baca-6bdc67584576">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:detailCell style="Table_TD" height="45">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement style="Table_TD" x="0" y="0" width="60" height="45" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="e48fd490-55d5-44ff-a80a-905ce650c1ba"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_TIPOLOGIA_STRUTTURA_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="e97abb26-82cf-4e27-938c-8a267cfcdc0f">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:detailCell style="Table_TD" height="45">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement style="Table_TD" x="0" y="0" width="60" height="45" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="e67555f9-0973-48db-8e1b-6a2defaff79b"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="120" uuid="125716ef-f2e7-42c3-8f60-ad0b3b0b8ef6">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:detailCell style="Table_TD" height="45">
+								<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement style="Table_TD" x="0" y="0" width="120" height="45" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="dda99adb-e6c3-489c-86f6-e2a1c39ff064"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="99" uuid="a589cc15-8dc0-4267-88ff-ab533206f106">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:detailCell style="Table_TD" height="45">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement style="Table_TD" x="0" y="0" width="99" height="45" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="316f09bd-d21f-46d2-b640-5f9f459e46b6"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_TIPOLOGIA_STRUTTURA_COD}.equals("SSD")	? "STAFF -\n" + $F{UORG_PRESIDIO_COD} + " " + $F{UORG_PRESIDIO_DESC} :	$F{UORG_PRESIDIO_COD} + " " + $F{UORG_PRESIDIO_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="108" uuid="a6534ac1-5a4b-493e-bd31-cf0b89c35d25">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:detailCell style="Table_TD" height="45">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement style="Table_TD" x="0" y="0" width="108" height="45" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="ae982426-b163-4ecd-957a-241ff658bb6d"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_AZIONE_CONF_COD}.equals("AZIONE_SOPPRIMERE") ? $F{UORG_DATA_TERMINE} : ($F{UORG_AZIONE_CONF_COD}.equals("AZIONE_ATTIVARE") ? $F{UORG_DATA_ATTUAZIONE} : "")]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="110" uuid="3c64c9b4-27bb-48aa-a2b7-63d4169b71d9">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:detailCell style="Table_TD" height="45">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement style="Table_TD" x="0" y="0" width="110" height="45" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="7f73342e-5bda-45cb-af6f-0048580138f7"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" isBold="true" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_AZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+					<jr:detail/>
+				</jr:table>
+			</componentElement>
+		</band>
+		<band height="30">
+			<componentElement>
+				<reportElement x="0" y="0" width="555" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="09adb7f4-80d2-4a9f-ac44-2e5001a89cd2">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+					<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+					<property name="com.jaspersoft.studio.components.autoresize.next" value="true"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Dataset_DipFunzionaliAz" uuid="f4c5e385-f6e5-4b20-9220-fe1e47c99b8b">
+						<datasetParameter name="DIPFUNZAZ_PARAM_POAS_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_POAS_KEY}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:columnGroup width="555" uuid="d3241da8-7982-43cc-acc6-496d0f9af6f8">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonne [5]"/>
+						<jr:tableHeader style="Table_TH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="555" height="30" forecolor="#FFFFFF" backcolor="#20A842" uuid="3e7b8ff7-77b9-4fee-a9ad-a899fb9b9410">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="12" isBold="true" pdfEncoding="Cp1252"/>
+									<paragraph leftIndent="5"/>
+								</textElement>
+								<text><![CDATA[DIPARTIMENTI FUNZIONALI AZIENDALI]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:column width="60" uuid="48be2b7b-185b-4852-bbe3-60f5969f1031">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:detailCell height="30" rowSpan="1">
+								<textField>
+									<reportElement x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f697bad5-4841-4e37-b3a9-855d3ff42aae"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_DIP_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="294cad5d-d903-4b0e-a919-b8a963faa65e">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:detailCell height="30">
+								<textField>
+									<reportElement x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="b19e5673-1d2e-48cd-8ff8-db5e6ef4a49b"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="220" uuid="787207b0-1ed5-43e9-888c-f0906a712c8c">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="220" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="235be1a5-d838-44ad-a899-cdf0b8147950"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="110" uuid="f6f96801-0a7c-44f5-b1b1-d780c934270a">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:detailCell height="30">
+								<textField>
+									<reportElement x="0" y="0" width="110" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="05d7427e-104e-45f8-b3cc-455b92338dd7"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_AZIONE_CONF_COD}.equals("AZIONE_SOPPRIMERE") ? $F{DIPFUNZ_DATA_TERMINE} : ($F{DIPFUNZ_AZIONE_CONF_COD}.equals("AZIONE_ATTIVARE") ? $F{DIPFUNZ_DATA_ATTUAZIONE} : "")]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="105" uuid="26bcd183-f657-49df-89e8-446e752d8350">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:detailCell height="30">
+								<textField>
+									<reportElement x="0" y="0" width="105" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="490e2fb6-29ac-4edd-a561-43fabe02bd40"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_AZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+				</jr:table>
+			</componentElement>
+		</band>
+		<band height="30">
+			<componentElement>
+				<reportElement x="0" y="0" width="555" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0845c0f0-a182-4ab2-a9c5-9b7ae5bbec35">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+					<property name="com.jaspersoft.studio.components.autoresize.proportional" value="true"/>
+					<property name="com.jaspersoft.studio.components.autoresize.next" value="true"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Dataset_DipFunzionaliIaz" uuid="fecde853-31bc-47d6-a14f-20e1e8950253">
+						<datasetParameter name="DIPFUNZIAZ_PARAM_POAS_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_POAS_KEY}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:columnGroup width="555" uuid="7f7f4bda-ce30-4e18-b4f6-bc0acd7e314c">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonne [5]"/>
+						<jr:tableHeader style="Table_TH" height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="555" height="30" forecolor="#FFFFFF" backcolor="#20A842" uuid="0ae84478-cd9a-40be-ac54-211e3d505d4e">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="12" isBold="true" pdfEncoding="Cp1252"/>
+									<paragraph leftIndent="5"/>
+								</textElement>
+								<text><![CDATA[DIPARTIMENTI FUNZIONALI INTERAZIENDALI]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:column width="60" uuid="e2b02415-fddf-4fd7-85fc-3a94f99835ee">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:detailCell height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField>
+									<reportElement x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="dea5378e-bca0-4429-9b35-6dd991b634bf"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_DIP_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="4d55a08d-d392-4d65-b41a-a3cb44a4d499">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:detailCell height="30">
+								<textField>
+									<reportElement x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0f8b2a3a-5809-4d6d-800e-f7220c1e8271"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="220" uuid="351d55a4-4040-4be6-a5c8-8ffcecb3ccab">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="220" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="a3ff637c-1203-445b-a7a7-65c1e8b6a893"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="110" uuid="2fc9751c-16d3-4447-9feb-20ba20f66d19">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:detailCell height="30">
+								<textField>
+									<reportElement x="0" y="0" width="110" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="32a1ca75-2207-46dc-8d1c-65cf5bb89e5d"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_AZIONE_CONF_COD}.equals("AZIONE_SOPPRIMERE") ? $F{DIPFUNZ_DATA_TERMINE} : ($F{DIPFUNZ_AZIONE_CONF_COD}.equals("AZIONE_ATTIVARE") ? $F{DIPFUNZ_DATA_ATTUAZIONE} : "")]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="105" uuid="23f7b20e-a4fd-4450-a6f7-e5d1f0fb978d">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:detailCell height="30">
+								<textField>
+									<reportElement x="0" y="0" width="105" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="303a8eb0-895a-419a-9584-d5c7ce7792b9"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true" pdfEncoding="Cp1252"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_AZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+				</jr:table>
+			</componentElement>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="30" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="0" y="0" width="555" height="30" uuid="6a91a625-e9c6-4051-8464-4b3a86017a63"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Elaborazione del " + $P{PARAM_DATA_ELABORAZIONE} + " - Pagina " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

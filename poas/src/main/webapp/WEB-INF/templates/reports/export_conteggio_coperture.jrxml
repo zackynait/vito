@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final utlizzo versione della libreria JasperReports6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="export_conteggio_coperture" pageWidth="1600" pageHeight="595" orientation="Landscape" columnWidth="1600" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="008c43dc-d833-4501-8d1a-1f13b070b712">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.rows" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.columns" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.one.page.per.sheet" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.detect.cell.type" value="true"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="336"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="657"/>
+	<style name="Table 1_TH" mode="Transparent" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_CH" mode="Transparent" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_TD" mode="Transparent" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<parameter name="PARAM_DATA_ELABORAZIONE" class="java.lang.String"/>
+	<parameter name="PARAM_TIPOLOGIA_AGGREG_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_RILEVAZIONE_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_ENTE_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_SUBREPORT_01" class="net.sf.jasperreports.engine.JasperReport"/>
+	<parameter name="PARAM_SUBREPORT_02" class="net.sf.jasperreports.engine.JasperReport"/>
+	<parameter name="PARAM_SUBREPORT_03" class="net.sf.jasperreports.engine.JasperReport"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT 
+	A.TIPOLOGIA_AGG_COD, 
+	A.TIPOLOGIA_AGG_DESC,
+	TO_CHAR(B.RILEVAZ_DATA_RILEVAZIONE,'DD/MM/YYYY') AS DATA_RILEVAZIONE
+FROM PS_TIPOLOGIA_AGGREG_T A, PS_RILEVAZIONE_T B
+WHERE 
+	A.TIPOLOGIA_AGG_KEY=$P{PARAM_TIPOLOGIA_AGGREG_KEY}
+	AND B.RILEVAZ_KEY=$P{PARAM_RILEVAZIONE_KEY}]]>
+	</queryString>
+	<field name="TIPOLOGIA_AGG_COD" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_AGG_COD"/>
+		<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_AGG_COD"/>
+	</field>
+	<field name="TIPOLOGIA_AGG_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_AGG_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_AGG_DESC"/>
+	</field>
+	<field name="DATA_RILEVAZIONE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DATA_RILEVAZIONE"/>
+		<property name="com.jaspersoft.studio.field.label" value="DATA_RILEVAZIONE"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="50" splitType="Stretch">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="1600" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="190c6dd1-d5a8-4117-8671-995268339f2a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Estrazione del " + $P{PARAM_DATA_ELABORAZIONE}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="0" y="30" width="1600" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="d9360835-5270-492b-8a8f-fbd2ea92b49d"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Data Rilevazione " + $F{DATA_RILEVAZIONE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="182" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement x="0" y="0" width="1600" height="50" uuid="89130bd1-b370-40d6-a9cd-96af88ed43ae">
+					<printWhenExpression><![CDATA[$F{TIPOLOGIA_AGG_COD}.equals("AGG_ENTE")]]></printWhenExpression>
+				</reportElement>
+				<parametersMapExpression><![CDATA[$P{REPORT_PARAMETERS_MAP}]]></parametersMapExpression>
+				<subreportParameter name="PARAM_TEMPO_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="PARAM_RILEVAZIONE_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_RILEVAZIONE_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="PARAM_ENTE_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_ENTE_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{REPORT_PARAMETERS_MAP}.get("PARAM_SUBREPORT_01")]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="55" width="1598" height="1" uuid="a3de8e70-2ffc-4e40-affc-b7bb200c5b6e"/>
+			</break>
+			<subreport>
+				<reportElement x="0" y="62" width="1600" height="50" uuid="ead5d629-4a4a-4cae-b9fb-47c3fbb391ad">
+					<printWhenExpression><![CDATA[$F{TIPOLOGIA_AGG_COD}.equals("AGG_TIPO_ENTE")]]></printWhenExpression>
+				</reportElement>
+				<parametersMapExpression><![CDATA[$P{REPORT_PARAMETERS_MAP}]]></parametersMapExpression>
+				<subreportParameter name="PARAM_TEMPO_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="PARAM_RILEVAZIONE_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_RILEVAZIONE_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="PARAM_ENTE_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_ENTE_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{REPORT_PARAMETERS_MAP}.get("PARAM_SUBREPORT_02")]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement x="0" y="120" width="1598" height="1" uuid="aecb868c-2458-4732-a464-dcfae71e17e7"/>
+			</break>
+			<subreport>
+				<reportElement x="0" y="124" width="1600" height="50" uuid="ce8ddc7d-c563-4c5e-9fec-13e3af59ffe5">
+					<printWhenExpression><![CDATA[$F{TIPOLOGIA_AGG_COD}.equals("AGG_REGIONE")]]></printWhenExpression>
+				</reportElement>
+				<parametersMapExpression><![CDATA[$P{REPORT_PARAMETERS_MAP}]]></parametersMapExpression>
+				<subreportParameter name="PARAM_TEMPO_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="PARAM_RILEVAZIONE_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_RILEVAZIONE_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="PARAM_ENTE_KEY">
+					<subreportParameterExpression><![CDATA[$P{PARAM_ENTE_KEY}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{REPORT_PARAMETERS_MAP}.get("PARAM_SUBREPORT_03")]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

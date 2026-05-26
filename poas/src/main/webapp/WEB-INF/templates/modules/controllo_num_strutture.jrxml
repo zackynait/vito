@@ -1,0 +1,967 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final utlizzo versione della libreria JasperReports6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="controllo_num_strutture" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0eea9227-cb27-48f6-a09b-043aac22d6b4">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="647"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="353"/>
+	<property name="net.sf.jasperreports.export.character.encoding" value="ISO-8859-1"/>
+	<property name="net.sf.jasperreports.default.font.name" value="Arial"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="257"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="736"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<style name="Crosstab_CH_TOP" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.0" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="4.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CG" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.0" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CT" mode="Opaque" forecolor="#000000" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.0" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="2.0" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CH_BOTTOM" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.0" lineColor="#000000"/>
+			<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CD_LEFT" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CD_RIGHT" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="2.0" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Dataset_Dipartimenti" uuid="b5652949-404d-4036-950d-4b036173a3e0">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="312"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="681"/>
+		<parameter name="DIP_PARAM_POAS_KEY" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT A.*
+FROM (
+	SELECT
+	    'DIPGEST' AS DIP_TIPOLOGIA_STRUTTURA_COD,
+	    'DIPARTIMENTI GESTIONALI' AS DIP_TIPOLOGIA_STRUTTURA_DESC,
+	    1 AS DIP_ORDER,
+	    AZIONE.AZIONE_COD AS DIP_AZIONE_COD,
+	    AZIONE.AZIONE_DESC AS DIP_AZIONE_DESC,
+	    CASE 
+	        WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 'AZIONE_DA_MODIFICARE'
+	        WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 'AZIONE_DA_MODIFICARE'
+	        ELSE CONF.CONFIG_COD 
+	    END AS DIP_CONF_AZIONE_COD,
+	    CASE 
+			WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 'Da Modificare'
+			WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 'Da Modificare'
+			ELSE AZIONE.AZIONE_DESC
+	    END AS DIP_CONF_AZIONE_DESC,
+	    CASE 
+	        WHEN DIPGEST.DIPGEST_COD IS NOT NULL THEN 1
+	        ELSE 0
+	    END AS CONTEGGIO
+	FROM PS_AZIONE_T AZIONE
+	    INNER JOIN PS_CONFIG_T CONF ON CONF.CONFIG_REFERENCE_COD=AZIONE.AZIONE_KEY
+	    LEFT JOIN PS_DIPARTIMENTO_GEST_T DIPGEST ON 
+	        DIPGEST.DIPGEST_AZIONE_KEY=AZIONE.AZIONE_KEY
+	        AND DIPGEST.DIPGEST_POAS_KEY=$P{DIP_PARAM_POAS_KEY}
+	UNION ALL
+	SELECT
+	    'DIPFUNZAZ' AS DIP_TIPOLOGIA_STRUTTURA_COD,
+	    'DIPARTIMENTI FUNZIONALI AZIENDALI' AS DIP_TIPOLOGIA_STRUTTURA_DESC,
+	    2 AS DIP_ORDER,
+	    AZIONE.AZIONE_COD AS DIP_AZIONE_COD,
+	    AZIONE.AZIONE_DESC AS DIP_AZIONE_DESC,
+	    CASE 
+	        WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 'AZIONE_DA_MODIFICARE'
+	        WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 'AZIONE_DA_MODIFICARE'
+	        ELSE CONF.CONFIG_COD 
+	    END AS DIP_CONF_AZIONE_COD,
+	    CASE 
+			WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 'Da Modificare'
+			WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 'Da Modificare'
+			ELSE AZIONE.AZIONE_DESC
+	    END AS DIP_CONF_AZIONE_DESC,
+	    CASE 
+	        WHEN DIPFUNZ.DIPFUNZ_COD IS NOT NULL THEN 1
+	        ELSE 0
+	    END AS CONTEGGIO
+	FROM PS_AZIONE_T AZIONE
+	    INNER JOIN PS_CONFIG_T CONF ON CONF.CONFIG_REFERENCE_COD=AZIONE.AZIONE_KEY
+	    LEFT JOIN (
+            SELECT DIPFUNZ.*
+            FROM PS_DIPARTIMENTO_FUNZ_T DIPFUNZ
+            WHERE 
+                DIPFUNZ.DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_AZ')
+                AND DIPFUNZ.DIPFUNZ_POAS_KEY=$P{DIP_PARAM_POAS_KEY}
+        ) DIPFUNZ ON DIPFUNZ.DIPFUNZ_AZIONE_KEY=AZIONE.AZIONE_KEY
+	UNION ALL
+	SELECT
+	    'DIPFUNZIAZ' AS DIP_TIPOLOGIA_STRUTTURA_COD,
+	    'DIPARTIMENTI FUNZIONALI INTERAZIENDALI' AS DIP_TIPOLOGIA_STRUTTURA_DESC,
+	    3 AS DIP_ORDER,
+	    AZIONE.AZIONE_COD AS DIP_AZIONE_COD,
+	    AZIONE.AZIONE_DESC AS DIP_AZIONE_DESC,
+	    CASE 
+	        WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 'AZIONE_DA_MODIFICARE'
+	        WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 'AZIONE_DA_MODIFICARE'
+	        ELSE CONF.CONFIG_COD 
+	    END AS DIP_CONF_AZIONE_COD,
+	    CASE 
+			WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 'Da Modificare'
+			WHEN CONF.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 'Da Modificare'
+			ELSE AZIONE.AZIONE_DESC
+	    END AS DIP_CONF_AZIONE_DESC,
+	    CASE 
+	        WHEN DIPFUNZ.DIPFUNZ_COD IS NOT NULL AND DIPFUNZ_ENTE.MIN_DFE_PRIORITA=1 THEN 1
+	        ELSE 0
+	    END AS CONTEGGIO
+	FROM PS_AZIONE_T AZIONE
+	    INNER JOIN PS_CONFIG_T CONF ON CONF.CONFIG_REFERENCE_COD=AZIONE.AZIONE_KEY
+	    LEFT JOIN (
+            SELECT DIPFUNZ.*
+            FROM PS_DIPARTIMENTO_FUNZ_T DIPFUNZ
+            WHERE 
+                DIPFUNZ.DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_IAZ')
+                AND DIPFUNZ.DIPFUNZ_POAS_KEY=$P{DIP_PARAM_POAS_KEY}
+        ) DIPFUNZ ON DIPFUNZ.DIPFUNZ_AZIONE_KEY=AZIONE.AZIONE_KEY
+		LEFT JOIN PS_POAS_T POAS ON POAS.POAS_KEY=DIPFUNZ.DIPFUNZ_POAS_KEY
+		LEFT JOIN (
+			SELECT DIPFUNZ_POAS_KEY, DIPFUNZ_KEY, MIN(DFE_PRIORITA) AS MIN_DFE_PRIORITA
+			FROM (
+				SELECT 
+					YY.DIPFUNZ_POAS_KEY,
+					YY.DIPFUNZ_KEY,
+					CASE 
+						WHEN XX.DFE_FLAG_ACCETTAZIONE='Y' THEN 1 
+						WHEN XX.DFE_FLAG_ACCETTAZIONE='N' THEN -1 
+						ELSE 0 
+					END AS DFE_PRIORITA 
+				FROM PS_DIPARTIMENTO_FUNZ_ENTE_T XX
+					INNER JOIN PS_DIPARTIMENTO_FUNZ_T YY ON YY.DIPFUNZ_KEY=XX.DFE_DIPFUNZ_KEY
+			) 
+			GROUP BY DIPFUNZ_POAS_KEY, DIPFUNZ_KEY
+		) DIPFUNZ_ENTE ON 
+			DIPFUNZ_ENTE.DIPFUNZ_POAS_KEY=DIPFUNZ.DIPFUNZ_POAS_KEY
+			AND DIPFUNZ_ENTE.DIPFUNZ_KEY=DIPFUNZ.DIPFUNZ_KEY
+	WHERE DIPFUNZ_ENTE.MIN_DFE_PRIORITA=1
+) A
+ORDER BY
+	A.DIP_ORDER ASC,
+	CASE 
+		WHEN A.DIP_CONF_AZIONE_COD='AZIONE_MANTENERE' THEN 1
+		WHEN A.DIP_CONF_AZIONE_COD='AZIONE_SOPPRIMERE' THEN 2
+		WHEN A.DIP_CONF_AZIONE_COD='AZIONE_DA_MODIFICARE' THEN 3
+		WHEN A.DIP_CONF_AZIONE_COD='AZIONE_ATTIVARE' THEN 4
+		ELSE 5
+	END ASC]]>
+		</queryString>
+		<field name="DIP_TIPOLOGIA_STRUTTURA_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIP_TIPOLOGIA_STRUTTURA_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIP_TIPOLOGIA_STRUTTURA_COD"/>
+		</field>
+		<field name="DIP_TIPOLOGIA_STRUTTURA_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIP_TIPOLOGIA_STRUTTURA_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIP_TIPOLOGIA_STRUTTURA_DESC"/>
+		</field>
+		<field name="DIP_ORDER" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="DIP_ORDER"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIP_ORDER"/>
+		</field>
+		<field name="DIP_AZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIP_AZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIP_AZIONE_COD"/>
+		</field>
+		<field name="DIP_AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIP_AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIP_AZIONE_DESC"/>
+		</field>
+		<field name="DIP_CONF_AZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIP_CONF_AZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIP_CONF_AZIONE_COD"/>
+		</field>
+		<field name="DIP_CONF_AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIP_CONF_AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIP_CONF_AZIONE_DESC"/>
+		</field>
+		<field name="CONTEGGIO" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="CONTEGGIO"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONTEGGIO"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_Strutture" uuid="4828fea9-f4f9-49be-ad76-52cd02d44a91">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="233"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="760"/>
+		<parameter name="UORG_PARAM_POAS_KEY" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT A.*
+FROM (
+	SELECT
+	    Z.TIPOLOGIA_STRUTTURA_COD AS UORG_TIPOLOGIA_STRUTTURA_COD,
+	    Z.TIPOLOGIA_STRUTTURA_DESC AS UORG_TIPOLOGIA_STRUTTURA_DESC,
+	    Z.AZIONE_COD AS UORG_AZIONE_COD,
+	    Z.AZIONE_DESC AS UORG_AZIONE_DESC,
+	    CASE 
+	        WHEN Z.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 'AZIONE_DA_MODIFICARE'
+	        WHEN Z.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 'AZIONE_DA_MODIFICARE'
+	        ELSE Z.CONFIG_COD 
+	    END AS UORG_CONF_AZIONE_COD,
+	    CASE 
+            WHEN Z.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 'Da Modificare'
+            WHEN Z.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 'Da Modificare'
+            ELSE Z.AZIONE_DESC
+	    END AS UORG_CONF_AZIONE_DESC,
+        CASE 
+            WHEN Z.CONFIG_COD='AZIONE_MANTENERE' THEN 1
+            WHEN Z.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 2
+            WHEN Z.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' OR Z.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' THEN 3
+            WHEN Z.CONFIG_COD='AZIONE_ATTIVARE' THEN 4
+            ELSE 5
+        END UORG_CONF_AZIONE_ORDER, 
+	    CASE 
+	        WHEN UORG.UORG_COD IS NOT NULL THEN 1
+	        ELSE 0
+	    END AS CONTEGGIO
+	FROM (
+        SELECT 
+            X.AZIONE_KEY, 
+            X.AZIONE_COD, 
+            X.AZIONE_DESC, 
+            X.CONFIG_COD,
+            Y.TIPOLOGIA_STRUTTURA_KEY, 
+            Y.TIPOLOGIA_STRUTTURA_COD,
+            UPPER(Y.TIPOLOGIA_STRUTTURA_DESC) AS TIPOLOGIA_STRUTTURA_DESC
+        FROM (
+            SELECT AZIONE.AZIONE_KEY, AZIONE.AZIONE_COD, AZIONE.AZIONE_DESC, CONF.CONFIG_COD
+            FROM PS_AZIONE_T AZIONE
+                INNER JOIN PS_CONFIG_T CONF ON CONF.CONFIG_REFERENCE_COD=AZIONE.AZIONE_KEY
+        ) X, (
+            SELECT DISTINCT 
+                TIPO_STR_REL.TSR_TIPOLOGIA_STRUTTURA_KEY,
+                TIPO_STR.TIPOLOGIA_STRUTTURA_KEY,
+                TIPO_STR.TIPOLOGIA_STRUTTURA_COD,
+                TIPO_STR.TIPOLOGIA_STRUTTURA_DESC
+            FROM PS_POAS_T POAS
+                INNER JOIN PS_ENTE_T ENTE ON ENTE.ENTE_KEY=POAS.POAS_ENTE_KEY
+                INNER JOIN PS_TIPOLOGIA_STRUTTURA_REL_T TIPO_STR_REL ON
+                    TIPO_STR_REL.TSR_TIPOLOGIA_ENTE_KEY=ENTE.ENTE_TIPOLOGIA_ENTE_KEY
+                INNER JOIN PS_TIPOLOGIA_STRUTTURA_T TIPO_STR ON TIPO_STR.TIPOLOGIA_STRUTTURA_KEY=TIPO_STR_REL.TSR_TIPOLOGIA_STRUTTURA_KEY
+            WHERE 
+                TIPO_STR_REL.TSR_CATEGORIA_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD IN ('CATEGORIA_STRUTTURA_DIP', 'CATEGORIA_STRUTTURA_DIR'))
+                AND POAS.POAS_KEY=$P{UORG_PARAM_POAS_KEY}
+        ) Y
+    ) Z LEFT JOIN PS_UNITA_ORGANIZZATIVA_T UORG ON
+        UORG.UORG_AZIONE_KEY=Z.AZIONE_KEY
+        AND UORG.UORG_TIPOLOGIA_STRUTTURA_KEY=Z.TIPOLOGIA_STRUTTURA_KEY
+        AND UORG.UORG_POAS_KEY=$P{UORG_PARAM_POAS_KEY}
+) A
+ORDER BY A.UORG_TIPOLOGIA_STRUTTURA_COD ASC, A.UORG_CONF_AZIONE_ORDER ASC]]>
+		</queryString>
+		<field name="UORG_TIPOLOGIA_STRUTTURA_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_TIPOLOGIA_STRUTTURA_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_TIPOLOGIA_STRUTTURA_COD"/>
+		</field>
+		<field name="UORG_TIPOLOGIA_STRUTTURA_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_TIPOLOGIA_STRUTTURA_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_TIPOLOGIA_STRUTTURA_DESC"/>
+		</field>
+		<field name="UORG_AZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_AZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_AZIONE_COD"/>
+		</field>
+		<field name="UORG_AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_AZIONE_DESC"/>
+		</field>
+		<field name="UORG_CONF_AZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_CONF_AZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_CONF_AZIONE_COD"/>
+		</field>
+		<field name="UORG_CONF_AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_CONF_AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_CONF_AZIONE_DESC"/>
+		</field>
+		<field name="UORG_CONF_AZIONE_ORDER" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_CONF_AZIONE_ORDER"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_CONF_AZIONE_ORDER"/>
+		</field>
+		<field name="CONTEGGIO" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="CONTEGGIO"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONTEGGIO"/>
+		</field>
+	</subDataset>
+	<parameter name="PARAM_POAS_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_DATA_ELABORAZIONE" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT 
+	ENTE.ENTE_COD || ' - ' || ENTE.ENTE_DESC AS ENTE_DESC,
+	TEMPO_PROP.TEMPO_DESC AS PERIODO_POAS_PROPOSTO,
+    TEMPO_VIG.TEMPO_DESC AS PERIODO_POAS_VIGENTE
+FROM PS_POAS_T POAS 
+	INNER JOIN PS_ENTE_T ENTE ON ENTE.ENTE_KEY=POAS.POAS_ENTE_KEY 
+	INNER JOIN PS_TEMPO_T TEMPO_PROP ON TEMPO_PROP.TEMPO_KEY=POAS.POAS_TEMPO_KEY
+	LEFT JOIN (
+		SELECT POAS_KEY, POAS_TEMPO_KEY, POAS_ENTE_KEY
+		FROM (
+			SELECT POAS_KEY, POAS_TEMPO_KEY, POAS_ENTE_KEY, RANK() OVER(PARTITION BY POAS_ENTE_KEY ORDER BY POAS_DATA_INS DESC) AS POAS_RANK
+			FROM PS_POAS_T
+			WHERE POAS_STATO_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD IN ('STATO_APPROVATO', 'STATO_APPROVATO_CON_PRESCRIZIONE', 'STATO_MODIFICATO'))
+		)
+		WHERE POAS_RANK=1
+	) POAS_VIG ON POAS_VIG.POAS_ENTE_KEY=ENTE.ENTE_KEY
+    LEFT JOIN PS_TEMPO_T TEMPO_VIG ON TEMPO_VIG.TEMPO_KEY=POAS_VIG.POAS_TEMPO_KEY
+WHERE POAS.POAS_KEY=$P{PARAM_POAS_KEY}]]>
+	</queryString>
+	<field name="ENTE_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+	</field>
+	<field name="PERIODO_POAS_PROPOSTO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PERIODO_POAS_PROPOSTO"/>
+		<property name="com.jaspersoft.studio.field.label" value="PERIODO_POAS_PROPOSTO"/>
+	</field>
+	<field name="PERIODO_POAS_VIGENTE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PERIODO_POAS_VIGENTE"/>
+		<property name="com.jaspersoft.studio.field.label" value="PERIODO_POAS_VIGENTE"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="90" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="30" width="802" height="30" uuid="7a3d000e-7cd1-4d00-a892-69c0b9ab6ab6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true" pdfEncoding="Cp1252"/>
+				</textElement>
+				<text><![CDATA[Tabella Comparativa - Riepilogo delle variazioni proposte]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="0" width="802" height="30" uuid="ec9970b7-e1c8-46c5-b2fe-a795dffbfe24"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true" pdfEncoding="Cp1252"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="60" width="802" height="30" uuid="20b67830-0371-4d98-aeb5-933eb2841ec7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false" pdfEncoding="Cp1252"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Vigente (" + ($F{PERIODO_POAS_VIGENTE} != null ? $F{PERIODO_POAS_VIGENTE} : "-") + ") - Proposta (" + $F{PERIODO_POAS_PROPOSTO} + ")"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="160" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<crosstab horizontalPosition="Center" ignoreWidth="false">
+				<reportElement style="Crosstab_CD_LEFT" x="0" y="0" width="802" height="160" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="a59b2e77-e48d-4954-80b9-c7dc6592cad8">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+					<property name="com.jaspersoft.studio.crosstab.style.header" value="Crosstab_CH_TOP"/>
+					<property name="com.jaspersoft.studio.crosstab.style.group" value="Crosstab_CG"/>
+					<property name="com.jaspersoft.studio.crosstab.style.total" value="Crosstab_CT"/>
+					<property name="com.jaspersoft.studio.crosstab.style.detail" value="Crosstab_CD"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<crosstabDataset isDataPreSorted="true">
+					<dataset>
+						<datasetRun subDataset="Dataset_Dipartimenti" uuid="ddf86997-9819-47de-8cc7-703e8df658e4">
+							<datasetParameter name="DIP_PARAM_POAS_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_POAS_KEY}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+					</dataset>
+				</crosstabDataset>
+				<crosstabHeaderCell>
+					<cellContents mode="Opaque" style="Crosstab_CH_TOP">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<staticText>
+							<reportElement x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="07a979cd-c4f0-48df-b5a5-fc0091725b14"/>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+							</textElement>
+							<text><![CDATA[Dipartimenti]]></text>
+						</staticText>
+						<staticText>
+							<reportElement x="100" y="0" width="100" height="30" uuid="5a8e5bb1-43b0-4767-90da-865f4f82ce83"/>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+							</textElement>
+							<text><![CDATA[Mantenuti uguali]]></text>
+						</staticText>
+					</cellContents>
+				</crosstabHeaderCell>
+				<rowGroup name="DIP_TIPOLOGIA_STRUTTURA_DESC" width="200" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{DIP_TIPOLOGIA_STRUTTURA_DESC}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents mode="Opaque" style="Crosstab_CD_LEFT">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement stretchType="ContainerHeight" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="33792a87-dc16-4677-a6bb-9098f5803182">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+									<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" pdfEncoding="Cp1252"/>
+									<paragraph leftIndent="2" rightIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{DIP_TIPOLOGIA_STRUTTURA_DESC}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement stretchType="ContainerHeight" mode="Opaque" x="100" y="0" width="100" height="30" forecolor="#000000" backcolor="#FCC2B3" uuid="0e02d1c8-77c5-4fca-b9a1-14e3b75224bf"/>
+								<box>
+									<pen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+									<font fontName="Arial" pdfEncoding="Cp1252"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE} - $V{CONTEGGIO_ATTIVI}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents mode="Opaque" style="Crosstab_CT">
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+							<staticText>
+								<reportElement stretchType="ContainerHeight" x="0" y="0" width="100" height="30" uuid="5f1a4098-c7b5-43a0-8333-4f8c57b6f576"/>
+								<box>
+									<topPen lineWidth="2.0"/>
+								</box>
+								<text><![CDATA[]]></text>
+							</staticText>
+							<textField textAdjust="StretchHeight">
+								<reportElement stretchType="ContainerHeight" mode="Opaque" x="100" y="0" width="100" height="30" forecolor="#000000" backcolor="#FCC2B3" uuid="7319ed4b-bd97-4a48-878e-2b03ea67083a"/>
+								<box>
+									<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" pdfEncoding="Cp1252"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE} - $V{CONTEGGIO_ATTIVI}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<columnGroup name="DIP_CONF_AZIONE_DESC" height="30" totalPosition="End">
+					<bucket order="None" class="java.lang.String">
+						<bucketExpression><![CDATA[$F{DIP_CONF_AZIONE_DESC}]]></bucketExpression>
+					</bucket>
+					<crosstabColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab_CH_TOP">
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="7a03f72a-10bf-4ba2-9018-eb3db606a6e8">
+									<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{DIP_CONF_AZIONE_DESC}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabColumnHeader>
+					<crosstabTotalColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab_CH_TOP">
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#000000" backcolor="#FFFFFF" uuid="2932af98-88b5-4c6e-ba4b-9b9ebc626db8"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+								</textElement>
+								<text><![CDATA[Totale]]></text>
+							</staticText>
+							<staticText>
+								<reportElement mode="Opaque" x="100" y="0" width="100" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="0608e843-3b9b-4c97-b635-6b95ad9c5d2e"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+								</textElement>
+								<text><![CDATA[Var %]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalColumnHeader>
+				</columnGroup>
+				<measure name="CONTEGGIO_MEASURE" class="java.lang.Integer" calculation="Sum">
+					<measureExpression><![CDATA[$F{CONTEGGIO}]]></measureExpression>
+				</measure>
+				<measure name="CONTEGGIO_SOPPRESSI" class="java.lang.Integer" calculation="Sum">
+					<measureExpression><![CDATA[$F{DIP_CONF_AZIONE_COD}.equals("AZIONE_SOPPRIMERE") ? $F{CONTEGGIO} : 0]]></measureExpression>
+				</measure>
+				<measure name="CONTEGGIO_ATTIVI" class="java.lang.Integer" calculation="Sum">
+					<measureExpression><![CDATA[$F{DIP_CONF_AZIONE_COD}.equals("AZIONE_ATTIVARE") ? $F{CONTEGGIO} : 0]]></measureExpression>
+				</measure>
+				<crosstabCell width="100" height="30">
+					<cellContents mode="Opaque" style="Crosstab_CD">
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f905d370-4110-413e-bffc-c358bcfd2190"/>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="200" height="30" columnTotalGroup="DIP_CONF_AZIONE_DESC">
+					<cellContents mode="Opaque" style="Crosstab_CD_RIGHT">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement style="Crosstab_CD" stretchType="ContainerHeight" mode="Opaque" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#000000" backcolor="#FCC2B3" uuid="efc11be0-12f0-46fc-acd4-fbaaf24ec529"/>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE} - $V{CONTEGGIO_SOPPRESSI}]]></textFieldExpression>
+						</textField>
+						<textField textAdjust="StretchHeight" pattern="#,##0.00 %" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" x="100" y="0" width="100" height="30" uuid="b566550e-3e13-4fdd-a416-8728d67dc62e"/>
+							<box>
+								<bottomPen lineWidth="2.0"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[((double) $V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}) != 0 ? ((double) ($V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_SOPPRESSI})-($V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}))/((double) $V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}) : "-"]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="100" height="30" rowTotalGroup="DIP_TIPOLOGIA_STRUTTURA_DESC">
+					<cellContents mode="Opaque" style="Crosstab_CH_BOTTOM">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="08cc1e99-8c36-47e7-8c62-6a70e36890a2"/>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="200" height="30" rowTotalGroup="DIP_TIPOLOGIA_STRUTTURA_DESC" columnTotalGroup="DIP_CONF_AZIONE_DESC">
+					<cellContents mode="Opaque" style="Crosstab_CH_BOTTOM">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<textField textAdjust="StretchHeight">
+							<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#000000" backcolor="#FCC2B3" uuid="c8fcc40b-403b-4a4a-9963-9732c4c4449d"/>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE} - $V{CONTEGGIO_SOPPRESSI}]]></textFieldExpression>
+						</textField>
+						<textField textAdjust="StretchHeight" pattern="#,##0.00 %" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" x="100" y="0" width="100" height="30" uuid="65d342ba-796e-429b-8e72-0c61b5db5289"/>
+							<textElement textAlignment="Center" verticalAlignment="Middle"/>
+							<textFieldExpression><![CDATA[((double) $V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}) != 0 ? ((double) ($V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_SOPPRESSI})-($V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}))/((double) $V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}) : "-"]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+			</crosstab>
+		</band>
+		<band height="160">
+			<crosstab horizontalPosition="Center" ignoreWidth="false">
+				<reportElement style="Crosstab_CG" x="0" y="0" width="802" height="160" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="a51048ac-88e4-4512-8a59-4d1a292f4245">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+					<property name="com.jaspersoft.studio.crosstab.style.header" value="Crosstab_CH_TOP"/>
+					<property name="com.jaspersoft.studio.crosstab.style.group" value="Crosstab_CG"/>
+					<property name="com.jaspersoft.studio.crosstab.style.total" value="Crosstab_CT"/>
+					<property name="com.jaspersoft.studio.crosstab.style.detail" value="Crosstab_CD"/>
+				</reportElement>
+				<crosstabDataset isDataPreSorted="true">
+					<dataset>
+						<datasetRun subDataset="Dataset_Strutture" uuid="ba396e2d-6932-4c22-ad21-2f55d83acf2e">
+							<datasetParameter name="UORG_PARAM_POAS_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_POAS_KEY}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+					</dataset>
+				</crosstabDataset>
+				<crosstabHeaderCell>
+					<cellContents mode="Opaque" style="Crosstab_CH_TOP">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<staticText>
+							<reportElement x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="abd6615f-f1fa-469c-8d7e-85d0637b1a3f"/>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+							</textElement>
+							<text><![CDATA[Strutture]]></text>
+						</staticText>
+						<staticText>
+							<reportElement x="100" y="0" width="100" height="30" uuid="950c59d8-4ede-4584-9303-39427ed192cb">
+								<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							</reportElement>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+							</textElement>
+							<text><![CDATA[Mantenuti uguali]]></text>
+						</staticText>
+					</cellContents>
+				</crosstabHeaderCell>
+				<rowGroup name="UORG_TIPOLOGIA_STRUTTURA_DESC" width="200" totalPosition="End">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$F{UORG_TIPOLOGIA_STRUTTURA_DESC}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents mode="Opaque" style="Crosstab_CD_LEFT">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement style="Crosstab_CD_LEFT" stretchType="ContainerHeight" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="e2101076-d99c-45d5-bf5e-106c6ef7b888">
+									<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+									<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" pdfEncoding="Cp1252"/>
+									<paragraph leftIndent="2" rightIndent="2"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{UORG_TIPOLOGIA_STRUTTURA_DESC}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement stretchType="ContainerHeight" mode="Opaque" x="100" y="0" width="100" height="30" forecolor="#000000" backcolor="#FCC2B3" uuid="41be7b84-5836-42e4-9ece-16f65afb93dd"/>
+								<box>
+									<pen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+									<font fontName="Arial" pdfEncoding="Cp1252"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE} - $V{CONTEGGIO_ATTIVI}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents mode="Opaque" style="Crosstab_CT">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+							<staticText>
+								<reportElement stretchType="ContainerHeight" x="0" y="0" width="100" height="30" uuid="d58380b3-58d8-4bfe-9822-2a3bc12ce2a9"/>
+								<box>
+									<topPen lineWidth="2.0"/>
+									<rightPen lineWidth="1.0"/>
+								</box>
+								<text><![CDATA[]]></text>
+							</staticText>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement stretchType="ContainerHeight" mode="Opaque" x="100" y="0" width="100" height="30" forecolor="#000000" backcolor="#FCC2B3" uuid="a0728c13-cfad-4b89-a560-360085b738a1"/>
+								<box>
+									<topPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" pdfEncoding="Cp1252"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE} - $V{CONTEGGIO_ATTIVI}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<columnGroup name="UORG_CONF_AZIONE_DESC" height="30" totalPosition="End">
+					<bucket order="None" class="java.lang.String">
+						<bucketExpression><![CDATA[$F{UORG_CONF_AZIONE_DESC}]]></bucketExpression>
+					</bucket>
+					<crosstabColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab_CH_TOP">
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="54604edc-4201-4c48-9d8b-df62f94b0cd9"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{UORG_CONF_AZIONE_DESC}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabColumnHeader>
+					<crosstabTotalColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab_CH_TOP">
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#000000" backcolor="#FFFFFF" uuid="5832f772-7c0f-48e0-b064-e52448732709"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+								</textElement>
+								<text><![CDATA[Totale]]></text>
+							</staticText>
+							<staticText>
+								<reportElement mode="Opaque" x="100" y="0" width="100" height="30" forecolor="#000000" backcolor="#FFFFFF" uuid="c8f6bc66-115f-41b8-b0e1-9c87d85478be"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" isBold="true" pdfEncoding="Cp1252"/>
+								</textElement>
+								<text><![CDATA[Var %]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalColumnHeader>
+				</columnGroup>
+				<measure name="CONTEGGIO_MEASURE" class="java.lang.Integer" calculation="Sum">
+					<measureExpression><![CDATA[$F{CONTEGGIO}]]></measureExpression>
+				</measure>
+				<measure name="CONTEGGIO_SOPPRESSI" class="java.lang.Integer" calculation="Sum">
+					<measureExpression><![CDATA[$F{UORG_CONF_AZIONE_COD}.equals("AZIONE_SOPPRIMERE") ? $F{CONTEGGIO} : 0]]></measureExpression>
+				</measure>
+				<measure name="CONTEGGIO_ATTIVI" class="java.lang.Integer" calculation="Sum">
+					<measureExpression><![CDATA[$F{UORG_CONF_AZIONE_COD}.equals("AZIONE_ATTIVARE") ? $F{CONTEGGIO} : 0]]></measureExpression>
+				</measure>
+				<crosstabCell width="100" height="30">
+					<cellContents mode="Opaque" style="Crosstab_CD">
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="503b0a1e-7895-4856-9b48-3068f2f6f397"/>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="200" height="30" columnTotalGroup="UORG_CONF_AZIONE_DESC">
+					<cellContents mode="Opaque" style="Crosstab_CD_RIGHT">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement style="Crosstab_CD" stretchType="ContainerHeight" mode="Opaque" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#000000" backcolor="#FCC2B3" uuid="c28f2c48-50ca-428a-94c5-0c5f103d6525"/>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE} - $V{CONTEGGIO_SOPPRESSI}]]></textFieldExpression>
+						</textField>
+						<textField textAdjust="StretchHeight" pattern="#,##0.00 %" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" x="100" y="0" width="100" height="30" uuid="8a6baa7b-6b0e-4aa5-820b-17b2d1fcb25f"/>
+							<box>
+								<bottomPen lineWidth="2.0"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[((double) $V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}) != 0 ? ((double) ($V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_SOPPRESSI})-($V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}))/((double) $V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}) : "-"]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="100" height="30" rowTotalGroup="UORG_TIPOLOGIA_STRUTTURA_DESC">
+					<cellContents mode="Opaque" style="Crosstab_CH_BOTTOM">
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#000000" uuid="8d24a826-1f7c-47bd-b86b-28b1f6d01d47"/>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+				<crosstabCell width="200" height="30" rowTotalGroup="UORG_TIPOLOGIA_STRUTTURA_DESC" columnTotalGroup="UORG_CONF_AZIONE_DESC">
+					<cellContents mode="Opaque" style="Crosstab_CH_BOTTOM">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="0" width="100" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" forecolor="#000000" backcolor="#FCC2B3" uuid="d8468948-5444-4ab6-80fe-778c36c9ee8b"/>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="2.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" pdfEncoding="Cp1252"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{CONTEGGIO_MEASURE} - $V{CONTEGGIO_SOPPRESSI}]]></textFieldExpression>
+						</textField>
+						<textField textAdjust="StretchHeight" pattern="#,##0.00 %" isBlankWhenNull="true">
+							<reportElement stretchType="ContainerHeight" x="100" y="0" width="100" height="30" uuid="04eb434a-83ac-42bd-ba3d-cbb8759d22f0"/>
+							<textElement textAlignment="Center" verticalAlignment="Middle"/>
+							<textFieldExpression><![CDATA[((double) $V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}) != 0 ? ((double) ($V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_SOPPRESSI})-($V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}))/((double) $V{CONTEGGIO_MEASURE}-$V{CONTEGGIO_ATTIVI}) : "-"]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+			</crosstab>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="30" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="802" height="30" uuid="6a91a625-e9c6-4051-8464-4b3a86017a63"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" pdfEncoding="Cp1252"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Elaborazione del " + $P{PARAM_DATA_ELABORAZIONE} + " - Pagina " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,1329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final utlizzo versione della libreria JasperReports6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="export_conteggio_strutture_03" pageWidth="1200" pageHeight="595" orientation="Landscape" columnWidth="1200" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="008c43dc-d833-4501-8d1a-1f13b070b712">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.rows" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.columns" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.one.page.per.sheet" value="true"/>
+	<property name="net.sf.jasperreports.page.break.no.pagination" value="apply"/>
+	<property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.detect.cell.type" value="true"/>
+	<style name="Table 1_TH" mode="Transparent" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_CH" mode="Transparent" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_TD" mode="Transparent" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Dataset_Riepilogo" whenResourceMissingType="Empty" uuid="898b24f5-ebd4-4a75-885e-f0ab04ed27a7">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="253"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="740"/>
+		<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_SHEET_NAME1" class="java.lang.String" isForPrompting="false" evaluationTime="Early">
+			<defaultValueExpression><![CDATA[$P{PARAM_SHEET_NAME1}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="PARAM_SHEET_NAME2" class="java.lang.String" isForPrompting="false" evaluationTime="Early">
+			<defaultValueExpression><![CDATA[$P{PARAM_SHEET_NAME2}]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[WITH POAS_PREC_APPR AS (
+    SELECT 
+        A.POAS_ENTE_KEY, 
+        A.POAS_TEMPO_KEY,
+        A.POAS_VERSIONE_KEY,
+	    LAST_VALUE(CASE WHEN S.CONFIG_REFERENCE_COD IS NOT NULL THEN E.TEMPO_DESC END IGNORE NULLS) OVER(PARTITION BY A.POAS_ENTE_KEY ORDER BY A.POAS_DATA_INS ASC ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS TEMPO_DESC,
+	    LAST_VALUE(CASE WHEN S.CONFIG_REFERENCE_COD IS NOT NULL THEN F.VERSIONE_DESC END IGNORE NULLS) OVER(PARTITION BY A.POAS_ENTE_KEY ORDER BY A.POAS_DATA_INS ASC ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS VERSIONE_DESC,
+	    LAST_VALUE(CASE WHEN S.CONFIG_REFERENCE_COD IS NOT NULL THEN G.STATO_DESC END IGNORE NULLS) OVER(PARTITION BY A.POAS_ENTE_KEY ORDER BY A.POAS_DATA_INS ASC ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS STATO_DESC,
+		COUNT(S.CONFIG_REFERENCE_COD) OVER(PARTITION BY A.POAS_ENTE_KEY ORDER BY A.POAS_DATA_INS ASC) AS NUM_VERSIONI_APPR
+    FROM PS_POAS_T A
+        INNER JOIN PS_ENTE_T D ON D.ENTE_KEY=A.POAS_ENTE_KEY
+        INNER JOIN PS_TEMPO_T E ON E.TEMPO_KEY=A.POAS_TEMPO_KEY
+        INNER JOIN PS_VERSIONE_T F ON F.VERSIONE_KEY=A.POAS_VERSIONE_KEY
+        INNER JOIN PS_STATO_T G ON G.STATO_KEY=A.POAS_STATO_KEY
+        LEFT JOIN (
+            SELECT DISTINCT CONFIG_REFERENCE_COD 
+            FROM PS_CONFIG_T 
+            WHERE CONFIG_COD IN ('STATO_APPROVATO','STATO_APPROVATO_CON_PRESCRIZIONE','STATO_MODIFICATO')
+        ) S ON S.CONFIG_REFERENCE_COD=A.POAS_STATO_KEY
+    WHERE SYSDATE BETWEEN D.ENTE_DATA_INIZIO_VAL AND D.ENTE_DATA_FINE_VAL AND D.ENTE_FLAG_REALE='Y' AND D.ENTE_FLAG_LOMBARDO='Y'
+)
+SELECT
+	D.ENTE_COD,
+	D.ENTE_DESC,
+	NVL(X.TEMPO_DESC, CASE WHEN S.CONFIG_REFERENCE_COD IS NOT NULL THEN E.TEMPO_DESC END) AS TEMPO_ULT_APPR_DESC,
+	NVL(X.VERSIONE_DESC, CASE WHEN S.CONFIG_REFERENCE_COD IS NOT NULL THEN F.VERSIONE_DESC END) AS VERSIONE_ULT_APPR_DESC,
+	NVL(X.STATO_DESC, CASE WHEN S.CONFIG_REFERENCE_COD IS NOT NULL THEN G.STATO_DESC END) AS STATO_ULT_APPR_DESC,
+	E.TEMPO_DESC,
+	F.VERSIONE_DESC,
+	G.STATO_DESC,
+    X.NUM_VERSIONI_APPR
+FROM (
+		SELECT POAS_ENTE_KEY, POAS_TEMPO_KEY, POAS_VERSIONE_KEY, POAS_STATO_KEY
+		FROM (
+			SELECT
+				A.POAS_ENTE_KEY, A.POAS_TEMPO_KEY, A.POAS_VERSIONE_KEY, A.POAS_STATO_KEY,
+				RANK() OVER(PARTITION BY A.POAS_ENTE_KEY ORDER BY A.POAS_DATA_INS DESC) AS POAS_RANK
+			FROM PS_POAS_T A
+			WHERE
+                1=1
+                $P!{PARAM_TEMPO_KEY}
+		)
+		WHERE POAS_RANK=1
+	) A
+    INNER JOIN PS_ENTE_T D ON D.ENTE_KEY=A.POAS_ENTE_KEY
+    INNER JOIN PS_TEMPO_T E ON E.TEMPO_KEY=A.POAS_TEMPO_KEY
+    INNER JOIN PS_VERSIONE_T F ON F.VERSIONE_KEY=A.POAS_VERSIONE_KEY
+    INNER JOIN PS_STATO_T G ON G.STATO_KEY=A.POAS_STATO_KEY
+    LEFT JOIN POAS_PREC_APPR X ON 
+		X.POAS_ENTE_KEY=A.POAS_ENTE_KEY 
+		AND X.POAS_VERSIONE_KEY=A.POAS_VERSIONE_KEY
+		AND X.POAS_TEMPO_KEY=A.POAS_TEMPO_KEY
+    LEFT JOIN (
+        SELECT DISTINCT CONFIG_REFERENCE_COD 
+        FROM PS_CONFIG_T 
+        WHERE CONFIG_COD IN ('STATO_APPROVATO','STATO_APPROVATO_CON_PRESCRIZIONE','STATO_MODIFICATO')
+    ) S ON S.CONFIG_REFERENCE_COD=A.POAS_STATO_KEY		
+WHERE SYSDATE BETWEEN D.ENTE_DATA_INIZIO_VAL AND D.ENTE_DATA_FINE_VAL AND D.ENTE_FLAG_REALE='Y' AND D.ENTE_FLAG_LOMBARDO='Y'
+ORDER BY D.ENTE_COD ASC]]>
+		</queryString>
+		<field name="ENTE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_COD"/>
+		</field>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="TEMPO_ULT_APPR_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TEMPO_ULT_APPR_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TEMPO_ULT_APPR_DESC"/>
+		</field>
+		<field name="VERSIONE_ULT_APPR_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="VERSIONE_ULT_APPR_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="VERSIONE_ULT_APPR_DESC"/>
+		</field>
+		<field name="STATO_ULT_APPR_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="STATO_ULT_APPR_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="STATO_ULT_APPR_DESC"/>
+		</field>
+		<field name="TEMPO_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TEMPO_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TEMPO_DESC"/>
+		</field>
+		<field name="VERSIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="VERSIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="VERSIONE_DESC"/>
+		</field>
+		<field name="STATO_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="STATO_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="STATO_DESC"/>
+		</field>
+		<field name="NUM_VERSIONI_APPR" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="NUM_VERSIONI_APPR"/>
+			<property name="com.jaspersoft.studio.field.label" value="NUM_VERSIONI_APPR"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_Conteggio" whenResourceMissingType="Empty" uuid="80cfd696-d8db-4edc-9078-aa4b8b24b57f">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="311"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="682"/>
+		<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_SHEET_NAME1" class="java.lang.String" isForPrompting="false" evaluationTime="Early">
+			<defaultValueExpression><![CDATA[$P{PARAM_SHEET_NAME1}]]></defaultValueExpression>
+		</parameter>
+		<parameter name="PARAM_SHEET_NAME2" class="java.lang.String" isForPrompting="false" evaluationTime="Early">
+			<defaultValueExpression><![CDATA[$P{PARAM_SHEET_NAME2}]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[WITH POAS_PREC_APPR AS (
+    SELECT 
+        A.POAS_ENTE_KEY, 
+		A.POAS_VERSIONE_KEY,
+	    NVL(LAST_VALUE(CASE WHEN S.CONFIG_REFERENCE_COD IS NOT NULL THEN A.POAS_VERSIONE_KEY END IGNORE NULLS) OVER(PARTITION BY A.POAS_ENTE_KEY ORDER BY A.POAS_DATA_INS ASC ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), CASE WHEN S.CONFIG_REFERENCE_COD IS NOT NULL THEN A.POAS_VERSIONE_KEY END) AS POAS_ULT_APPR_VERSIONE_KEY,
+	    COUNT(S.CONFIG_REFERENCE_COD) OVER(PARTITION BY A.POAS_ENTE_KEY ORDER BY A.POAS_DATA_INS ASC) AS NUM_VERSIONI_APPR
+    FROM PS_POAS_T A
+        INNER JOIN PS_ENTE_T D ON D.ENTE_KEY=A.POAS_ENTE_KEY
+        INNER JOIN PS_TEMPO_T E ON E.TEMPO_KEY=A.POAS_TEMPO_KEY
+        INNER JOIN PS_VERSIONE_T F ON F.VERSIONE_KEY=A.POAS_VERSIONE_KEY
+        INNER JOIN PS_STATO_T G ON G.STATO_KEY=A.POAS_STATO_KEY
+        LEFT JOIN (
+            SELECT DISTINCT CONFIG_REFERENCE_COD 
+            FROM PS_CONFIG_T 
+            WHERE CONFIG_COD IN ('STATO_APPROVATO','STATO_APPROVATO_CON_PRESCRIZIONE','STATO_MODIFICATO')
+        ) S ON A.POAS_STATO_KEY=S.CONFIG_REFERENCE_COD
+    WHERE SYSDATE BETWEEN D.ENTE_DATA_INIZIO_VAL AND D.ENTE_DATA_FINE_VAL AND D.ENTE_FLAG_REALE='Y' AND D.ENTE_FLAG_LOMBARDO='Y'
+), POAS_CURRENT AS (
+    SELECT POAS_KEY, POAS_ENTE_KEY, POAS_TEMPO_KEY, POAS_VERSIONE_KEY, POAS_STATO_KEY
+    FROM (
+        SELECT
+            A.POAS_KEY, A.POAS_ENTE_KEY, A.POAS_TEMPO_KEY, A.POAS_VERSIONE_KEY, A.POAS_STATO_KEY,
+            RANK() OVER(PARTITION BY A.POAS_ENTE_KEY ORDER BY A.POAS_DATA_INS DESC) AS POAS_RANK
+        FROM PS_POAS_T A
+        WHERE 
+            1=1
+            $P!{PARAM_TEMPO_KEY}
+    )
+    WHERE POAS_RANK=1
+)
+SELECT 
+	A.TIPOLOGIA_COD, 
+	A.TIPOLOGIA_DESC, 
+	A.TIPOLOGIA_LIV1_ORDINE, 
+	A.TIPOLOGIA_LIV2_ORDINE, 
+	SUM(A.TOTALE_VIGENTE) AS TOTALE_VIGENTE,
+    SUM(A.NUM_DA_MANTENERE) AS NUM_DA_MANTENERE,
+    SUM(A.NUM_DA_CESSARE) AS NUM_DA_CESSARE,
+    SUM(A.NUM_DA_MODIFICARE) AS NUM_DA_MODIFICARE,
+    SUM(A.NUM_DA_ATTIVARE) AS NUM_DA_ATTIVARE,
+    SUM(A.TOTALE) AS TOTALE,
+    SUM(A.DELTA) AS DELTA,
+    (CASE WHEN SUM(A.TOTALE_VIGENTE)>0 THEN SUM(A.DELTA)/SUM(A.TOTALE_VIGENTE) END) AS VAR
+FROM (
+	SELECT A.*, A.TOTALE-A.TOTALE_VIGENTE AS DELTA
+	FROM (
+		SELECT
+            Y.TIPOLOGIA_COD,
+			Y.TIPOLOGIA_DESC,
+			Y.TIPOLOGIA_LIV1_ORDINE,
+			Y.TIPOLOGIA_LIV2_ORDINE,
+            Y.ENTE_KEY,
+			Y.ENTE_COD,
+			Y.ENTE_DESC,
+			Y.TIPOLOGIA_ENTE_COD,
+			Y.TIPOLOGIA_ENTE_DESC,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_MANTENERE ELSE NUM_DA_MANTENERE+NUM_DA_MODIFICARE+NUM_DA_ATTIVARE END) AS NUM_DA_MANTENERE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_CESSARE ELSE 0 END) AS NUM_DA_CESSARE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_MODIFICARE ELSE 0 END) AS NUM_DA_MODIFICARE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_ATTIVARE ELSE 0 END) AS NUM_DA_ATTIVARE,
+            Y.TOTALE,
+            COALESCE((X.NUM_VIG_DA_MANTENERE+X.NUM_VIG_DA_MODIFICARE+X.NUM_VIG_DA_ATTIVARE),0) AS TOTALE_VIGENTE		
+		FROM (
+			SELECT 
+				TIPOLOGIA_COD,
+				TIPOLOGIA_DESC,
+				1 AS TIPOLOGIA_LIV1_ORDINE,
+				0 AS TIPOLOGIA_LIV2_ORDINE,
+                ENTE_KEY,
+				ENTE_COD,
+				ENTE_DESC,
+				TIPOLOGIA_ENTE_COD,
+				TIPOLOGIA_ENTE_DESC,
+				SUM(NUM_DA_MANTENERE) AS NUM_DA_MANTENERE,
+				SUM(NUM_DA_CESSARE) AS NUM_DA_CESSARE,
+				SUM(NUM_DA_MODIFICARE) AS NUM_DA_MODIFICARE,
+				SUM(NUM_DA_ATTIVARE) AS NUM_DA_ATTIVARE,
+				SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_ATTIVARE) AS TOTALE,
+                (CASE
+                    WHEN (SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE))<>0 THEN ((SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_ATTIVARE))-(SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE)))/(SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE))
+                    ELSE NULL
+                 END) AS VAR
+			FROM (
+				SELECT 
+					'DIPGEST' AS TIPOLOGIA_COD,
+					'DIPARTIMENTI GESTIONALI' AS TIPOLOGIA_DESC,
+					D.ENTE_KEY,
+					D.ENTE_COD,
+					D.ENTE_DESC,
+					E.TIPOLOGIA_ENTE_COD,
+					E.TIPOLOGIA_ENTE_DESC,
+					(CASE WHEN C.CONFIG_COD='AZIONE_MANTENERE' THEN 1 ELSE 0 END) AS NUM_DA_MANTENERE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 1 ELSE 0 END) AS NUM_DA_CESSARE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' OR C.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 1 ELSE 0 END) AS NUM_DA_MODIFICARE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_ATTIVARE' THEN 1 ELSE 0 END) AS NUM_DA_ATTIVARE
+				FROM PS_DIPARTIMENTO_GEST_T B 
+					INNER JOIN POAS_CURRENT A ON A.POAS_KEY=B.DIPGEST_POAS_KEY
+					INNER JOIN PS_CONFIG_T C ON C.CONFIG_REFERENCE_COD=B.DIPGEST_AZIONE_KEY
+					INNER JOIN PS_ENTE_T D ON D.ENTE_KEY=A.POAS_ENTE_KEY
+					INNER JOIN PS_TIPOLOGIA_ENTE_T E ON E.TIPOLOGIA_ENTE_KEY=D.ENTE_TIPOLOGIA_ENTE_KEY
+				WHERE SYSDATE BETWEEN D.ENTE_DATA_INIZIO_VAL AND D.ENTE_DATA_FINE_VAL AND D.ENTE_FLAG_REALE='Y' AND D.ENTE_FLAG_LOMBARDO='Y'
+			)
+			GROUP BY TIPOLOGIA_COD, TIPOLOGIA_DESC, ENTE_KEY, ENTE_COD, ENTE_DESC, TIPOLOGIA_ENTE_COD, TIPOLOGIA_ENTE_DESC
+		) Y LEFT JOIN (
+			SELECT
+               	A.POAS_ENTE_KEY, 
+               	BB.NUM_VERSIONI_APPR,
+				SUM(CASE WHEN CC.CONFIG_COD='AZIONE_MANTENERE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_MANTENERE,
+				SUM(CASE WHEN CC.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_CESSARE,
+				SUM(CASE WHEN (CC.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' OR CC.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA') THEN 1 ELSE 0 END) AS NUM_VIG_DA_MODIFICARE,
+				SUM(CASE WHEN CC.CONFIG_COD='AZIONE_ATTIVARE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_ATTIVARE
+			FROM PS_DIPARTIMENTO_GEST_T B
+				INNER JOIN PS_CONFIG_T CC ON CC.CONFIG_REFERENCE_COD=B.DIPGEST_AZIONE_KEY
+				INNER JOIN PS_POAS_T A ON A.POAS_KEY=B.DIPGEST_POAS_KEY
+				INNER JOIN (
+					SELECT 
+						WW.POAS_KEY, WW.POAS_ENTE_KEY, WW.POAS_TEMPO_KEY, 
+						WW.POAS_VERSIONE_KEY, WW.POAS_STATO_KEY, 
+						XX.POAS_ULT_APPR_VERSIONE_KEY, XX.NUM_VERSIONI_APPR
+					FROM POAS_CURRENT WW 
+						INNER JOIN POAS_PREC_APPR XX ON 
+							XX.POAS_ENTE_KEY=WW.POAS_ENTE_KEY 
+							AND XX.POAS_VERSIONE_KEY=WW.POAS_VERSIONE_KEY
+				) BB ON 
+					BB.POAS_ENTE_KEY=A.POAS_ENTE_KEY 
+					AND BB.POAS_ULT_APPR_VERSIONE_KEY=A.POAS_VERSIONE_KEY
+			GROUP BY A.POAS_ENTE_KEY, BB.NUM_VERSIONI_APPR
+		) X ON X.POAS_ENTE_KEY=Y.ENTE_KEY
+	) A
+	UNION
+	SELECT A.*, A.TOTALE-A.TOTALE_VIGENTE AS DELTA
+	FROM (
+		SELECT
+            Y.TIPOLOGIA_COD,
+			Y.TIPOLOGIA_DESC,
+			Y.TIPOLOGIA_LIV1_ORDINE,
+			Y.TIPOLOGIA_LIV2_ORDINE,
+            Y.ENTE_KEY,
+			Y.ENTE_COD,
+			Y.ENTE_DESC,
+			Y.TIPOLOGIA_ENTE_COD,
+			Y.TIPOLOGIA_ENTE_DESC,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_MANTENERE ELSE NUM_DA_MANTENERE+NUM_DA_MODIFICARE+NUM_DA_ATTIVARE END) AS NUM_DA_MANTENERE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_CESSARE ELSE 0 END) AS NUM_DA_CESSARE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_MODIFICARE ELSE 0 END) AS NUM_DA_MODIFICARE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_ATTIVARE ELSE 0 END) AS NUM_DA_ATTIVARE,
+            Y.TOTALE,
+            COALESCE((X.NUM_VIG_DA_MANTENERE+X.NUM_VIG_DA_MODIFICARE+X.NUM_VIG_DA_ATTIVARE),0) AS TOTALE_VIGENTE		
+		FROM (
+			SELECT 
+				TIPOLOGIA_COD,
+				TIPOLOGIA_DESC,
+				2 AS TIPOLOGIA_LIV1_ORDINE,
+				0 AS TIPOLOGIA_LIV2_ORDINE,
+                ENTE_KEY,
+				ENTE_COD,
+				ENTE_DESC,
+				TIPOLOGIA_ENTE_COD,
+				TIPOLOGIA_ENTE_DESC,
+				SUM(NUM_DA_MANTENERE) AS NUM_DA_MANTENERE,
+				SUM(NUM_DA_CESSARE) AS NUM_DA_CESSARE,
+				SUM(NUM_DA_MODIFICARE) AS NUM_DA_MODIFICARE,
+				SUM(NUM_DA_ATTIVARE) AS NUM_DA_ATTIVARE,
+				SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_ATTIVARE) AS TOTALE,
+                (CASE
+                    WHEN (SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE))<>0 THEN ((SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_ATTIVARE))-(SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE)))/(SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE))
+                    ELSE NULL
+                 END) AS VAR
+			FROM (
+				SELECT 
+					'DIPFUNZ_AZ' AS TIPOLOGIA_COD,
+					'DIPARTIMENTI FUNZIONALI AZIENDALI' AS TIPOLOGIA_DESC,
+					D.ENTE_KEY,
+					D.ENTE_COD,
+					D.ENTE_DESC,
+					E.TIPOLOGIA_ENTE_COD,
+					E.TIPOLOGIA_ENTE_DESC,
+					(CASE WHEN C.CONFIG_COD='AZIONE_MANTENERE' THEN 1 ELSE 0 END) AS NUM_DA_MANTENERE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 1 ELSE 0 END) AS NUM_DA_CESSARE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' OR C.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 1 ELSE 0 END) AS NUM_DA_MODIFICARE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_ATTIVARE' THEN 1 ELSE 0 END) AS NUM_DA_ATTIVARE
+				FROM PS_DIPARTIMENTO_FUNZ_T B
+					INNER JOIN POAS_CURRENT A ON A.POAS_KEY=B.DIPFUNZ_POAS_KEY
+					INNER JOIN PS_CONFIG_T C ON C.CONFIG_REFERENCE_COD=B.DIPFUNZ_AZIONE_KEY
+					INNER JOIN PS_ENTE_T D ON D.ENTE_KEY=A.POAS_ENTE_KEY
+					INNER JOIN PS_TIPOLOGIA_ENTE_T E ON E.TIPOLOGIA_ENTE_KEY=D.ENTE_TIPOLOGIA_ENTE_KEY
+				WHERE 
+					SYSDATE BETWEEN D.ENTE_DATA_INIZIO_VAL AND D.ENTE_DATA_FINE_VAL AND D.ENTE_FLAG_REALE='Y' AND D.ENTE_FLAG_LOMBARDO='Y'
+					AND B.DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_AZ')
+			)
+			GROUP BY TIPOLOGIA_COD, TIPOLOGIA_DESC, ENTE_KEY, ENTE_COD, ENTE_DESC, TIPOLOGIA_ENTE_COD, TIPOLOGIA_ENTE_DESC
+		) Y LEFT JOIN (
+			SELECT
+               	A.POAS_ENTE_KEY, 
+               	BB.NUM_VERSIONI_APPR,
+				SUM(CASE WHEN CC.CONFIG_COD='AZIONE_MANTENERE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_MANTENERE,
+				SUM(CASE WHEN CC.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_CESSARE,
+				SUM(CASE WHEN (CC.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' OR CC.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA') THEN 1 ELSE 0 END) AS NUM_VIG_DA_MODIFICARE,
+				SUM(CASE WHEN CC.CONFIG_COD='AZIONE_ATTIVARE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_ATTIVARE
+			FROM PS_DIPARTIMENTO_FUNZ_T B
+				INNER JOIN PS_CONFIG_T CC ON CC.CONFIG_REFERENCE_COD=B.DIPFUNZ_AZIONE_KEY
+				INNER JOIN PS_POAS_T A ON A.POAS_KEY=B.DIPFUNZ_POAS_KEY
+				INNER JOIN (
+					SELECT 
+						WW.POAS_KEY, WW.POAS_ENTE_KEY, WW.POAS_TEMPO_KEY, 
+						WW.POAS_VERSIONE_KEY, WW.POAS_STATO_KEY, 
+						XX.POAS_ULT_APPR_VERSIONE_KEY, XX.NUM_VERSIONI_APPR
+					FROM POAS_CURRENT WW 
+						INNER JOIN POAS_PREC_APPR XX ON 
+							XX.POAS_ENTE_KEY=WW.POAS_ENTE_KEY 
+							AND XX.POAS_VERSIONE_KEY=WW.POAS_VERSIONE_KEY
+				) BB ON 
+					BB.POAS_ENTE_KEY=A.POAS_ENTE_KEY 
+					AND BB.POAS_ULT_APPR_VERSIONE_KEY=A.POAS_VERSIONE_KEY
+			WHERE B.DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_AZ')
+			GROUP BY A.POAS_ENTE_KEY, BB.NUM_VERSIONI_APPR
+		) X ON X.POAS_ENTE_KEY=Y.ENTE_KEY		
+	) A
+	UNION
+	SELECT A.*, A.TOTALE-A.TOTALE_VIGENTE AS DELTA
+	FROM (
+		SELECT
+            Y.TIPOLOGIA_COD,
+			Y.TIPOLOGIA_DESC,
+			Y.TIPOLOGIA_LIV1_ORDINE,
+			Y.TIPOLOGIA_LIV2_ORDINE,
+            Y.ENTE_KEY,
+			Y.ENTE_COD,
+			Y.ENTE_DESC,
+			Y.TIPOLOGIA_ENTE_COD,
+			Y.TIPOLOGIA_ENTE_DESC,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_MANTENERE ELSE NUM_DA_MANTENERE+NUM_DA_MODIFICARE+NUM_DA_ATTIVARE END) AS NUM_DA_MANTENERE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_CESSARE ELSE 0 END) AS NUM_DA_CESSARE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_MODIFICARE ELSE 0 END) AS NUM_DA_MODIFICARE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_ATTIVARE ELSE 0 END) AS NUM_DA_ATTIVARE,
+            Y.TOTALE,
+            COALESCE((X.NUM_VIG_DA_MANTENERE+X.NUM_VIG_DA_MODIFICARE+X.NUM_VIG_DA_ATTIVARE),0) AS TOTALE_VIGENTE		
+		FROM (
+			SELECT 
+				TIPOLOGIA_COD,
+				TIPOLOGIA_DESC,
+				3 AS TIPOLOGIA_LIV1_ORDINE,
+				0 AS TIPOLOGIA_LIV2_ORDINE,
+                ENTE_KEY,
+				ENTE_COD,
+				ENTE_DESC,
+				TIPOLOGIA_ENTE_COD,
+				TIPOLOGIA_ENTE_DESC,
+				SUM(NUM_DA_MANTENERE) AS NUM_DA_MANTENERE,
+				SUM(NUM_DA_CESSARE) AS NUM_DA_CESSARE,
+				SUM(NUM_DA_MODIFICARE) AS NUM_DA_MODIFICARE,
+				SUM(NUM_DA_ATTIVARE) AS NUM_DA_ATTIVARE,
+				SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_ATTIVARE) AS TOTALE,
+                (CASE
+                    WHEN (SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE))<>0 THEN ((SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_ATTIVARE))-(SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE)))/(SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE))
+                    ELSE NULL
+                 END) AS VAR
+			FROM (
+				SELECT 
+					'DIPFUNZ_IAZ' AS TIPOLOGIA_COD,
+					'DIPARTIMENTI FUNZIONALI INTERAZIENDALI' AS TIPOLOGIA_DESC,
+					D.ENTE_KEY,
+					D.ENTE_COD,
+					D.ENTE_DESC,
+					E.TIPOLOGIA_ENTE_COD,
+					E.TIPOLOGIA_ENTE_DESC,
+					(CASE WHEN C.CONFIG_COD='AZIONE_MANTENERE' THEN 1 ELSE 0 END) AS NUM_DA_MANTENERE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 1 ELSE 0 END) AS NUM_DA_CESSARE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' OR C.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 1 ELSE 0 END) AS NUM_DA_MODIFICARE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_ATTIVARE' THEN 1 ELSE 0 END) AS NUM_DA_ATTIVARE
+				FROM PS_DIPARTIMENTO_FUNZ_T B 
+					INNER JOIN POAS_CURRENT A ON A.POAS_KEY=B.DIPFUNZ_POAS_KEY
+					INNER JOIN (
+						SELECT DIPFUNZ_POAS_KEY, MIN(DFE_PRIORITA) AS MIN_DFE_PRIORITA
+						FROM (
+							SELECT 
+								YY.DIPFUNZ_POAS_KEY,
+								CASE 
+									WHEN XX.DFE_FLAG_ACCETTAZIONE='Y' THEN 1 
+									WHEN XX.DFE_FLAG_ACCETTAZIONE='N' THEN -1 
+									ELSE 0 
+								END AS DFE_PRIORITA 
+							FROM PS_DIPARTIMENTO_FUNZ_ENTE_T XX
+								INNER JOIN PS_DIPARTIMENTO_FUNZ_T YY ON YY.DIPFUNZ_KEY=XX.DFE_DIPFUNZ_KEY
+						) 
+						GROUP BY DIPFUNZ_POAS_KEY
+	                ) CC ON CC.DIPFUNZ_POAS_KEY=B.DIPFUNZ_POAS_KEY
+					INNER JOIN PS_CONFIG_T C ON C.CONFIG_REFERENCE_COD=B.DIPFUNZ_AZIONE_KEY
+					INNER JOIN PS_ENTE_T D ON D.ENTE_KEY=A.POAS_ENTE_KEY
+					INNER JOIN PS_TIPOLOGIA_ENTE_T E ON E.TIPOLOGIA_ENTE_KEY=D.ENTE_TIPOLOGIA_ENTE_KEY			
+				WHERE 
+					SYSDATE BETWEEN D.ENTE_DATA_INIZIO_VAL AND D.ENTE_DATA_FINE_VAL AND D.ENTE_FLAG_REALE='Y' AND D.ENTE_FLAG_LOMBARDO='Y'
+					AND B.DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_IAZ')
+					AND CC.MIN_DFE_PRIORITA=1
+			)
+			GROUP BY TIPOLOGIA_COD, TIPOLOGIA_DESC, ENTE_KEY, ENTE_COD, ENTE_DESC, TIPOLOGIA_ENTE_COD, TIPOLOGIA_ENTE_DESC
+		) Y LEFT JOIN (
+			SELECT
+               	A.POAS_ENTE_KEY, 
+               	BB.NUM_VERSIONI_APPR,
+				SUM(CASE WHEN C.CONFIG_COD='AZIONE_MANTENERE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_MANTENERE,
+				SUM(CASE WHEN C.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_CESSARE,
+				SUM(CASE WHEN (C.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' OR C.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA') THEN 1 ELSE 0 END) AS NUM_VIG_DA_MODIFICARE,
+				SUM(CASE WHEN C.CONFIG_COD='AZIONE_ATTIVARE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_ATTIVARE
+			FROM PS_DIPARTIMENTO_FUNZ_T B
+				INNER JOIN PS_CONFIG_T C ON C.CONFIG_REFERENCE_COD=B.DIPFUNZ_AZIONE_KEY
+				INNER JOIN PS_POAS_T A ON A.POAS_KEY=B.DIPFUNZ_POAS_KEY
+				INNER JOIN (
+					SELECT DIPFUNZ_POAS_KEY, MIN(DFE_PRIORITA) AS MIN_DFE_PRIORITA
+					FROM (
+						SELECT 
+							YY.DIPFUNZ_POAS_KEY,
+							CASE 
+								WHEN XX.DFE_FLAG_ACCETTAZIONE='Y' THEN 1 
+								WHEN XX.DFE_FLAG_ACCETTAZIONE='N' THEN -1 
+								ELSE 0 
+							END AS DFE_PRIORITA 
+						FROM PS_DIPARTIMENTO_FUNZ_ENTE_T XX
+							INNER JOIN PS_DIPARTIMENTO_FUNZ_T YY ON YY.DIPFUNZ_KEY=XX.DFE_DIPFUNZ_KEY
+					) 
+					GROUP BY DIPFUNZ_POAS_KEY
+                ) CC ON CC.DIPFUNZ_POAS_KEY=B.DIPFUNZ_POAS_KEY
+				INNER JOIN (
+					SELECT 
+						WW.POAS_KEY, WW.POAS_ENTE_KEY, WW.POAS_TEMPO_KEY, 
+						WW.POAS_VERSIONE_KEY, WW.POAS_STATO_KEY, 
+						XX.POAS_ULT_APPR_VERSIONE_KEY, XX.NUM_VERSIONI_APPR
+					FROM POAS_CURRENT WW 
+						INNER JOIN POAS_PREC_APPR XX ON 
+							XX.POAS_ENTE_KEY=WW.POAS_ENTE_KEY 
+							AND XX.POAS_VERSIONE_KEY=WW.POAS_VERSIONE_KEY
+				) BB ON 
+					BB.POAS_ENTE_KEY=A.POAS_ENTE_KEY 
+					AND BB.POAS_ULT_APPR_VERSIONE_KEY=A.POAS_VERSIONE_KEY
+			WHERE 
+				B.DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_IAZ')
+				AND CC.MIN_DFE_PRIORITA=1
+			GROUP BY A.POAS_ENTE_KEY, BB.NUM_VERSIONI_APPR
+		) X ON X.POAS_ENTE_KEY=Y.ENTE_KEY	
+	) A
+	UNION
+	SELECT A.*, A.TOTALE-A.TOTALE_VIGENTE AS DELTA
+	FROM (
+		SELECT
+            Y.TIPOLOGIA_COD,
+			Y.TIPOLOGIA_DESC,
+			Y.TIPOLOGIA_LIV1_ORDINE,
+			Y.TIPOLOGIA_LIV2_ORDINE,
+            Y.ENTE_KEY,
+			Y.ENTE_COD,
+			Y.ENTE_DESC,
+			Y.TIPOLOGIA_ENTE_COD,
+			Y.TIPOLOGIA_ENTE_DESC,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_MANTENERE ELSE NUM_DA_MANTENERE+NUM_DA_MODIFICARE+NUM_DA_ATTIVARE END) AS NUM_DA_MANTENERE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_CESSARE ELSE 0 END) AS NUM_DA_CESSARE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_MODIFICARE ELSE 0 END) AS NUM_DA_MODIFICARE,
+            (CASE WHEN X.NUM_VERSIONI_APPR>1 THEN Y.NUM_DA_ATTIVARE ELSE 0 END) AS NUM_DA_ATTIVARE,
+            Y.TOTALE,
+            COALESCE((X.NUM_VIG_DA_MANTENERE+X.NUM_VIG_DA_MODIFICARE+X.NUM_VIG_DA_ATTIVARE),0) AS TOTALE_VIGENTE		
+		FROM (
+			SELECT 
+				TIPOLOGIA_COD,
+				TIPOLOGIA_DESC,
+				4 AS TIPOLOGIA_LIV1_ORDINE,
+				TIPOLOGIA_STRUTTURA_ORDINE AS TIPOLOGIA_LIV2_ORDINE,
+                ENTE_KEY,
+				ENTE_COD,
+				ENTE_DESC,
+				TIPOLOGIA_ENTE_COD,
+				TIPOLOGIA_ENTE_DESC,
+				SUM(NUM_DA_MANTENERE) AS NUM_DA_MANTENERE,
+				SUM(NUM_DA_CESSARE) AS NUM_DA_CESSARE,
+				SUM(NUM_DA_MODIFICARE) AS NUM_DA_MODIFICARE,
+				SUM(NUM_DA_ATTIVARE) AS NUM_DA_ATTIVARE,
+				SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_ATTIVARE) AS TOTALE,
+                (CASE
+                    WHEN (SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE))<>0 THEN ((SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_ATTIVARE))-(SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE)))/(SUM(NUM_DA_MANTENERE)+SUM(NUM_DA_MODIFICARE)+SUM(NUM_DA_CESSARE))
+                    ELSE NULL
+                 END) AS VAR
+			FROM (
+				SELECT 
+					F.CONFIG_COD AS TIPOLOGIA_COD,
+					'STRUTTURA ' || UPPER(G.TIPOLOGIA_STRUTTURA_DESC) AS TIPOLOGIA_DESC,
+					D.ENTE_KEY,
+					D.ENTE_COD,
+					D.ENTE_DESC,
+					E.TIPOLOGIA_ENTE_COD,
+					E.TIPOLOGIA_ENTE_DESC,
+					G.TIPOLOGIA_STRUTTURA_ORDINE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_MANTENERE' THEN 1 ELSE 0 END) AS NUM_DA_MANTENERE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 1 ELSE 0 END) AS NUM_DA_CESSARE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' OR C.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA' THEN 1 ELSE 0 END) AS NUM_DA_MODIFICARE,
+					(CASE WHEN C.CONFIG_COD='AZIONE_ATTIVARE' THEN 1 ELSE 0 END) AS NUM_DA_ATTIVARE
+				FROM PS_UNITA_ORGANIZZATIVA_T B 
+					INNER JOIN POAS_CURRENT A ON A.POAS_KEY=B.UORG_POAS_KEY
+					INNER JOIN PS_CONFIG_T C ON C.CONFIG_REFERENCE_COD=B.UORG_AZIONE_KEY
+					INNER JOIN PS_CONFIG_T F ON F.CONFIG_REFERENCE_COD=B.UORG_TIPOLOGIA_STRUTTURA_KEY
+					INNER JOIN PS_TIPOLOGIA_STRUTTURA_T G ON G.TIPOLOGIA_STRUTTURA_KEY=B.UORG_TIPOLOGIA_STRUTTURA_KEY
+					INNER JOIN PS_ENTE_T D ON D.ENTE_KEY=A.POAS_ENTE_KEY
+					INNER JOIN PS_TIPOLOGIA_ENTE_T E ON E.TIPOLOGIA_ENTE_KEY=D.ENTE_TIPOLOGIA_ENTE_KEY
+				WHERE SYSDATE BETWEEN D.ENTE_DATA_INIZIO_VAL AND D.ENTE_DATA_FINE_VAL AND D.ENTE_FLAG_REALE='Y' AND D.ENTE_FLAG_LOMBARDO='Y'
+			)
+			GROUP BY TIPOLOGIA_COD, TIPOLOGIA_DESC, ENTE_KEY, ENTE_COD, ENTE_DESC, TIPOLOGIA_ENTE_COD, TIPOLOGIA_ENTE_DESC, TIPOLOGIA_STRUTTURA_ORDINE
+		) Y LEFT JOIN (
+			SELECT
+               	A.POAS_ENTE_KEY, 
+               	G.TIPOLOGIA_STRUTTURA_ORDINE,
+               	BB.NUM_VERSIONI_APPR,
+				SUM(CASE WHEN C.CONFIG_COD='AZIONE_MANTENERE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_MANTENERE,
+				SUM(CASE WHEN C.CONFIG_COD='AZIONE_SOPPRIMERE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_CESSARE,
+				SUM(CASE WHEN (C.CONFIG_COD='AZIONE_CAMBIO_DENOMINAZIONE' OR C.CONFIG_COD='AZIONE_CAMBIO_AFFERENZA') THEN 1 ELSE 0 END) AS NUM_VIG_DA_MODIFICARE,
+				SUM(CASE WHEN C.CONFIG_COD='AZIONE_ATTIVARE' THEN 1 ELSE 0 END) AS NUM_VIG_DA_ATTIVARE
+			FROM PS_UNITA_ORGANIZZATIVA_T B
+				INNER JOIN PS_TIPOLOGIA_STRUTTURA_T G ON G.TIPOLOGIA_STRUTTURA_KEY=B.UORG_TIPOLOGIA_STRUTTURA_KEY
+				INNER JOIN PS_CONFIG_T C ON C.CONFIG_REFERENCE_COD=B.UORG_AZIONE_KEY
+				INNER JOIN PS_POAS_T A ON A.POAS_KEY=B.UORG_POAS_KEY
+				INNER JOIN (
+					SELECT 
+						WW.POAS_KEY, WW.POAS_ENTE_KEY, WW.POAS_TEMPO_KEY, 
+						WW.POAS_VERSIONE_KEY, WW.POAS_STATO_KEY, 
+						XX.POAS_ULT_APPR_VERSIONE_KEY, XX.NUM_VERSIONI_APPR
+					FROM POAS_CURRENT WW 
+						INNER JOIN POAS_PREC_APPR XX ON 
+							XX.POAS_ENTE_KEY=WW.POAS_ENTE_KEY 
+							AND XX.POAS_VERSIONE_KEY=WW.POAS_VERSIONE_KEY
+				) BB ON 
+					BB.POAS_ENTE_KEY=A.POAS_ENTE_KEY 
+					AND BB.POAS_ULT_APPR_VERSIONE_KEY=A.POAS_VERSIONE_KEY
+			GROUP BY A.POAS_ENTE_KEY, G.TIPOLOGIA_STRUTTURA_ORDINE, BB.NUM_VERSIONI_APPR
+		) X ON X.POAS_ENTE_KEY=Y.ENTE_KEY AND X.TIPOLOGIA_STRUTTURA_ORDINE=Y.TIPOLOGIA_LIV2_ORDINE
+	) A
+) A
+GROUP BY A.TIPOLOGIA_COD, A.TIPOLOGIA_DESC, A.TIPOLOGIA_LIV1_ORDINE, A.TIPOLOGIA_LIV2_ORDINE
+ORDER BY A.TIPOLOGIA_LIV1_ORDINE ASC, A.TIPOLOGIA_LIV2_ORDINE ASC]]>
+		</queryString>
+		<field name="TIPOLOGIA_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_COD"/>
+		</field>
+		<field name="TIPOLOGIA_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_DESC"/>
+		</field>
+		<field name="TIPOLOGIA_LIV1_ORDINE" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_LIV1_ORDINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_LIV1_ORDINE"/>
+		</field>
+		<field name="TIPOLOGIA_LIV2_ORDINE" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_LIV2_ORDINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_LIV2_ORDINE"/>
+		</field>
+		<field name="TOTALE_VIGENTE" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="TOTALE_VIGENTE"/>
+			<property name="com.jaspersoft.studio.field.label" value="TOTALE_VIGENTE"/>
+		</field>
+		<field name="NUM_DA_MANTENERE" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="NUM_DA_MANTENERE"/>
+			<property name="com.jaspersoft.studio.field.label" value="NUM_DA_MANTENERE"/>
+		</field>
+		<field name="NUM_DA_CESSARE" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="NUM_DA_CESSARE"/>
+			<property name="com.jaspersoft.studio.field.label" value="NUM_DA_CESSARE"/>
+		</field>
+		<field name="NUM_DA_MODIFICARE" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="NUM_DA_MODIFICARE"/>
+			<property name="com.jaspersoft.studio.field.label" value="NUM_DA_MODIFICARE"/>
+		</field>
+		<field name="NUM_DA_ATTIVARE" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="NUM_DA_ATTIVARE"/>
+			<property name="com.jaspersoft.studio.field.label" value="NUM_DA_ATTIVARE"/>
+		</field>
+		<field name="TOTALE" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="TOTALE"/>
+			<property name="com.jaspersoft.studio.field.label" value="TOTALE"/>
+		</field>
+		<field name="DELTA" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="DELTA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DELTA"/>
+		</field>
+		<field name="VAR" class="java.lang.Double">
+			<property name="com.jaspersoft.studio.field.name" value="VAR"/>
+			<property name="com.jaspersoft.studio.field.label" value="VAR"/>
+		</field>
+		<variable name="VAR_DELTA" class="java.lang.String">
+			<variableExpression><![CDATA[$F{DELTA}]]></variableExpression>
+		</variable>
+	</subDataset>
+	<parameter name="PARAM_DATA_ELABORAZIONE" class="java.lang.String"/>
+	<parameter name="PARAM_TIPOLOGIA_AGGREG_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_SHEET_NAME1" class="java.lang.String" isForPrompting="false" evaluationTime="Early">
+		<defaultValueExpression><![CDATA[$P{PARAM_SHEET_NAME1}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="PARAM_SHEET_NAME2" class="java.lang.String" isForPrompting="false" evaluationTime="Early">
+		<defaultValueExpression><![CDATA[$P{PARAM_SHEET_NAME2}]]></defaultValueExpression>
+	</parameter>
+	<queryString language="SQL">
+		<![CDATA[SELECT TIPOLOGIA_AGG_COD, TIPOLOGIA_AGG_DESC
+FROM PS_TIPOLOGIA_AGGREG_T
+WHERE TIPOLOGIA_AGG_KEY=$P{PARAM_TIPOLOGIA_AGGREG_KEY}]]>
+	</queryString>
+	<field name="TIPOLOGIA_AGG_COD" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_AGG_COD"/>
+		<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_AGG_COD"/>
+	</field>
+	<field name="TIPOLOGIA_AGG_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_AGG_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_AGG_DESC"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="58">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<componentElement>
+				<reportElement x="0" y="0" width="1200" height="50" uuid="d375cdf2-e7f9-4a69-82d7-06a60cbff47b">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 2_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 2_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table 2_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Dataset_Riepilogo" uuid="f8c4c3fd-1acc-46b5-8a3c-c01844b60af2">
+						<datasetParameter name="PARAM_TEMPO_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}.equals("UPV") ? "" : "AND A.POAS_TEMPO_KEY='" + $P{PARAM_TEMPO_KEY} + "'"]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_SHEET_NAME1">
+							<datasetParameterExpression><![CDATA[$P{PARAM_SHEET_NAME1}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_SHEET_NAME2">
+							<datasetParameterExpression><![CDATA[$P{PARAM_SHEET_NAME2}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="75" uuid="a6ae48e9-1c61-4cf5-8991-94fb27f5d9bc">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="75" height="30" backcolor="#20A842" uuid="cf1440ec-597b-4369-9396-90fa40869a3d">
+									<propertyExpression name="net.sf.jasperreports.export.xls.sheet.name"><![CDATA[$P{PARAM_SHEET_NAME1}]]></propertyExpression>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Codice Ente]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="75" height="30" uuid="4b1da7a6-f158-4ece-ac42-2320630cc3f4"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{ENTE_COD}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="170" uuid="3987bc3e-be95-4737-ae92-079a3a7ae295">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="170" height="30" backcolor="#20A842" uuid="5d61c1af-30f5-4cfb-9ff7-c413400dbaed"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Descrizione Ente]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="170" height="30" uuid="88b98864-1cba-4710-b05c-b6c55c2568a3"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="95" uuid="df2115dc-3fba-4b06-8b12-e9a6e9cba749">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="95" height="30" backcolor="#20A842" uuid="00f027c4-87bc-43e9-aab0-3aaefc3154bf"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Periodo Vigente]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="95" height="30" uuid="f2467139-c325-45c4-8a71-7d750823c425"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{TEMPO_ULT_APPR_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="94384c15-3e38-42c3-a123-7d68d9cce41c">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="80" height="30" backcolor="#20A842" uuid="d49f1d90-91a3-4ea4-a5bb-09ddcfaac9a6"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Versione Vigente]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="80" height="30" uuid="9fd634a7-2b77-4a88-80b0-f0e810cb12b7"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{VERSIONE_ULT_APPR_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="180" uuid="bdf820e2-facf-4207-9776-399cc3ce5dc9">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="180" height="30" backcolor="#20A842" uuid="52d52de9-808c-4c5d-afc1-c389b6f3492b"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Stato Vigente]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="180" height="30" uuid="3ec7272c-11a9-4964-a1e8-babab837f815"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{STATO_ULT_APPR_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="125" uuid="19a94ca1-e8b9-4fd1-99d3-7a5b8d63c23e">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="125" height="30" backcolor="#20A842" uuid="f1c5a451-928a-49f7-bd09-9e2540b585dd"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Periodo Ultimo POAS]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="125" height="30" uuid="20da75c7-a2ac-4fad-8477-a2181c8a547d"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{TEMPO_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="a90507ad-85d1-4d9e-85e5-fbbfaa1787c9">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="80" height="30" backcolor="#20A842" uuid="9c2d29a6-cdfd-4565-b90f-26bc64ff98f8"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Versione Ultimo POAS]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="80" height="30" uuid="c8b780b5-7fbe-4909-9740-8720475b1c86"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{VERSIONE_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="180" uuid="fa7ef9f2-c4ee-4af1-812e-917f0a6d8d6c">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna8"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="180" height="30" backcolor="#20A842" uuid="f49a5590-828a-4315-8666-524c125e240e"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Stato Ultimo POAS]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="180" height="30" uuid="6b14e756-da7d-4396-8ef9-9c5e78297cd4"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{STATO_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="115" uuid="9af7c3c1-4418-4feb-b743-0beb64357a66">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna9"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="115" height="30" backcolor="#20A842" uuid="72d2f64d-5e1e-4242-af64-9a423be3bdfd"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Nota]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="115" height="30" uuid="f620971f-1e5b-428b-9853-080d96eb07d8"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{NUM_VERSIONI_APPR}==1 ? "Una sola versione presente" : ""]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<break>
+				<reportElement x="0" y="57" width="1200" height="1" uuid="9bc605d2-326d-450f-a0b7-f790f8731e20"/>
+			</break>
+		</band>
+		<band height="60">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<componentElement>
+				<reportElement x="0" y="0" width="1200" height="60" uuid="4e842349-6cc1-48cf-99d0-129b40b91954">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="Dataset_Conteggio" uuid="66665644-a963-4471-839d-f35bc200448e">
+						<datasetParameter name="PARAM_TEMPO_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}.equals("UPV") ? "" : "AND A.POAS_TEMPO_KEY='" + $P{PARAM_TEMPO_KEY} + "'"]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_SHEET_NAME1">
+							<datasetParameterExpression><![CDATA[$P{PARAM_SHEET_NAME1}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_SHEET_NAME2">
+							<datasetParameterExpression><![CDATA[$P{PARAM_SHEET_NAME2}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="160" uuid="60a42171-476e-4db9-a452-2b806cc799c6">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+						<jr:tableHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="160" height="30" backcolor="#20A842" uuid="3b4fbf4d-8ef1-4dbf-8439-5b1282144b66">
+									<propertyExpression name="net.sf.jasperreports.export.xls.sheet.name"><![CDATA[$P{PARAM_SHEET_NAME2}]]></propertyExpression>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="160" height="30" backcolor="#20A842" uuid="4d8dbe52-6e22-4f95-84f8-5a220bd3bd19"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Strutture/Dipartimenti]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="160" height="30" uuid="90aa4b9f-82cb-4059-9edd-ccfb7df78090"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Left" verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{TIPOLOGIA_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="100" uuid="f5be8e6f-33b7-4106-9b73-62804be7bfd1">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+						<jr:tableHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="100" height="30" backcolor="#20A842" uuid="88675242-a643-4383-b48a-090a3a9d93d6"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="100" height="30" backcolor="#20A842" uuid="24cd96cc-4ae2-48b2-a91a-d2f565438cea"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Vigente alla creazione dell'ultima versione]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="100" height="30" uuid="f2e52cc4-aa03-4b92-86ab-1ec80620bf16"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{TOTALE_VIGENTE}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:columnGroup width="490" uuid="f4177ad9-f430-4bba-9678-7c2b968ca163">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonne [5]"/>
+						<jr:tableHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="490" height="30" backcolor="#20A842" uuid="cd14535b-1247-4f2c-907e-6faf918ead41"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Relativi all'Ultima Versione]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:column width="100" uuid="a586867b-878a-466a-a1e7-3eb6b8aa1fca">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:columnHeader height="30" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="100" height="30" backcolor="#20A842" uuid="c0fad858-b054-44c9-8694-912f25a8003e"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Da Mantenere]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="100" height="30" uuid="2f4b1c20-f923-48d6-b381-0298f494e8ae"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{NUM_DA_MANTENERE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="100" uuid="e1de670c-ba12-46f1-b0b7-04a418e19295">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:columnHeader height="30" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="100" height="30" backcolor="#20A842" uuid="56993525-5b95-486a-bd44-f64287168319"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Da Cessare]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="100" height="30" uuid="746207d2-33c3-4dc5-b6cc-fcc5d2d62efa"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{NUM_DA_CESSARE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="90" uuid="b25afba1-33fa-4586-8ec9-b3900d86f675">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:columnHeader height="30" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="90" height="30" backcolor="#20A842" uuid="cd3c0806-2141-4447-b320-39ebcf69bb32"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Da Modificare]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="90" height="30" uuid="e1184352-2927-42b9-8607-2e78d761792b"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{NUM_DA_MODIFICARE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="110" uuid="6e090169-b4de-48e1-a917-d2f8e63b782f">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:columnHeader height="30" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="110" height="30" backcolor="#20A842" uuid="1a1d9d01-7d9a-4965-a8f6-d44139872335"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Da Attivare]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="110" height="30" uuid="fb183740-1aa8-438a-9ba6-403b1f2ea158"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{NUM_DA_ATTIVARE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="90" uuid="0a6f70c3-e57f-4837-8eb4-695bad270473">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+							<jr:columnHeader height="30" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="90" height="30" backcolor="#20A842" uuid="5d6ad97d-5238-4504-b799-e2bcd24a74fe"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<text><![CDATA[Totale Ultima Versione]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell height="30">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="90" height="30" uuid="af10c055-2534-467a-86ec-b1517540cdb2"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Right" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TOTALE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+					<jr:column width="110" uuid="ff44d332-8626-409d-b8a8-34138f4fb6c4">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna8"/>
+						<jr:tableHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="110" height="30" backcolor="#20A842" uuid="f8a20d17-de9e-4376-8e43-abc0191b684c"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="110" height="30" backcolor="#20A842" uuid="1cedbb8e-43bc-4de8-90aa-6a07a3b1ef05"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Delta Ultima Versione - Versione Vigente]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement key="" x="0" y="0" width="110" height="30" uuid="1c54c24d-f474-4474-900e-9456f40d2be0">
+									<printWhenExpression><![CDATA[$F{DELTA}==0]]></printWhenExpression>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{DELTA}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement key="" mode="Opaque" x="0" y="0" width="110" height="30" backcolor="#FF0000" uuid="7d5531fe-1587-4962-aa16-645851279d24">
+									<printWhenExpression><![CDATA[$F{DELTA}>0]]></printWhenExpression>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{DELTA}]]></textFieldExpression>
+							</textField>
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement key="" mode="Opaque" x="0" y="0" width="110" height="30" backcolor="#08FF29" uuid="84bbc887-fd79-4b30-ad75-71650c996295">
+									<printWhenExpression><![CDATA[$F{DELTA}<0]]></printWhenExpression>
+								</reportElement>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{DELTA}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="70" uuid="f52eae0f-c6e6-4a1b-aeaf-216bf64f1e26">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna9"/>
+						<jr:tableHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="70" height="30" backcolor="#20A842" uuid="da56ee51-7b9f-4c2d-a392-140876664ff1"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="70" height="30" backcolor="#20A842" uuid="8962d24a-2373-42cd-9ff3-2eed0c2e5bff"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Var %]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" pattern="#,##0.00%" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="70" height="30" uuid="6179bbb1-2e09-440c-9fef-6e1d7a69de9b"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Right" verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{VAR}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+	</detail>
+</jasperReport>

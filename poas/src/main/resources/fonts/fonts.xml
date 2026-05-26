@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fontFamilies>
+	<fontFamily name="Arial">
+		<normal>fonts/arial/Arial.ttf</normal>
+		<bold>fonts/arial/Arial-Bold.ttf</bold>
+		<italic>fonts/arial/Arial-Italic.ttf</italic>
+		<bolditalic>fonts/arial/Arial-Bold-Italic.ttf</bolditalic>
+		<pdfEncoding>Cp1252</pdfEncoding>
+		<pdfEmbedded>true</pdfEmbedded>
+		<exportFonts/>
+	</fontFamily>
+	
+	<fontFamily name="roboto">
+		<normal>fonts/roboto/Roboto-Regular.ttf</normal>
+		<bold>fonts/roboto/Roboto-Bold.ttf</bold>
+		<italic>fonts/roboto/Roboto-Italic.ttf</italic>
+		<bolditalic>fonts/roboto/Roboto-Bold-Italic.ttf</bolditalic>
+		<pdfEncoding>Cp1252</pdfEncoding>
+		<pdfEmbedded>true</pdfEmbedded>
+		<exportFonts/>
+	</fontFamily>
+</fontFamilies>

@@ -1,0 +1,47 @@
+<div class="modal fade" id="modal_giustificazione" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<form action="#" method="post" role="form">
+				<div class="modal-header">
+					<span class="modal-title">Giustificazione</span>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Chiudi">&times;</button>
+				</div>
+				<div class="modal-body">
+					<div class="row">
+						<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+							<div class="form-group">
+								<label for="codiceControllo">Codice Controllo:&nbsp;<strong class="text-danger">(*)</strong></label>
+								<input type="text" name="codiceControllo" value="" class="form-control" disabled />
+							</div>
+						</div>
+						<div class="col-xs-12 col-sm-12 col-md-9 col-lg-9">
+							<div class="form-group">
+								<label for="descrizioneControllo">Descrizione Controllo:&nbsp;<strong class="text-danger">(*)</strong></label>
+								<input type="text" name="descrizioneControllo" value="" class="form-control" disabled />
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+							<div class="form-group">
+								<label for="testoErrore">Errore:&nbsp;<strong class="text-danger">(*)</strong></label>
+								<input type="text" name="testoErrore" value="" class="form-control" disabled />
+							</div>
+						</div>
+					</div>					
+					<div class="row">
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+							<div class="form-group">
+								<label for="testoGiustificazione">Giustificazione:&nbsp;<strong class="text-danger">(*)</strong></label>
+								<textarea name="testoGiustificazione" rows="4" class="form-control"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" name="salva" class="btn btn-primary">Salva</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

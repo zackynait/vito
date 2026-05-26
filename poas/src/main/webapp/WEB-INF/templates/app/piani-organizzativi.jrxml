@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final utlizzo versione della libreria JasperReports6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="piani-organizzativi" pageWidth="1200" pageHeight="595" orientation="Landscape" columnWidth="1200" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="f432bf82-0cb3-4c2c-91fa-fc3daebad436">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+	<property name="net.sf.jasperreports.export.xls.one.page.per.sheet" value="true"/>
+	<property name="net.sf.jasperreports.page.break.no.pagination" value="apply"/>
+	<property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.columns" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.rows" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.sheet.names.1" value="Piani Organizzativi"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="329"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="664"/>
+	<subDataset name="Dataset_PianiOrganizzativi" uuid="82bfda5c-3267-4816-8274-545f2249beb6">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="301"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="693"/>
+		<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="725"/>
+		<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="262"/>
+		<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_VERSIONE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_TIPOLOGIA_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_STATO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_STATO_CTRL_KEY" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[SELECT 
+	ENTE.ENTE_COD || ' - ' || ENTE.ENTE_DESC AS ENTE_DESC,
+	TEMPO.TEMPO_DESC,
+	VERSIONE.VERSIONE_DESC,
+	STATO.STATO_DESC,
+	CTRL.STATO_DESC AS STATO_CTRL_DESC,
+	POAS.POAS_DATA_INIZIO_PROT,
+	POAS.POAS_DATA_FINE_PROT,
+	POAS.POAS_DATA_APPROVAZIONE,
+	POAS.POAS_NUM_DELIBERA,
+	POAS.POAS_DATA_INIZIO_VAL,
+	POAS.POAS_DATA_FINE_VAL
+FROM 
+	(
+		SELECT *
+		FROM (
+			SELECT
+				POAS_KEY,
+				POAS_TEMPO_KEY,
+				POAS_VERSIONE_KEY,
+				POAS_STATO_KEY,
+				POAS_ENTE_KEY,
+				POAS_DATA_INIZIO_PROT,
+				POAS_DATA_FINE_PROT,
+				POAS_DATA_APPROVAZIONE,
+				POAS_NUM_DELIBERA,
+				POAS_DATA_INIZIO_VAL,
+				POAS_DATA_FINE_VAL,
+				RANK() OVER(PARTITION BY POAS_ENTE_KEY ORDER BY POAS_DATA_INS DESC) AS POAS_ORDINE
+			FROM PS_POAS_T
+		) 
+	) POAS
+	INNER JOIN PS_ENTE_T ENTE ON ENTE.ENTE_KEY=POAS.POAS_ENTE_KEY
+	INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO_ENTE ON TIPO_ENTE.TIPOLOGIA_ENTE_KEY=ENTE.ENTE_TIPOLOGIA_ENTE_KEY
+	INNER JOIN PS_TEMPO_T TEMPO ON TEMPO.TEMPO_KEY=POAS.POAS_TEMPO_KEY
+	INNER JOIN PS_VERSIONE_T VERSIONE ON VERSIONE.VERSIONE_KEY=POAS.POAS_VERSIONE_KEY
+	INNER JOIN PS_STATO_T STATO ON STATO.STATO_KEY=POAS.POAS_STATO_KEY
+	INNER JOIN (
+		SELECT A.MON_CTRL_POAS_KEY, A.MON_CTRL_STATO_KEY, B.STATO_DESC
+		FROM PS_MONITORAGGIO_CONTROLLO_V A
+			INNER JOIN PS_STATO_CONTROLLO_T B ON B.STATO_KEY=A.MON_CTRL_STATO_KEY
+		WHERE A.MON_CTRL_FLAG_ULT_CTRL='Y'
+	) CTRL ON CTRL.MON_CTRL_POAS_KEY=POAS.POAS_KEY
+WHERE 
+	1=1
+	$P!{PARAM_TEMPO_KEY}
+	$P!{PARAM_VERSIONE_KEY}
+	$P!{PARAM_TIPOLOGIA_ENTE_KEY} 
+	$P!{PARAM_ENTE_KEY} 
+	$P!{PARAM_STATO_KEY}
+	$P!{PARAM_STATO_CTRL_KEY}
+ORDER BY
+	(CASE
+		WHEN ENTE.ENTE_FLAG_REALE='Y' THEN 0
+		ELSE 1
+	END) ASC,
+	TEMPO.TEMPO_PERIODO_DA DESC,
+	TIPO_ENTE.TIPOLOGIA_ENTE_COD ASC,
+	ENTE.ENTE_COD ASC,
+	POAS.POAS_ORDINE ASC]]>
+		</queryString>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="TEMPO_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TEMPO_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TEMPO_DESC"/>
+		</field>
+		<field name="VERSIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="VERSIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="VERSIONE_DESC"/>
+		</field>
+		<field name="STATO_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="STATO_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="STATO_DESC"/>
+		</field>
+		<field name="STATO_CTRL_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="STATO_CTRL_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="STATO_CTRL_DESC"/>
+		</field>
+		<field name="POAS_DATA_INIZIO_PROT" class="java.sql.Timestamp">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_DATA_INIZIO_PROT"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_DATA_INIZIO_PROT"/>
+		</field>
+		<field name="POAS_DATA_FINE_PROT" class="java.sql.Timestamp">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_DATA_FINE_PROT"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_DATA_FINE_PROT"/>
+		</field>
+		<field name="POAS_DATA_APPROVAZIONE" class="java.sql.Timestamp">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_DATA_APPROVAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_DATA_APPROVAZIONE"/>
+		</field>
+		<field name="POAS_NUM_DELIBERA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_NUM_DELIBERA"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_NUM_DELIBERA"/>
+		</field>
+		<field name="POAS_DATA_INIZIO_VAL" class="java.sql.Timestamp">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_DATA_INIZIO_VAL"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_DATA_INIZIO_VAL"/>
+		</field>
+		<field name="POAS_DATA_FINE_VAL" class="java.sql.Timestamp">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_DATA_FINE_VAL"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_DATA_FINE_VAL"/>
+		</field>
+	</subDataset>
+	<parameter name="PARAM_DATA_ELABORAZIONE" class="java.lang.String"/>
+	<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_VERSIONE_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_TIPOLOGIA_ENTE_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_ENTE_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_STATO_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_STATO_CTRL_KEY" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+	(SELECT TEMPO_DESC FROM PS_TEMPO_T WHERE TEMPO_KEY=$P{PARAM_TEMPO_KEY}) AS TEMPO_DESC,
+	(SELECT VERSIONE_DESC FROM PS_VERSIONE_T WHERE VERSIONE_KEY=$P{PARAM_VERSIONE_KEY}) AS VERSIONE_DESC,
+	(SELECT TIPOLOGIA_ENTE_DESC FROM PS_TIPOLOGIA_ENTE_T WHERE TIPOLOGIA_ENTE_KEY=$P{PARAM_TIPOLOGIA_ENTE_KEY}) AS TIPOLOGIA_ENTE_DESC,
+	(SELECT ENTE_COD FROM PS_ENTE_T WHERE ENTE_KEY=$P{PARAM_ENTE_KEY}) AS ENTE_DESC,
+	(SELECT STATO_DESC FROM PS_STATO_T WHERE STATO_KEY=$P{PARAM_STATO_KEY}) AS STATO_DESC,
+	(SELECT STATO_DESC FROM PS_STATO_CONTROLLO_T WHERE STATO_KEY=$P{PARAM_STATO_CTRL_KEY}) AS STATO_ENTE_DESC
+FROM DUAL]]>
+	</queryString>
+	<field name="TEMPO_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TEMPO_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="TEMPO_DESC"/>
+	</field>
+	<field name="VERSIONE_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="VERSIONE_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="VERSIONE_DESC"/>
+	</field>
+	<field name="TIPOLOGIA_ENTE_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_DESC"/>
+	</field>
+	<field name="ENTE_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+	</field>
+	<field name="STATO_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="STATO_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="STATO_DESC"/>
+	</field>
+	<field name="STATO_ENTE_DESC" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="STATO_ENTE_DESC"/>
+		<property name="com.jaspersoft.studio.field.label" value="STATO_ENTE_DESC"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="60" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="1200" height="30" uuid="fae1157d-ae66-4b68-aa95-d83a104971c1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Piani Organizzativi - Elaborazione del " + $P{PARAM_DATA_ELABORAZIONE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="30" width="1200" height="30" uuid="9fd0c258-dbca-4adf-9eee-3dfab74ffcfd"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Filtri applicati: Periodo: " + ($F{TEMPO_DESC} == null || $F{TEMPO_DESC}.equals("") ? "-" : $F{TEMPO_DESC}) + ", Versione: " + ($F{VERSIONE_DESC} == null || $F{VERSIONE_DESC}.equals("") ? "-" : $F{VERSIONE_DESC}) + ", Tipologia Ente: " + ($F{TIPOLOGIA_ENTE_DESC} == null || $F{TIPOLOGIA_ENTE_DESC}.equals("") ? "-" : $F{TIPOLOGIA_ENTE_DESC}) + ", Ente: " + ($F{ENTE_DESC} == null || $F{ENTE_DESC}.equals("") ? "-" : $F{ENTE_DESC}) + ", Stato: " + ($F{STATO_DESC} == null || $F{STATO_DESC}.equals("") ? "-" : $F{STATO_DESC}) + ", Stato Ente: " + ($F{STATO_ENTE_DESC} == null || $F{STATO_ENTE_DESC}.equals("") ? "-" : $F{STATO_ENTE_DESC})]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="60">
+			<componentElement>
+				<reportElement x="0" y="0" width="1200" height="60" uuid="4feab007-0b59-4290-886a-ce9e0cbb0cb6">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="Blank">
+					<datasetRun subDataset="Dataset_PianiOrganizzativi" uuid="d4dc9ad0-d9a7-476d-9427-183f28d2a306">
+						<datasetParameter name="PARAM_TEMPO_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY} == null || $P{PARAM_TEMPO_KEY}.equals("") ? "" : "AND POAS.POAS_TEMPO_KEY='" + $P{PARAM_TEMPO_KEY} + "'"]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_VERSIONE_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_VERSIONE_KEY} == null || $P{PARAM_VERSIONE_KEY}.equals("") ? "" : "AND POAS.POAS_VERSIONE_KEY='" + $P{PARAM_VERSIONE_KEY} + "'"]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_TIPOLOGIA_ENTE_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_TIPOLOGIA_ENTE_KEY} == null || $P{PARAM_TIPOLOGIA_ENTE_KEY}.equals("") ? "" : "AND ENTE.ENTE_TIPOLOGIA_ENTE_KEY='" + $P{PARAM_TIPOLOGIA_ENTE_KEY} + "'"]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_ENTE_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_ENTE_KEY} == null || $P{PARAM_ENTE_KEY}.equals("") ? "" : "AND POAS.POAS_ENTE_KEY='" + $P{PARAM_ENTE_KEY} + "'"]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_STATO_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_STATO_KEY} == null || $P{PARAM_STATO_KEY}.equals("") ? "" : "AND POAS.POAS_STATO_KEY='" + $P{PARAM_STATO_KEY} + "'"]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="PARAM_STATO_CTRL_KEY">
+							<datasetParameterExpression><![CDATA[$P{PARAM_STATO_CTRL_KEY} == null || $P{PARAM_STATO_CTRL_KEY}.equals("") ? "" : "AND CTRL.MON_CTRL_STATO_KEY='" + $P{PARAM_STATO_CTRL_KEY} + "'"]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column width="54" uuid="a48deea2-7710-4cf5-892b-c59059df00d0">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="54" height="30" backcolor="#20A842" uuid="3ab38993-093f-4d88-ab82-dc3c0525bf55"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Periodo]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="54" height="30" uuid="ca348658-ff3e-485f-9dd3-a39b03a28454"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{TEMPO_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="56" uuid="c6c1f5ee-adde-405d-af9e-942544c6f10d">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="56" height="30" backcolor="#20A842" uuid="b27e63bb-763b-4263-84ac-ca48c148ac23"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Versione]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="56" height="30" uuid="519aa93d-8e29-4aa6-963c-ee292151d092"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{VERSIONE_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="150" uuid="155c3d02-0004-461b-a806-25c13679b2dc">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="150" height="30" backcolor="#20A842" uuid="fe02ae7d-f388-4271-abe0-90ff1ee27ae0"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Ente]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="150" height="30" uuid="e3baba50-79c2-4123-bb3f-c392bff94bfd"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="170" uuid="6443dfe7-b272-43ca-b8ef-dbcdef7b6866">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="170" height="30" backcolor="#20A842" uuid="55beab09-3303-4289-af30-6dd04bab73f6"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Stato]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="170" height="30" uuid="9b27f25a-e621-4651-98af-6e8ea14fb5c5"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{STATO_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="210" uuid="ba04d987-2369-48b7-899f-b0662f0d1a57">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="210" height="30" backcolor="#20A842" uuid="150e4b05-1898-48c2-8936-9ba61a33f381"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Stato Ente]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="210" height="30" uuid="eeac5c86-8c5a-4d7e-ace5-655d32ecb492"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{STATO_CTRL_DESC}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="19d99f22-6edb-49fb-9ad0-979af9b01ad5">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="80" height="30" backcolor="#20A842" uuid="0dfe2d41-9885-4948-b1ba-d973e9ac6b90"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Data Approvazione]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="80" height="30" uuid="8a3d62e7-dc36-4ce4-84ce-4b2836d37526"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{POAS_DATA_APPROVAZIONE}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="8997ecbe-e4d4-43bc-818a-526bb9961378">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="80" height="30" backcolor="#20A842" uuid="972af6b5-2f82-4e51-9bc2-b71a26ed960c"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Numero Delibera]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="80" height="30" uuid="49df647c-71ba-458f-90e6-1506616aeb0c"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{POAS_NUM_DELIBERA}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="51277d4b-2624-400a-b3db-44f5d2cd06af">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna8"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="80" height="30" backcolor="#20A842" uuid="04b33a27-2cfd-4e74-8710-d33538d573cf"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Data Inizio Protocollazione]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="80" height="30" uuid="b73d2416-5732-4535-a05e-e16478b6291c"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{POAS_DATA_INIZIO_PROT}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="b610bf39-1224-4253-b710-4d0665597436">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna9"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="80" height="30" backcolor="#20A842" uuid="272c6d1b-1853-437c-900d-17ed5b4b3a08"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Data Fine Protocollazione]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="80" height="30" uuid="8d1ea35f-6067-4a7a-a773-d841d15dae84"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{POAS_DATA_FINE_PROT}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="39c5bad3-ee48-4c63-a6b8-39937ce52728">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna10"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="80" height="30" backcolor="#20A842" uuid="fa903895-2150-44c1-8b39-00131927e73c"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Data Inizio Validità]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="80" height="30" uuid="975bc9b1-c956-4064-b3d1-258b5b8a72d7"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{POAS_DATA_INIZIO_VAL}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="80" uuid="6296169f-9888-4b58-950e-5ddd45455bc9">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna11"/>
+						<jr:columnHeader height="30" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="80" height="30" backcolor="#20A842" uuid="e3e24d68-f789-4828-ae36-f0f8dde2452a"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Data Fine Validità]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell height="30">
+							<textField textAdjust="StretchHeight" pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="80" height="30" uuid="26467cab-b62c-4c54-a1fd-d740e6e86ae0"/>
+								<textElement verticalAlignment="Middle">
+									<font fontName="Arial" size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{POAS_DATA_FINE_VAL}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

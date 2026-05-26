@@ -1,0 +1,33 @@
+<div class="modal fade" id="modal_unita_organizzative" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<form action="#" method="post" role="form">
+				<div class="modal-header">
+					<span class="modal-title">Elenco Strutture</span>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Chiudi">&times;</button>
+				</div>
+				<div class="modal-body">
+					<div class="table-responsive">
+						<table class="table table-bordered table-striped" data-show-select-title="true" data-filter-control="true">
+							<thead class="header-color">
+								<tr>
+									<th class="w45p text-center">&nbsp;</th>
+									<th data-field="dipartimentoGestionale.codice" data-filter-control="input">Dip./Dir.</th>
+									<th data-field="codice" data-filter-control="input">Codice</th>
+									<th data-field="descrizione" data-filter-control="input">Denominazione</th>
+									<th data-field="presidioSource.codice" data-filter-control="input">Presidio</th>
+									<th data-field="tipologiaStruttura.codice" data-filter-control="select">Tipologia</th>
+									<th data-field="dataAttuazione" data-filter-control="select">Data Attivazione</th>
+								</tr>
+							</thead>
+							<tbody></tbody>
+						</table>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" id="aggiungi_unita_organizzativa" name="aggiungi" class="btn btn-primary">Aggiungi</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

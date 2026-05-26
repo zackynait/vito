@@ -1,0 +1,2730 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final utlizzo versione della libreria JasperReports6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="export_strutture_piano_organizzativo" pageWidth="3000" pageHeight="542" orientation="Landscape" columnWidth="3000" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="0eea9227-cb27-48f6-a09b-043aac22d6b4">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="647"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="353"/>
+	<property name="net.sf.jasperreports.export.character.encoding" value="ISO-8859-1"/>
+	<property name="net.sf.jasperreports.export.xls.one.page.per.sheet" value="true"/>
+	<property name="net.sf.jasperreports.page.break.no.pagination" value="apply"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.rows" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.sheet.names.1" value="Riepilogo"/>
+	<property name="net.sf.jasperreports.export.xls.sheet.names.2" value="Dipartimenti Gestionali"/>
+	<property name="net.sf.jasperreports.export.xls.sheet.names.3" value="Strutture"/>
+	<property name="net.sf.jasperreports.export.xls.sheet.names.4" value="Dipartimentali Funzionali Az"/>
+	<property name="net.sf.jasperreports.export.xls.sheet.names.5" value="Dipartimentali Funzionali InterAz"/>
+	<subDataset name="Dataset_Riepilogo" uuid="572ca038-9275-48bd-b181-9856cbfd806a">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_TIPOLOGIA_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_ENTI_KEY" class="java.util.List" nestedType="java.lang.String"/>
+		<parameter name="PARAM_STATI" class="java.util.List" nestedType="java.lang.String" isForPrompting="false" evaluationTime="Early"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT
+	TIPO.TIPOLOGIA_ENTE_DESC, 
+	E.ENTE_COD, 
+	E.ENTE_DESC, 
+	T.TEMPO_DESC, 
+	V.VERSIONE_DESC, 
+	S.STATO_DESC,
+	TO_CHAR(PROT.PP_DATA, 'DD/MM/YYYY') AS POAS_DATA_PROTOCOLLAZIONE,
+	TO_CHAR(P.POAS_DATA_APPROVAZIONE, 'DD/MM/YYYY') AS POAS_DATA_APPROVAZIONE, 
+	P.POAS_NUM_DELIBERA
+FROM PS_POAS_T P
+	INNER JOIN PS_ENTE_T E ON P.POAS_ENTE_KEY=E.ENTE_KEY
+	INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO ON E.ENTE_TIPOLOGIA_ENTE_KEY=TIPO.TIPOLOGIA_ENTE_KEY
+	INNER JOIN PS_TEMPO_T T ON T.TEMPO_KEY=P.POAS_TEMPO_KEY
+	INNER JOIN PS_VERSIONE_T V ON P.POAS_VERSIONE_KEY=V.VERSIONE_KEY
+	INNER JOIN PS_STATO_T S ON P.POAS_STATO_KEY=S.STATO_KEY
+	INNER JOIN (
+		SELECT POAS_KEY
+		FROM (
+			SELECT P.POAS_KEY, RANK() OVER(PARTITION BY P.POAS_ENTE_KEY ORDER BY P.POAS_DATA_INS DESC) AS POAS_RANK
+			FROM PS_POAS_T P
+			WHERE P.POAS_STATO_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE $X{IN, CONFIG_COD, PARAM_STATI})
+		)
+		WHERE POAS_RANK=1
+	) X ON X.POAS_KEY=P.POAS_KEY
+	LEFT JOIN PS_POAS_PROTOCOLLO_T PROT ON P.POAS_KEY=PROT.PP_POAS_KEY
+WHERE 
+	P.POAS_STATO_KEY NOT IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='STATO_REVISIONE')
+	$P!{PARAM_TEMPO_KEY}
+	$P!{PARAM_TIPOLOGIA_ENTE_KEY}
+	AND $X{IN, E.ENTE_KEY, PARAM_ENTI_KEY}
+ORDER BY E.ENTE_COD ASC]]>
+		</queryString>
+		<field name="TIPOLOGIA_ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_DESC"/>
+		</field>
+		<field name="ENTE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_COD"/>
+		</field>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="TEMPO_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TEMPO_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TEMPO_DESC"/>
+		</field>
+		<field name="VERSIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="VERSIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="VERSIONE_DESC"/>
+		</field>
+		<field name="STATO_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="STATO_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="STATO_DESC"/>
+		</field>
+		<field name="POAS_DATA_PROTOCOLLAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_DATA_PROTOCOLLAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_DATA_PROTOCOLLAZIONE"/>
+		</field>
+		<field name="POAS_DATA_APPROVAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_DATA_APPROVAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_DATA_APPROVAZIONE"/>
+		</field>
+		<field name="POAS_NUM_DELIBERA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="POAS_NUM_DELIBERA"/>
+			<property name="com.jaspersoft.studio.field.label" value="POAS_NUM_DELIBERA"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_Dipartimenti_Gestionali" uuid="b5652949-404d-4036-950d-4b036173a3e0">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_TIPOLOGIA_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_ENTI_KEY" class="java.util.List" nestedType="java.lang.String"/>
+		<parameter name="PARAM_STATI" class="java.util.List" nestedType="java.lang.String" isForPrompting="false" evaluationTime="Early"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	TIPO.TIPOLOGIA_ENTE_DESC, 
+	E.ENTE_COD, 
+	E.ENTE_DESC,
+	A.DIPGEST_COD, 
+	A.DIPGEST_DESC, 
+	B.DIREZIONE_COD, 
+	B.DIREZIONE_DESC, 
+	C.AZIONE_DESC,
+	TO_CHAR(A.DIPGEST_DATA_ATTUAZIONE,'DD/MM/YYYY') AS DIPGEST_DATA_ATTUAZIONE,
+	TO_CHAR(A.DIPGEST_DATA_TERMINE,'DD/MM/YYYY') AS DIPGEST_DATA_TERMINE,
+	A.DIPGEST_FLAG_APPROVAZIONE_DTA, 
+	A.DIPGEST_NOTA, 
+	A.DIPGEST_COMPETENZA
+FROM PS_POAS_T P 
+	INNER JOIN PS_ENTE_T E ON P.POAS_ENTE_KEY=E.ENTE_KEY
+	INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO ON E.ENTE_TIPOLOGIA_ENTE_KEY=TIPO.TIPOLOGIA_ENTE_KEY
+	INNER JOIN PS_DIPARTIMENTO_GEST_T A ON P.POAS_KEY=A.DIPGEST_POAS_KEY
+	INNER JOIN PS_DIREZIONE_T B ON A.DIPGEST_DIREZIONE_KEY=B.DIREZIONE_KEY
+	INNER JOIN PS_AZIONE_T C ON A.DIPGEST_AZIONE_KEY=C.AZIONE_KEY
+	INNER JOIN (
+		SELECT POAS_KEY
+		FROM (
+			SELECT P.POAS_KEY, RANK() OVER(PARTITION BY P.POAS_ENTE_KEY ORDER BY P.POAS_DATA_INS DESC) AS POAS_RANK
+			FROM PS_POAS_T P
+			WHERE P.POAS_STATO_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE $X{IN, CONFIG_COD, PARAM_STATI})
+		)
+		WHERE POAS_RANK=1
+	) X ON X.POAS_KEY=P.POAS_KEY
+WHERE
+	P.POAS_STATO_KEY NOT IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='STATO_REVISIONE')
+	$P!{PARAM_TEMPO_KEY}
+	$P!{PARAM_TIPOLOGIA_ENTE_KEY}
+	AND $X{IN, E.ENTE_KEY, PARAM_ENTI_KEY}
+ORDER BY E.ENTE_COD ASC, A.DIPGEST_COD ASC]]>
+		</queryString>
+		<field name="TIPOLOGIA_ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_DESC"/>
+		</field>
+		<field name="ENTE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_COD"/>
+		</field>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="DIPGEST_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_COD"/>
+		</field>
+		<field name="DIPGEST_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_DESC"/>
+		</field>
+		<field name="DIREZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIREZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIREZIONE_COD"/>
+		</field>
+		<field name="DIREZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIREZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIREZIONE_DESC"/>
+		</field>
+		<field name="AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="AZIONE_DESC"/>
+		</field>
+		<field name="DIPGEST_DATA_ATTUAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_DATA_ATTUAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_DATA_ATTUAZIONE"/>
+		</field>
+		<field name="DIPGEST_DATA_TERMINE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_DATA_TERMINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_DATA_TERMINE"/>
+		</field>
+		<field name="DIPGEST_FLAG_APPROVAZIONE_DTA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_FLAG_APPROVAZIONE_DTA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_FLAG_APPROVAZIONE_DTA"/>
+		</field>
+		<field name="DIPGEST_NOTA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_NOTA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_NOTA"/>
+		</field>
+		<field name="DIPGEST_COMPETENZA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPGEST_COMPETENZA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPGEST_COMPETENZA"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_Strutture" uuid="947cf013-e4e3-4e3a-af4f-c52c74db62ad">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="226"/>
+		<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="767"/>
+		<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_TIPOLOGIA_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_ENTI_KEY" class="java.util.List" nestedType="java.lang.String"/>
+		<parameter name="PARAM_STATI" class="java.util.List" nestedType="java.lang.String" isForPrompting="false" evaluationTime="Early"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT A.*
+FROM (
+	SELECT 
+		TIPO.TIPOLOGIA_ENTE_DESC,
+		E.ENTE_COD,
+		E.ENTE_DESC,
+		UO.UORG_DIPGEST_COD,
+		STAFF.STAFF_DESC,
+		UO.UORG_STRUTTURA_COD,
+		UO.UORG_PRESIDIO_COD,
+		UO.UORG_COD,
+		UO.UORG_DESC,
+		TIPO_STR.TIPOLOGIA_STRUTTURA_COD AS UORG_TIPOLOGIA_STRUTTURA_COD,
+		'DIR' AS UORG_TIPOLOGIA_COD,
+		'Direz.' AS UORG_TIPOLOGIA_DESC,
+		UO.UORG_FLAG_STAFF,
+		B.INCARICO_DESC,
+		D.AREA_DESC,
+		UO.UORG_FLAG_FUNZIONE,
+		UO.UORG_INDIRIZZO,
+		PROV.PROV_DESC,
+		COMUNE.COMUNE_DESC,
+		C.AZIONE_DESC,
+		UO.UORG_COMPETENZA,
+		UO.UORG_NOTA,
+		TO_CHAR(UO.UORG_DATA_ATTUAZIONE, 'DD/MM/YYYY') AS UORG_DATA_ATTUAZIONE,
+		UO.UORG_FLAG_APPROVAZIONE_DTA ,
+		TO_CHAR(UO.UORG_DATA_TERMINE, 'DD/MM/YYYY') AS UORG_DATA_TERMINE,
+		UO.UORG_FLAG_APPROVAZIONE_DTT,
+		UOLIV1.UORG_PRESIDIO_COD AS UOL1_UORG_PRESIDIO_COD,
+		UOLIV1.UORG_COD AS UOL1_UORG_COD,
+		UOLIV1.UORG_DESC AS UOL1_UORG_DESC,
+		F.FUNZ_COD,
+		F.FUNZ_DESC
+	FROM PS_POAS_T P 
+		INNER JOIN PS_ENTE_T E ON P.POAS_ENTE_KEY=E.ENTE_KEY
+		INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO ON E.ENTE_TIPOLOGIA_ENTE_KEY=TIPO.TIPOLOGIA_ENTE_KEY
+		INNER JOIN PS_VERSIONE_T V ON P.POAS_VERSIONE_KEY=V.VERSIONE_KEY
+		INNER JOIN PS_STATO_T S ON P.POAS_STATO_KEY=S.STATO_KEY
+		INNER JOIN PS_UNITA_ORGANIZZATIVA_T UO ON P.POAS_KEY=UO.UORG_POAS_KEY
+		INNER JOIN PS_TIPOLOGIA_STRUTTURA_T TIPO_STR ON TIPO_STR.TIPOLOGIA_STRUTTURA_KEY=UO.UORG_TIPOLOGIA_STRUTTURA_KEY
+		INNER JOIN PS_CATEGORIA_T CAT ON UO.UORG_CATEGORIA_KEY=CAT.CATEGORIA_KEY
+		INNER JOIN PS_AZIONE_T C ON UO.UORG_AZIONE_KEY=C.AZIONE_KEY
+		INNER JOIN FL_STAFF_T STAFF ON 
+			STAFF.STAFF_COD=UO.UORG_DIPGEST_COD
+			AND STAFF.STAFF_TIPOLOGIA_ENTE_COD=TIPO.TIPOLOGIA_ENTE_COD
+			AND STAFF.STAFF_CATEGORIA_COD=CAT.CATEGORIA_COD
+			AND UO.UORG_DATA_INS BETWEEN STAFF.STAFF_DATA_INIZIO_VAL AND STAFF.STAFF_DATA_FINE_VAL
+		INNER JOIN (
+			SELECT POAS_KEY
+			FROM (
+				SELECT P.POAS_KEY, RANK() OVER(PARTITION BY P.POAS_ENTE_KEY ORDER BY P.POAS_DATA_INS DESC) AS POAS_RANK
+				FROM PS_POAS_T P
+				WHERE P.POAS_STATO_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE $X{IN, CONFIG_COD, PARAM_STATI})
+			)
+			WHERE POAS_RANK=1
+		) X ON X.POAS_KEY=P.POAS_KEY
+		LEFT JOIN PS_INCARICO_T B ON UO.UORG_INCARICO_KEY=B.INCARICO_KEY
+		LEFT JOIN PS_AREA_T D ON D.AREA_KEY=UO.UORG_AREA_KEY
+		LEFT JOIN PS_PROVINCIA_T PROV ON PROV.PROV_KEY=UO.UORG_PROVINCIA_KEY
+		LEFT JOIN PS_COMUNE_T COMUNE ON COMUNE.COMUNE_KEY= UO.UORG_COMUNE_KEY
+		LEFT JOIN PS_UNITA_ORGANIZZATIVA_REL_T UREL ON UREL.UREL_LIV2_UORG_KEY=UO.UORG_KEY
+		LEFT JOIN PS_UNITA_ORGANIZZATIVA_T UOLIV1 ON UOLIV1.UORG_KEY=UREL.UREL_LIV1_UORG_KEY
+		LEFT JOIN PS_UNITA_ORGANIZZATIVA_FUNZ_T UOF ON UOF.UFUN_UORG_KEY=UO.UORG_KEY
+		LEFT JOIN FL_FUNZIONE_T F ON 
+			F.FUNZ_COD=UOF.UFUN_FUNZIONE_COD
+			AND UO.UORG_DATA_INS BETWEEN F.FUNZ_DATA_INIZIO_VAL AND F.FUNZ_DATA_FINE_VAL
+	WHERE 
+		UO.UORG_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_STRUTTURA_DIR')
+		AND P.POAS_STATO_KEY NOT IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='STATO_REVISIONE')
+		$P!{PARAM_TEMPO_KEY}
+		$P!{PARAM_TIPOLOGIA_ENTE_KEY}
+		AND $X{IN, E.ENTE_KEY, PARAM_ENTI_KEY}
+	UNION ALL
+	SELECT 
+		TIPO.TIPOLOGIA_ENTE_DESC,
+		E.ENTE_COD,
+		E.ENTE_DESC,
+		UO.UORG_DIPGEST_COD,
+		DIPGEST.DIPGEST_DESC AS STAFF_DESC,
+		UO.UORG_STRUTTURA_COD,
+		UO.UORG_PRESIDIO_COD,
+		UO.UORG_COD,
+		UO.UORG_DESC,
+		TIPO_STR.TIPOLOGIA_STRUTTURA_COD AS UORG_TIPOLOGIA_STRUTTURA_COD,
+		'DIP' AS UORG_TIPOLOGIA_COD,
+		'Dipart.' AS UORG_TIPOLOGIA_DESC,
+		UO.UORG_FLAG_STAFF,
+		B.INCARICO_DESC,
+		D.AREA_DESC,
+		UO.UORG_FLAG_FUNZIONE,
+		'' AS UORG_INDIRIZZO,
+		'' AS PROV_DESC,
+		'' AS COMUNE_DESC,
+		C.AZIONE_DESC,
+		UO.UORG_COMPETENZA,
+		UO.UORG_NOTA,
+		TO_CHAR(UO.UORG_DATA_ATTUAZIONE, 'DD/MM/YYYY') AS UORG_DATA_ATTUAZIONE,
+		UO.UORG_FLAG_APPROVAZIONE_DTA,
+		TO_CHAR(UO.UORG_DATA_TERMINE, 'DD/MM/YYYY') AS UORG_DATA_TERMINE,
+		UO.UORG_FLAG_APPROVAZIONE_DTT,
+		UOLIV1.UORG_PRESIDIO_COD AS UOL1_UORG_PRESIDIO_COD,
+		UOLIV1.UORG_COD AS UOL1_UORG_COD,
+		UOLIV1.UORG_DESC AS UOL1_UORG_DESC,
+		F.FUNZ_COD,
+		F.FUNZ_DESC
+	FROM PS_POAS_T P 
+		INNER JOIN PS_ENTE_T E ON P.POAS_ENTE_KEY=E.ENTE_KEY
+		INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO ON E.ENTE_TIPOLOGIA_ENTE_KEY=TIPO.TIPOLOGIA_ENTE_KEY
+		INNER JOIN PS_VERSIONE_T V ON P.POAS_VERSIONE_KEY=V.VERSIONE_KEY
+		INNER JOIN PS_STATO_T S ON P.POAS_STATO_KEY=S.STATO_KEY
+		INNER JOIN PS_UNITA_ORGANIZZATIVA_T UO ON P.POAS_KEY=UO.UORG_POAS_KEY
+		INNER JOIN PS_DIPARTIMENTO_GEST_T DIPGEST ON 
+			DIPGEST.DIPGEST_POAS_KEY=P.POAS_KEY
+			AND DIPGEST.DIPGEST_COD=UO.UORG_DIPGEST_COD
+		INNER JOIN PS_TIPOLOGIA_STRUTTURA_T TIPO_STR ON TIPO_STR.TIPOLOGIA_STRUTTURA_KEY=UO.UORG_TIPOLOGIA_STRUTTURA_KEY
+		INNER JOIN PS_CATEGORIA_T CAT ON UO.UORG_CATEGORIA_KEY=CAT.CATEGORIA_KEY
+		INNER JOIN PS_AZIONE_T C ON UO.UORG_AZIONE_KEY=C.AZIONE_KEY
+		INNER JOIN (
+			SELECT POAS_KEY
+			FROM (
+				SELECT P.POAS_KEY, RANK() OVER(PARTITION BY P.POAS_ENTE_KEY ORDER BY P.POAS_DATA_INS DESC) AS POAS_RANK
+				FROM PS_POAS_T P
+				WHERE P.POAS_STATO_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE $X{IN, CONFIG_COD, PARAM_STATI})
+			)
+			WHERE POAS_RANK=1
+		) X ON X.POAS_KEY=P.POAS_KEY
+		LEFT JOIN PS_INCARICO_T B ON UO.UORG_INCARICO_KEY=B.INCARICO_KEY
+		LEFT JOIN PS_AREA_T D ON D.AREA_KEY=UO.UORG_AREA_KEY
+		LEFT JOIN PS_UNITA_ORGANIZZATIVA_REL_T UREL ON UREL.UREL_LIV2_UORG_KEY=UO.UORG_KEY
+		LEFT JOIN PS_UNITA_ORGANIZZATIVA_T UOLIV1 ON UOLIV1.UORG_KEY=UREL.UREL_LIV1_UORG_KEY
+		LEFT JOIN PS_UNITA_ORGANIZZATIVA_FUNZ_T UOF ON UOF.UFUN_UORG_KEY=UO.UORG_KEY
+		LEFT JOIN FL_FUNZIONE_T F ON 
+			F.FUNZ_COD=UOF.UFUN_FUNZIONE_COD
+			AND UO.UORG_DATA_INS BETWEEN F.FUNZ_DATA_INIZIO_VAL AND F.FUNZ_DATA_FINE_VAL
+	WHERE 
+		UO.UORG_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_STRUTTURA_DIP')
+		AND P.POAS_STATO_KEY NOT IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='STATO_REVISIONE')
+		$P!{PARAM_TEMPO_KEY}
+		$P!{PARAM_TIPOLOGIA_ENTE_KEY}
+		AND $X{IN, E.ENTE_KEY, PARAM_ENTI_KEY}
+) A
+ORDER BY A.ENTE_COD ASC, A.UORG_DIPGEST_COD ASC, A.UORG_COD ASC]]>
+		</queryString>
+		<field name="TIPOLOGIA_ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_DESC"/>
+		</field>
+		<field name="ENTE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_COD"/>
+		</field>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="UORG_DIPGEST_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DIPGEST_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DIPGEST_COD"/>
+		</field>
+		<field name="STAFF_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="STAFF_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="STAFF_DESC"/>
+		</field>
+		<field name="UORG_STRUTTURA_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_STRUTTURA_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_STRUTTURA_COD"/>
+		</field>
+		<field name="UORG_PRESIDIO_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_PRESIDIO_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_PRESIDIO_COD"/>
+		</field>
+		<field name="UORG_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_COD"/>
+		</field>
+		<field name="UORG_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DESC"/>
+		</field>
+		<field name="UORG_TIPOLOGIA_STRUTTURA_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_TIPOLOGIA_STRUTTURA_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_TIPOLOGIA_STRUTTURA_COD"/>
+		</field>
+		<field name="UORG_TIPOLOGIA_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_TIPOLOGIA_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_TIPOLOGIA_COD"/>
+		</field>
+		<field name="UORG_TIPOLOGIA_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_TIPOLOGIA_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_TIPOLOGIA_DESC"/>
+		</field>
+		<field name="UORG_FLAG_STAFF" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_FLAG_STAFF"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_FLAG_STAFF"/>
+		</field>
+		<field name="INCARICO_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="INCARICO_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="INCARICO_DESC"/>
+		</field>
+		<field name="AREA_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="AREA_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="AREA_DESC"/>
+		</field>
+		<field name="UORG_FLAG_FUNZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_FLAG_FUNZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_FLAG_FUNZIONE"/>
+		</field>
+		<field name="UORG_INDIRIZZO" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_INDIRIZZO"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_INDIRIZZO"/>
+		</field>
+		<field name="PROV_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="PROV_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="PROV_DESC"/>
+		</field>
+		<field name="COMUNE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="COMUNE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="COMUNE_DESC"/>
+		</field>
+		<field name="AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="AZIONE_DESC"/>
+		</field>
+		<field name="UORG_COMPETENZA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_COMPETENZA"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_COMPETENZA"/>
+		</field>
+		<field name="UORG_NOTA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_NOTA"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_NOTA"/>
+		</field>
+		<field name="UORG_DATA_ATTUAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DATA_ATTUAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DATA_ATTUAZIONE"/>
+		</field>
+		<field name="UORG_FLAG_APPROVAZIONE_DTA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_FLAG_APPROVAZIONE_DTA"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_FLAG_APPROVAZIONE_DTA"/>
+		</field>
+		<field name="UORG_DATA_TERMINE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DATA_TERMINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DATA_TERMINE"/>
+		</field>
+		<field name="UORG_FLAG_APPROVAZIONE_DTT" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.label" value="UORG_FLAG_APPROVAZIONE_DTT"/>
+			<property name="com.jaspersoft.studio.field.name" value="UORG_FLAG_APPROVAZIONE_DTT"/>
+		</field>
+		<field name="UOL1_UORG_PRESIDIO_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UOL1_UORG_PRESIDIO_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UOL1_UORG_PRESIDIO_COD"/>
+		</field>
+		<field name="UOL1_UORG_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UOL1_UORG_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UOL1_UORG_COD"/>
+		</field>
+		<field name="UOL1_UORG_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UOL1_UORG_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UOL1_UORG_DESC"/>
+		</field>
+		<field name="FUNZ_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="FUNZ_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="FUNZ_COD"/>
+		</field>
+		<field name="FUNZ_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="FUNZ_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="FUNZ_DESC"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_Dipartimenti_Funzionali_Az" uuid="4e58f3a1-dc84-426b-895b-e17ac67f7836">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_TIPOLOGIA_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_ENTI_KEY" class="java.util.List" nestedType="java.lang.String"/>
+		<parameter name="PARAM_STATI" class="java.util.List" nestedType="java.lang.String" isForPrompting="false" evaluationTime="Early"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	TIPO.TIPOLOGIA_ENTE_DESC,
+	E.ENTE_COD,
+	E.ENTE_DESC,
+	A.DIPFUNZ_DIP_COD,
+	A.DIPFUNZ_COD,
+	A.DIPFUNZ_DESC,
+	DIR.DIREZIONE_COD,
+	DIR.DIREZIONE_DESC,
+	C.AZIONE_DESC,
+	A.DIPFUNZ_COMPETENZA,
+	A.DIPFUNZ_NOTA,
+	TO_CHAR(A.DIPFUNZ_DATA_ATTUAZIONE, 'DD/MM/YYYY') AS DIPFUNZ_DATA_ATTUAZIONE,
+	TO_CHAR(A.DIPFUNZ_DATA_TERMINE, 'DD/MM/YYYY') AS DIPFUNZ_DATA_TERMINE,
+	A.DIPFUNZ_FLAG_APPROVAZIONE_DTA
+FROM PS_POAS_T P 
+	INNER JOIN PS_ENTE_T E ON P.POAS_ENTE_KEY=E.ENTE_KEY
+	INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO ON E.ENTE_TIPOLOGIA_ENTE_KEY=TIPO.TIPOLOGIA_ENTE_KEY
+	INNER JOIN PS_VERSIONE_T V ON P.POAS_VERSIONE_KEY=V.VERSIONE_KEY
+	INNER JOIN PS_DIPARTIMENTO_FUNZ_T A ON P.POAS_KEY=A.DIPFUNZ_POAS_KEY
+	INNER JOIN PS_AZIONE_T C ON A.DIPFUNZ_AZIONE_KEY=C.AZIONE_KEY
+	INNER JOIN PS_DIREZIONE_T DIR ON A.DIPFUNZ_DIREZIONE_KEY=DIR.DIREZIONE_KEY
+	INNER JOIN (
+		SELECT POAS_KEY
+		FROM (
+			SELECT P.POAS_KEY, RANK() OVER(PARTITION BY P.POAS_ENTE_KEY ORDER BY P.POAS_DATA_INS DESC) AS POAS_RANK
+			FROM PS_POAS_T P
+			WHERE P.POAS_STATO_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE $X{IN, CONFIG_COD, PARAM_STATI})
+		)
+		WHERE POAS_RANK=1
+	) X ON X.POAS_KEY=P.POAS_KEY
+WHERE 
+	A.DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_AZ')
+	$P!{PARAM_TEMPO_KEY}
+	$P!{PARAM_TIPOLOGIA_ENTE_KEY}
+	AND $X{IN, E.ENTE_KEY, PARAM_ENTI_KEY}
+ORDER BY E.ENTE_COD ASC, A.DIPFUNZ_COD ASC]]>
+		</queryString>
+		<field name="TIPOLOGIA_ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_DESC"/>
+		</field>
+		<field name="ENTE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_COD"/>
+		</field>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="DIPFUNZ_DIP_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DIP_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DIP_COD"/>
+		</field>
+		<field name="DIPFUNZ_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_COD"/>
+		</field>
+		<field name="DIPFUNZ_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DESC"/>
+		</field>
+		<field name="DIREZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIREZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIREZIONE_COD"/>
+		</field>
+		<field name="DIREZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIREZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIREZIONE_DESC"/>
+		</field>
+		<field name="AZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="AZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="AZIONE_DESC"/>
+		</field>
+		<field name="DIPFUNZ_COMPETENZA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_COMPETENZA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_COMPETENZA"/>
+		</field>
+		<field name="DIPFUNZ_NOTA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_NOTA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_NOTA"/>
+		</field>
+		<field name="DIPFUNZ_DATA_ATTUAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DATA_ATTUAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DATA_ATTUAZIONE"/>
+		</field>
+		<field name="DIPFUNZ_DATA_TERMINE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DATA_TERMINE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DATA_TERMINE"/>
+		</field>
+		<field name="DIPFUNZ_FLAG_APPROVAZIONE_DTA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_FLAG_APPROVAZIONE_DTA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_FLAG_APPROVAZIONE_DTA"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_Dipartimenti_Funzionali_Iaz" uuid="670942df-a0f5-470a-ba25-ca4830d07f6f">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_TIPOLOGIA_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_ENTI_KEY" class="java.util.List" nestedType="java.lang.String"/>
+		<parameter name="PARAM_STATI" class="java.util.List" nestedType="java.lang.String" isForPrompting="false" evaluationTime="Early"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	TIPO.TIPOLOGIA_ENTE_DESC,
+	ENTE.ENTE_COD,
+	ENTE.ENTE_DESC,
+	D.DIPFUNZ_COD,
+	D.DIPFUNZ_DESC,
+	G.DIREZIONE_COD,
+	G.DIREZIONE_DESC,
+	H.DFE_FLAG_CAPOFILA,
+	H.DFE_FLAG_ACCETTAZIONE,
+	TIPO_STR.TIPOLOGIA_STRUTTURA_COD,
+	N.UORG_DIPGEST_COD,
+	N.UORG_COD,
+	N.UORG_DESC,
+	N.UORG_PRESIDIO_COD,
+	I.DFU_COMPETENZA,
+	L.ENTE_DESC AS ENTE_ASS_DESC,
+	M.TIPOLOGIA_ENTE_DESC AS TIPOLOGIA_ENTE_ASS_DESC
+FROM PS_POAS_T P
+	INNER JOIN PS_ENTE_T ENTE ON P.POAS_ENTE_KEY=ENTE.ENTE_KEY
+	INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO ON ENTE.ENTE_TIPOLOGIA_ENTE_KEY=TIPO.TIPOLOGIA_ENTE_KEY
+	INNER JOIN PS_VERSIONE_T V ON P.POAS_VERSIONE_KEY=V.VERSIONE_KEY
+	INNER JOIN PS_DIPARTIMENTO_FUNZ_T D ON P.POAS_KEY=D.DIPFUNZ_POAS_KEY
+	INNER JOIN PS_CATEGORIA_T E ON D.DIPFUNZ_CATEGORIA_KEY=E.CATEGORIA_KEY
+	INNER JOIN PS_DIREZIONE_T G ON D.DIPFUNZ_DIREZIONE_KEY=G.DIREZIONE_KEY
+	INNER JOIN (
+		SELECT POAS_KEY
+		FROM (
+			SELECT P.POAS_KEY, RANK() OVER(PARTITION BY P.POAS_ENTE_KEY ORDER BY P.POAS_DATA_INS DESC) AS POAS_RANK
+			FROM PS_POAS_T P
+			WHERE P.POAS_STATO_KEY IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE $X{IN, CONFIG_COD, PARAM_STATI})
+		)
+		WHERE POAS_RANK=1
+	) X ON X.POAS_KEY=P.POAS_KEY
+	LEFT JOIN PS_DIPARTIMENTO_FUNZ_ENTE_T H ON 
+		H.DFE_DIPFUNZ_KEY=D.DIPFUNZ_KEY
+		AND H.DFE_ENTE_KEY=P.POAS_ENTE_KEY
+	LEFT JOIN PS_ENTE_T L ON H.DFE_ENTE_KEY=L.ENTE_KEY
+	LEFT JOIN PS_TIPOLOGIA_ENTE_T M ON L.ENTE_TIPOLOGIA_ENTE_KEY=M.TIPOLOGIA_ENTE_KEY
+	LEFT JOIN PS_DIPARTIMENTO_FUNZ_UORG_T I ON I.DFU_DIPFUNZ_KEY=D.DIPFUNZ_KEY
+	LEFT JOIN PS_UNITA_ORGANIZZATIVA_T N ON N.UORG_KEY=I.DFU_UORG_KEY
+	LEFT JOIN PS_TIPOLOGIA_STRUTTURA_T TIPO_STR ON TIPO_STR.TIPOLOGIA_STRUTTURA_KEY=N.UORG_TIPOLOGIA_STRUTTURA_KEY
+WHERE 
+	D.DIPFUNZ_CATEGORIA_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='CATEGORIA_DIP_FUN_IAZ')
+	AND D.DIPFUNZ_AZIONE_KEY NOT IN (SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='AZIONE_SOPPRIMERE')
+	$P!{PARAM_TEMPO_KEY}
+	$P!{PARAM_TIPOLOGIA_ENTE_KEY}
+	AND $X{IN, ENTE.ENTE_KEY, PARAM_ENTI_KEY}
+ORDER BY ENTE.ENTE_COD ASC, D.DIPFUNZ_COD ASC, G.DIREZIONE_COD ASC, H.DFE_FLAG_CAPOFILA DESC, N.UORG_COD ASC]]>
+		</queryString>
+		<field name="TIPOLOGIA_ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_DESC"/>
+		</field>
+		<field name="ENTE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_COD"/>
+		</field>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="DIPFUNZ_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_COD"/>
+		</field>
+		<field name="DIPFUNZ_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIPFUNZ_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIPFUNZ_DESC"/>
+		</field>
+		<field name="DIREZIONE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIREZIONE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIREZIONE_COD"/>
+		</field>
+		<field name="DIREZIONE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DIREZIONE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="DIREZIONE_DESC"/>
+		</field>
+		<field name="DFE_FLAG_CAPOFILA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DFE_FLAG_CAPOFILA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DFE_FLAG_CAPOFILA"/>
+		</field>
+		<field name="DFE_FLAG_ACCETTAZIONE" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DFE_FLAG_ACCETTAZIONE"/>
+			<property name="com.jaspersoft.studio.field.label" value="DFE_FLAG_ACCETTAZIONE"/>
+		</field>
+		<field name="TIPOLOGIA_STRUTTURA_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_STRUTTURA_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_STRUTTURA_COD"/>
+		</field>
+		<field name="UORG_DIPGEST_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DIPGEST_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DIPGEST_COD"/>
+		</field>
+		<field name="UORG_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_COD"/>
+		</field>
+		<field name="UORG_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_DESC"/>
+		</field>
+		<field name="UORG_PRESIDIO_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="UORG_PRESIDIO_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="UORG_PRESIDIO_COD"/>
+		</field>
+		<field name="DFU_COMPETENZA" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="DFU_COMPETENZA"/>
+			<property name="com.jaspersoft.studio.field.label" value="DFU_COMPETENZA"/>
+		</field>
+		<field name="ENTE_ASS_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_ASS_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_ASS_DESC"/>
+		</field>
+		<field name="TIPOLOGIA_ENTE_ASS_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_ASS_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_ASS_DESC"/>
+		</field>
+	</subDataset>
+	<parameter name="PARAM_TEMPO_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_TIPOLOGIA_ENTE_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_ENTI_KEY" class="java.util.List" nestedType="java.lang.String"/>
+	<parameter name="PARAM_DATA_ELABORAZIONE" class="java.lang.String"/>
+	<parameter name="PARAM_STATI" class="java.util.List" nestedType="java.lang.String" isForPrompting="false" evaluationTime="Early">
+		<defaultValueExpression><![CDATA[$P{PARAM_TEMPO_KEY}.equals("UPV") ? new ArrayList(Arrays.asList(new String[] {"STATO_APPROVATO","STATO_APPROVATO_CON_PRESCRIZIONE","STATO_MODIFICATO"})) : new ArrayList(Arrays.asList(new String[] {"STATO_APPROVATO","STATO_APPROVATO_CON_PRESCRIZIONE","STATO_MODIFICATO","STATO_DA_APPROVARE","STATO_DA_MODIFICARE","STATO_IN_DELIBERA","STATO_PROPOSTO","STATO_SOSPESO"}))]]></defaultValueExpression>
+	</parameter>
+	<queryString language="SQL">
+		<![CDATA[SELECT 1 AS FLAG_EXIST FROM DUAL]]>
+	</queryString>
+	<field name="FLAG_EXIST" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="FLAG_EXIST"/>
+		<property name="com.jaspersoft.studio.field.label" value="FLAG_EXIST"/>
+	</field>
+	<group name="Gruppo1" isResetPageNumber="true">
+		<groupHeader>
+			<band height="86">
+				<break>
+					<reportElement x="0" y="85" width="2984" height="1" uuid="bd58c4e7-632d-4b70-9cb0-e905e26e00f2"/>
+				</break>
+				<componentElement>
+					<reportElement x="0" y="30" width="3000" height="52" uuid="68e98bbf-75b4-4b49-9221-2cca67ff97bb">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Dataset_Riepilogo" uuid="cd887396-972d-4150-8800-55b2905a5c74">
+							<datasetParameter name="PARAM_TEMPO_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}.equals("UPV") ? "" : "AND P.POAS_TEMPO_KEY='" + $P{PARAM_TEMPO_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_TIPOLOGIA_ENTE_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TIPOLOGIA_ENTE_KEY}.equals("RL") ? "" : "AND TIPO.TIPOLOGIA_ENTE_KEY='" + $P{PARAM_TIPOLOGIA_ENTE_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_ENTI_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_ENTI_KEY}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_STATI">
+								<datasetParameterExpression><![CDATA[$P{PARAM_STATI}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="50" uuid="9b94f05f-0a11-4d2f-a1d2-6a3124f01524">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="1d1fb720-11d0-4643-b753-ad88143be90e"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipo Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="55713e73-895e-4d91-b4f4-5d8d87bfd59f"/>
+									<box>
+										<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+										<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									</box>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TIPOLOGIA_ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="50" uuid="727c5b75-beb6-408e-81ac-75eec82423a7">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="80f40b68-b1b7-4fb0-ab1b-7701f666a64c"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="79383d80-c84d-4c9f-b4ae-9f81f4210c9f"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="320" uuid="cf896ca6-bd79-458d-9050-92ad5bfd42da">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="320" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="95a362ae-bcc6-46e0-8931-7fa03d542c0b"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="320" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="30a93f7c-4fab-4f5f-a175-5ece4530e4c8"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="111" uuid="1bebab1d-ba64-4098-b917-048db2547028">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="111" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="ecfe001f-1607-420f-adc4-d835dd7ac088"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Periodo"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="111" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3b6c1e25-0682-4536-9284-f03aaa3bb395"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TEMPO_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="110" uuid="3776fc4d-0081-4020-9212-fb7f616c9f71">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="110" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="b7242762-9058-4de8-8cb8-db7e2f167282"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Versione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="110" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="fe539b45-a4fd-452f-90f2-2fc5dc55c926"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{VERSIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="209" uuid="11aa6a06-6cd2-4e0b-9318-fb66b0ebd083">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="209" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="3d494370-022c-4a41-bbf0-aec9f1b91da8"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Stato"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="209" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="a3b71106-7471-478f-b05a-51e9f22111ac"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{STATO_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="138" uuid="72b48fff-1f94-487c-8969-404ba3318618">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna8"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="138" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="731aa439-5b67-48ef-a389-fd6d3409581b"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data Protocollazione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="138" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3da40f3c-8603-4d29-ab96-290a6f7f0a7b"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{POAS_DATA_PROTOCOLLAZIONE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="121" uuid="b89a9c37-5593-4cdc-a8fa-4cce1d757ad8">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna10"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="121" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="1660abb1-0372-44dc-831b-3204a4280307"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data Approvazione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="121" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f242721a-9f0a-409b-81c7-83c0bb4bd019"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{POAS_DATA_APPROVAZIONE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="150" uuid="03a74ab5-cd09-4260-9919-8854502201fb">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna12"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="150" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="05351520-f199-4a9e-b260-56ab71ae8a5d"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Numero Delibera"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="150" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f3bc1d8d-7435-45c9-b0ab-326b2bab42ae"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{POAS_NUM_DELIBERA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<textField>
+					<reportElement x="0" y="0" width="2999" height="30" uuid="cfdd74fa-daf2-4aba-ba09-3b25f03b0966"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Riepilogo"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Gruppo2">
+		<groupHeader>
+			<band height="86">
+				<break>
+					<reportElement x="0" y="85" width="2985" height="1" uuid="6c5a0760-5ded-428c-b679-076765dc4aba"/>
+				</break>
+				<componentElement>
+					<reportElement x="0" y="30" width="3000" height="52" uuid="3834151e-6867-4f28-8bc4-14309b2d1c1c">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Dataset_Dipartimenti_Gestionali" uuid="edc59b80-52bc-4db2-aca3-09041b299285">
+							<datasetParameter name="PARAM_TEMPO_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}.equals("UPV") ? "" : "AND P.POAS_TEMPO_KEY='" + $P{PARAM_TEMPO_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_TIPOLOGIA_ENTE_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TIPOLOGIA_ENTE_KEY}.equals("RL") ? "" : "AND TIPO.TIPOLOGIA_ENTE_KEY='" + $P{PARAM_TIPOLOGIA_ENTE_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_ENTI_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_ENTI_KEY}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_STATI">
+								<datasetParameterExpression><![CDATA[$P{PARAM_STATI}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="50" uuid="fb545267-92f8-4276-be22-43d5636908d4">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="2a1080f8-29af-423d-878c-e8cff6296c78"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipo Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="ede5c22e-338c-4182-b952-f710e3d0e0c6"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TIPOLOGIA_ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="50" uuid="6e1cb950-ba1e-4d3d-a22c-44138c75e48e">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="0e65696a-7d52-44bf-9920-10ce2cbbe986"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="c67cc15e-1e21-4032-a535-b0538998d4af"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="139" uuid="04f9fba4-b528-4fe9-955f-66efdb49b279">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="139" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="64afa31c-5152-4837-815c-dcf5fe087be8"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="139" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="198ff69c-ae90-4b6b-bec8-92ddcdde6724"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="111" uuid="30064e9a-76d1-4836-8d92-cdf77d855bb1">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="111" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="bf19c306-9f0e-4621-a248-9edfa139d293"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Dipartimento Gestionale"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="111" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="bd682ac9-057c-4a5f-88f6-b18c00557ad4"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="180" uuid="57c4da51-8b2c-4d59-aac4-2a54bb53e71c">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="180" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="a7701f36-a90d-4b7a-86e6-04c6428fe697"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Dipartimento Gestionale"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="180" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="7e6325ce-60ed-4bb0-80e3-ad022c10dd12"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="78" uuid="21e2b448-c34c-4e91-8d8a-1a679cb53c8c">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="78" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="8a9437fd-0733-4512-a2af-20f8ca75d492"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Direzione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="78" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="262d07d7-b59e-452e-bdc5-01021da572d0"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIREZIONE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="138" uuid="a2e0bd84-fcc2-450e-98c7-8c1747f71f07">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna8"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="138" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="8246cb20-f3b3-4a72-892a-c909d7a9c926"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Direzione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="138" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="cfb79995-0456-4208-963b-4a956410b4c1"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIREZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="74" uuid="c63e228f-d50c-416d-a1fd-3dbc17d6d37e">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna9"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="74" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="81752cf5-4b9a-4272-a5d2-e7e784bf5b59"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Azione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="74" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="8a2d9082-229d-4e12-a4c4-8299e4e92798"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{AZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="56e3fbca-ef71-45cc-8097-97e2166471cf">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna10"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="af013cb4-cd51-4c64-8b25-08e800dfbcef"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data Attuazione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0c0c1354-f7e9-44fd-aa8d-1723c0206977"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_DATA_ATTUAZIONE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="dea981cd-c5c6-4df5-8099-90ea6c4cac84">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna11"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="f6059010-d81e-4a65-9059-9a7fb026865c"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data Termine"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f5623534-0e32-4fee-b00b-d58c89310173"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_DATA_TERMINE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="630" uuid="90e60cd6-e984-4528-876a-be675efb908a">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna12"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="630" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="83f2f738-149f-4855-a3e6-747efe930fd6"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Nota"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="630" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f9878067-9a0f-4912-937a-3d458f68a307"/>
+									<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_NOTA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="630" uuid="baa76ea7-26a9-4320-8daf-3d1c002ac1ed">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna13"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="630" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="baa1f80d-f8b9-4594-a1bc-add314a48001"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Competenza"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="630" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="032b188d-cf6f-44ec-8a51-0cc30d83fc54"/>
+									<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPGEST_COMPETENZA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<textField>
+					<reportElement x="0" y="0" width="2999" height="30" uuid="d97253f6-13e0-4cc4-a2ae-ec17641a749f"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Dipartimenti Gestionali"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Gruppo3">
+		<groupHeader>
+			<band height="86">
+				<break>
+					<reportElement x="0" y="85" width="2985" height="1" uuid="33aec042-c20e-43a5-b4c7-2c3cc66c6e01"/>
+				</break>
+				<componentElement>
+					<reportElement x="0" y="30" width="3000" height="52" uuid="4bba6c41-b8a1-4e4f-ab6f-3aa438c95848">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Dataset_Strutture" uuid="f8396aef-d82b-41ac-80ba-14c5925d4feb">
+							<datasetParameter name="PARAM_TEMPO_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}.equals("UPV") ? "" : "AND P.POAS_TEMPO_KEY='" + $P{PARAM_TEMPO_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_TIPOLOGIA_ENTE_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TIPOLOGIA_ENTE_KEY}.equals("RL") ? "" : "AND TIPO.TIPOLOGIA_ENTE_KEY='" + $P{PARAM_TIPOLOGIA_ENTE_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_ENTI_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_ENTI_KEY}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_STATI">
+								<datasetParameterExpression><![CDATA[$P{PARAM_STATI}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="50" uuid="53259667-82f8-4c52-bf3a-28145db3ae2e">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="40db1af2-dcfd-4781-bd17-069852a9379e"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipo Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="da75befc-cd27-44e4-90ea-8e516d02b59c"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TIPOLOGIA_ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="50" uuid="fd28f12b-5f16-4328-a99c-f414e65b8de2">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="26f8ff3b-1fa4-44a9-a913-dece6f77330c"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="19a259ac-1823-485e-ae0f-2d85dae9aba9"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="139" uuid="a4f1f010-4f2d-419c-a119-f2ca5f6bb15a">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="139" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="c4ef99e8-b426-48b6-9cac-97156d8b8b56"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="139" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f5779d86-2e90-435e-9dd5-d64b7332d49b"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="61" uuid="508e9097-3037-44bd-b017-1ae23ffa8ab5">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="61" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="866e205a-a578-4236-a56e-41b19c7c11b2"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Strutture Dipartimentali/ Direzionali"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="61" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="1fc76323-2526-483c-ae07-26e0bbd21ac6"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_TIPOLOGIA_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="111" uuid="e4f6810b-4dda-4fe9-a417-6f8d36f88c9c">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="111" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="43d471c4-cf0e-4c7d-a8c3-dcce60fc236c"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Direzione/Dipartimento Gestionale"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="111" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="c9f13285-ea4b-4fc1-8e3c-d8680005cf8a"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_DIPGEST_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="140" uuid="b73b5000-f2db-45bd-aac6-2664afebc9ce">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="140" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="4f037989-41fb-4217-8963-9c136df0ec2d"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Direzione/Dipartimento"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="140" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="9c086af9-3374-4802-9732-295c69a08895"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{STAFF_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="180" uuid="cbd18572-4040-4525-b5f8-7097e5fbd2d5">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="180" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="f6e79bce-79ab-496d-9298-c1a9a732a1b9"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Presidio"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="180" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="5e462817-ec67-45ae-815a-c476b9da583e"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_PRESIDIO_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="78" uuid="d4911774-9c26-4a60-b06e-4a4e9ec0a9d1">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna8"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="78" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="56e43610-d6f5-4f6f-91ab-4e7fa31bbb9c"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="78" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="00554cb4-81ab-4222-bd52-0dd233f19c94"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="138" uuid="0d37d6fe-fbe9-4551-8301-eac52e3340dd">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna9"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="138" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="ce4909b2-e249-4b07-81a1-a606ec3acb91"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="138" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="66d7a9d8-7aa0-487f-a4b4-40f3f5eaa869"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="74" uuid="0c86e3f4-21f0-4221-b845-ed788589d4c4">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna10"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="74" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="fd8ffba9-e48e-4a7e-94c5-e313b5658e0a"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipologia Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="74" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="9192004d-e90a-4b6d-8062-be1d78936caa"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_TIPOLOGIA_STRUTTURA_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="3b73be5e-9a06-4cf5-bf73-8283128132bc">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna11"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="30e04a5b-c302-4aa8-8714-c83a8376ebd3"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Flag Staff"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0f50b8dc-6971-4faf-85f0-6ce6a889d4dd"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_FLAG_STAFF}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="140" uuid="a6ceee81-f641-4d57-8baf-bcfda9e821a6">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna12"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="140" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="d3f742ab-8361-419f-a957-4851c7e24e45"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Area"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="140" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="5c3f66c4-45df-4ddf-ad1e-f45e42e6f177"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{AREA_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="84" uuid="a3ccb9b4-b6b1-4f00-b312-138c4be06522">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna13"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="84" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="c3b5b861-e60d-4f9d-b3b9-55e334eef868"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Azione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="84" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="24597720-b60d-4a17-8925-efbea51acd3a"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{AZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="c439e8bf-cd84-4a78-a034-5508a96d3312">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna14"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="5cc297bf-05e1-4eac-a9f4-5a0a51def2d5"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data Attuazione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0bb0d7c0-6b35-43bf-b1c6-1a940b357a46"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_DATA_ATTUAZIONE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="56" uuid="1c3f3cf6-9f1d-41f3-a215-2f3cd2deca9e">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna15"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="56" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="7220bafc-446e-4013-8c52-9034e702945e"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Flag Data Attuazione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="56" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="aaab1d52-eb30-469b-a3d6-a356ac7aab6c"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_FLAG_APPROVAZIONE_DTA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="15103e2f-7176-4f49-bdb1-6f3ecd86fbac">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna16"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="f85ecc38-0809-4991-994c-a64d550465a7"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data Termine"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="63a12ba1-b9dc-4d46-b43d-1bdb125cc69d"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_DATA_TERMINE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="56" uuid="61f2d96d-3e83-4a8a-adbe-f3178380e811">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna17"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="56" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="ba3fb0c4-9cd2-462a-8c8d-ac7b606d8afc"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Flag Data Termine"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="56" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="1cc7f2e9-53e3-4969-86f9-0b8b61138c98"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_FLAG_APPROVAZIONE_DTT}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="79" uuid="e20e6204-b9c6-4335-9ffc-26259cf727f6">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna18"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="79" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="a2debb6d-e47d-4d43-aa10-c1c7d3a4c5de"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Presidio Struttura Complessa di Afferenza"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="79" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0aae799d-904c-442f-8fa4-d478f0290073"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UOL1_UORG_PRESIDIO_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="49" uuid="582d7a30-dee0-46ac-a7b3-b0735ca9fa84">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna19"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="49" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="c40bd75e-7945-43fb-b8dd-afaf1abb5ff5"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Struttura Complessa di Afferenza"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="49" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="625717ef-99cd-4db8-907c-adedce81a678"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UOL1_UORG_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="138" uuid="bea0758d-c5e9-42f6-8f94-94bfecaed0eb">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna20"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="138" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="a9d90a04-edd9-4b28-a2dc-522ad7d9cc10"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Struttura Complessa di Afferenza"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="138" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="7ff1ed82-6166-4610-b198-8dc810a92bc7"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UOL1_UORG_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="468" uuid="70e5e133-6096-48a1-8ba4-1260b8b1b142">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna21"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="468" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="66ad8381-de54-47ac-8f75-0c06029eec3a"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Nota"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="468" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="b4209c90-1391-4a36-82f1-b1c2b8f94fd9"/>
+									<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_NOTA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="510" uuid="8cd36e93-43c1-4b5f-b47d-07e657944b03">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna22"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="510" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="38d592fd-41ed-4de5-b9a2-1b94bc7f2e32"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Competenza"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="510" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="4fdfde53-2a95-40d0-905c-7b05b0e6daf3"/>
+									<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_COMPETENZA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="80" uuid="99b42794-42a4-4474-97d0-0dc85a2b9e1e">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna23"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="80" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="eaafef0d-30a8-45a5-8a18-789600297e29"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Funzione svolta dalla Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="80" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="c7e8411d-87e4-4ff7-8ded-5ccdb0a9f76f"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{FUNZ_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="138" uuid="3d66d8fd-e847-42c0-a06c-bdd8df0dea27">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna24"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="138" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="26c0e966-2222-448d-a4a7-d185aee74462"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Funzione svolta dalla Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="138" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="df4dbcb8-b05d-41f0-be71-acef6cb9d69f"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{FUNZ_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<textField>
+					<reportElement x="0" y="0" width="2999" height="30" uuid="6225cbb1-ee08-4a64-a0b2-26788feb24d9"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Strutture"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Gruppo4">
+		<groupHeader>
+			<band height="86">
+				<break>
+					<reportElement x="0" y="84" width="2983" height="1" uuid="df10c445-52e7-4b94-990b-74efe1de294a"/>
+				</break>
+				<componentElement>
+					<reportElement x="0" y="30" width="3000" height="52" uuid="c6857fe2-551b-4f8e-90c3-4f2f6bc301e7">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Dataset_Dipartimenti_Funzionali_Az" uuid="7286a756-23c0-4392-a82f-577987673f96">
+							<datasetParameter name="PARAM_TEMPO_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}.equals("UPV") ? "" : "AND P.POAS_TEMPO_KEY='" + $P{PARAM_TEMPO_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_TIPOLOGIA_ENTE_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TIPOLOGIA_ENTE_KEY}.equals("RL") ? "" : "AND TIPO.TIPOLOGIA_ENTE_KEY='" + $P{PARAM_TIPOLOGIA_ENTE_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_ENTI_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_ENTI_KEY}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_STATI">
+								<datasetParameterExpression><![CDATA[$P{PARAM_STATI}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="50" uuid="ef4a653c-157f-4df1-9941-723f986e4f53">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="2875bb48-6a7f-4f88-8415-11c5e10d70c2"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipo Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="a47dac0b-22c7-495f-ad6b-93b089fc9904"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TIPOLOGIA_ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="50" uuid="c07b742a-0d6b-465f-9f5c-df94601666be">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="859169cf-8fac-4fe7-b922-39d994e6052b"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="96c4ad4a-7517-4c5a-9f01-b0c3c00aab13"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="139" uuid="053a2b54-225d-4044-bd73-8ee305c63235">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="139" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="fe389262-ef97-40a0-99ea-4b5f53061d3e"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="139" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="fcfdae2b-76b8-4b96-8418-9e0d4ffa7c0b"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="80" uuid="e3eea415-f414-4aa2-9b5d-ad654bcafd16">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="80" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="ebbcce64-7a41-458a-97d5-7dee0c73e903"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Dipartimento Funzionale"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="80" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="d6e85c86-2d90-4e9a-9a19-b2a09ca4f139"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="161" uuid="f46df057-21d3-43dc-a394-fdd12b65d9aa">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="161" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="b4b6a65e-d153-425f-836f-2dd7bfa89732"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Dipartimento Funzionale"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="161" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="cda62717-d4db-4553-b262-ec5e646de9e3"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="111" uuid="6bcf5934-3a25-4af1-a8bf-29d2e5dfbefb">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="111" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="b1048815-9aca-436c-8dba-07d5499bb945"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Direzione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="111" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="7d6eee77-b531-4d50-99e1-881acfe969d5"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIREZIONE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="139" uuid="6b218fb9-fbdf-4aa6-bbb6-7dcb99ef2f42">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="139" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="607b2213-7d5c-445f-bb80-3ab7b75dbb4d"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Direzione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="139" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="6acfa429-4767-4ae2-acf3-6b380c2ce2f9"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIREZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="84" uuid="0b3a9d7a-be73-4a97-8148-b86f0a555e67">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna8"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="84" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="9a9dd8b0-6840-4996-8f1a-d8d55fe55bb8"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Azione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="84" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="33894fc4-5fb7-4c59-a6d9-5f390335224b"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{AZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="dbd89534-f388-4adf-9ec5-c6b67eb7c90f">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna9"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="57aad4f3-405c-4913-bf05-2273b61284da"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data Attuazione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="2e7d996e-5bc1-40dd-a2c6-7be866c9377c"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_DATA_ATTUAZIONE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="40" uuid="87697e3e-b525-4955-bd1e-207412da87f6">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna10"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="40" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="6b41d41d-67ff-4d95-bfe4-23a79426ec3d"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Flag Data Attuazione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="40" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="08a51e2a-39cc-42df-b473-fc1c14415adb"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_FLAG_APPROVAZIONE_DTA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="21edc363-6685-4e30-884b-485ca086cbc2">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna11"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="60afe0b1-dd3b-4f94-914e-acd99e2092cb"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data Termine"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="d32ba5fb-0044-4ad2-89fe-42ddab7dd2bf"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_DATA_TERMINE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="610" uuid="c2653885-5600-4845-9b9f-7627b2c9f9d1">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna12"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="610" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="c588bd94-543a-4137-ab9c-4911aa866e06"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Nota"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="610" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="5b7f9196-6d04-4dac-885b-bc89b8597f2b"/>
+									<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_NOTA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="615" uuid="68ff8832-e47d-481f-85ae-4d9ee2184842">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna13"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="615" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="e734538a-b53b-453b-9a96-9594b726df1f"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Competenza"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="615" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="9af31bd9-bf05-45de-82e3-06db7bebdc4c"/>
+									<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_COMPETENZA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<textField>
+					<reportElement x="0" y="0" width="2999" height="30" uuid="b86fbe8c-cf9e-43aa-8058-4ef2a230fd7b"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Dipartimenti Funzionali Aziendali"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Gruppo5">
+		<groupHeader>
+			<band height="86">
+				<break>
+					<reportElement x="0" y="85" width="2985" height="1" uuid="bd31aa32-82bd-4e17-841e-ac3aee9789db"/>
+				</break>
+				<componentElement>
+					<reportElement x="0" y="30" width="3000" height="52" uuid="77b0d699-ce6e-4263-97f3-ee7a50b7fcbd">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+						<datasetRun subDataset="Dataset_Dipartimenti_Funzionali_Iaz" uuid="72f9a71d-4f83-4fa0-8a97-fa7610db517a">
+							<datasetParameter name="PARAM_TEMPO_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TEMPO_KEY}.equals("UPV") ? "" : "AND P.POAS_TEMPO_KEY='" + $P{PARAM_TEMPO_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_TIPOLOGIA_ENTE_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_TIPOLOGIA_ENTE_KEY}.equals("RL") ? "" : "AND TIPO.TIPOLOGIA_ENTE_KEY='" + $P{PARAM_TIPOLOGIA_ENTE_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_ENTI_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_ENTI_KEY}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_STATI">
+								<datasetParameterExpression><![CDATA[$P{PARAM_STATI}]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="50" uuid="799144cb-71a7-4ca2-a14d-e1b187390f1b">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="f382c50c-fadc-4d1e-9edc-df0d2de2cb83"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipo Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="370741f4-e3e1-435c-b691-80878036725d"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TIPOLOGIA_ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="50" uuid="f93afc93-9868-4c06-a5ee-26bade9a322f">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="9b418ee1-b11c-42a5-b5a8-cb02c2752f3d"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="09c0d8dd-0098-4fc4-bc34-4e536d9463bc"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="139" uuid="650555d7-7045-4e6e-b422-cd40e7522ef6">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="139" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="a72338c0-a250-4d10-a642-f291042ee8e7"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="139" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="bd0a577e-4172-40b8-a89a-bd1ad95f69a9"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="80" uuid="2ccef2e4-64fd-4326-8d04-aa3112a82838">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="80" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="58f52f81-cfa3-46a0-8c90-c92e21c12e94"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Dipartimento Funzionale"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="80" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="ca6ad4e6-e06d-4f9c-968c-b29a58868529"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="161" uuid="410df5cd-d9cf-4f05-b011-6e5966b11154">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="161" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="7c7e4578-3a94-43f7-99fc-e1c67f60090b"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Dipartimento Funzionale"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="161" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="eaae2044-5d55-467a-a24b-26a27bf93fd2"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIPFUNZ_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="111" uuid="27034b33-6e05-4b07-922c-0a9c6d0c3a4b">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="111" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="e5ba30bc-a8cf-43d2-9e32-70cd3d5bc6ae"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Direzione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="111" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="519a880e-1fee-4822-b588-8ffd4b1b534b"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIREZIONE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="139" uuid="04245f0a-f431-443d-8213-bd8230defe3e">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="139" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="82c6a9c0-8d13-44a6-877c-34ea2495808c"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Direzione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="139" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="ccedb477-7c32-4c1c-8dfa-45ba273160a9"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DIREZIONE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="430476a8-d564-4f3d-8dfa-ad24dc058368">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna8"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="748f91a4-398e-46ca-bc86-ae1b1c2dacff"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Flag Capofila"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="aafed42d-9706-4839-a5ca-5353680458a4"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DFE_FLAG_CAPOFILA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="60" uuid="f1ea7a50-f7d5-421e-9a8e-7e411aa52d28">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna9"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="60" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="6d466ba1-f4f8-4c6a-87a7-24e4c9a09c23"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Flag Accettazione"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="39ad1a98-8102-4893-bf49-0276214bcd79"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DFE_FLAG_ACCETTAZIONE}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="70" uuid="c5480d21-b624-4d03-9633-e3a9cfa28ebe">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna10"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="70" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="1e835541-1974-4489-bd22-dd9ee29b1215"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Presidio Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="70" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="1dc038d0-beff-4b59-8f0a-808b9c230946"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_PRESIDIO_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="70" uuid="c454084f-8e06-4347-a595-574ed074844d">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna11"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="70" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="9ff4de33-7510-4aec-bafc-8d180a74488b"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="70" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="107c914a-c59e-4cde-a888-2d0e5085e131"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="140" uuid="47ecc847-ec36-4972-814d-242c3a8d0aa3">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna12"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="140" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="acda9fdb-411f-49ce-905f-08b88d240ab2"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Denominazione Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="140" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="de32ad2c-a2dd-4ce5-917e-e45cb5f6ff14"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{UORG_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="40" uuid="b88814b3-5a3e-4379-824c-5deae30fc950">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna13"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="40" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="8b9c6569-a461-49cb-8c21-43c6ed67135d"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipologia Struttura"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="40" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="fba23068-49ef-421d-9f99-0d1e93196e59"/>
+									<textElement textAlignment="Left" verticalAlignment="Top">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TIPOLOGIA_STRUTTURA_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="630" uuid="ac3dcfda-f416-405e-be38-0ac50c2b71a7">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna14"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="630" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="d2a23888-74dc-4b6a-9036-08865b325b25"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Competenza"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="630" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="24e9426b-dc58-41b5-bac0-1002dbe535b6"/>
+									<textElement textAlignment="Left" verticalAlignment="Top" markup="html">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{DFU_COMPETENZA}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+				<textField>
+					<reportElement x="0" y="0" width="2999" height="30" uuid="e35a1b85-39ae-4709-a897-a68a0ec146f1"/>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="14" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Dipartimenti Funzionali InterAziendali"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="31" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="0" y="1" width="2999" height="30" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="d9a6aadd-2a3f-4c0b-b424-e4e7e038d02e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Estrazione del " + $P{PARAM_DATA_ELABORAZIONE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

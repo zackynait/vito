@@ -1,0 +1,719 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE tiles-definitions PUBLIC "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN" "https://tiles.apache.org/dtds/tiles-config_3_0.dtd">
+<tiles-definitions>
+	<!-- START - DEFINITION COMMON ATTTIBUTES -->
+	<definition name=".head">
+		<put-attribute name="css-bootstrap" value="/static/styles/bootstrap/bootstrap.min.css" />
+		<put-attribute name="css-bootstrap-datepicker3" value="/static/styles/bootstrap/bootstrap-datepicker3.min.css" />
+		<put-attribute name="css-bootstrap-select" value="/static/styles/bootstrap/bootstrap-select.min.css" />
+		<put-attribute name="css-bootstrap-table" value="/static/styles/bootstrap/bootstrap-table.min.css" />
+		<put-attribute name="css-bootstrap-table-filter-control" value="/static/styles/bootstrap/bootstrap-table-filter-control.min.css" />
+		<put-attribute name="css-font-awesome" value="/static/styles/fontawesome/css/all.min.css" />
+		<put-attribute name="css-summernote" value="/static/styles/summernote/summernote.min.css" />
+		<put-attribute name="css-lomb" value="/static/styles/customs/lombardia.min.css" />
+		<put-attribute name="css-portal" value="/static/styles/portal.css" />
+		
+		<put-attribute name="js-jquery" value="/static/js/jquery/jquery.min.js" />
+		<put-attribute name="js-bootstrap" value="/static/js/bootstrap/bootstrap.min.js" />
+		<put-attribute name="js-bootstrap-datepicker" value="/static/js/bootstrap/bootstrap-datepicker.min.js" />
+		<put-attribute name="js-bootstrap-datepicker-it" value="/static/js/bootstrap/bootstrap-datepicker.it.min.js" />
+		<put-attribute name="js-bootstrap-select" value="/static/js/bootstrap/bootstrap-select.min.js" />
+		<put-attribute name="js-bootstrap-select-it" value="/static/js/bootstrap/bootstrap-select-it_IT.min.js" />
+		<put-attribute name="js-bootstrap-filestyle" value="/static/js/bootstrap/bootstrap-filestyle.min.js" />
+		<put-attribute name="js-bootstrap-table" value="/static/js/bootstrap/bootstrap-table.min.js" />
+		<put-attribute name="js-bootstrap-table-it" value="/static/js/bootstrap/bootstrap-table-it-IT.min.js" />
+		<put-attribute name="js-bootstrap-table-filter-control" value="/static/js/bootstrap/bootstrap-table-filter-control.min.js" />
+		<put-attribute name="js-summernote" value="/static/js/summernote/summernote.min.js" />
+		<put-attribute name="js-summernote-it" value="/static/js/summernote/lang/summernote-it-IT.min.js" />
+		<put-attribute name="js-portal" value="/static/js/portal.js" />
+		<put-attribute name="js-custom" value="/static/js/customs/blank.js" />
+	</definition>
+	<!-- END - DEFINITION COMMON ATTTIBUTES -->
+	
+	
+	<!-- START - DEFINITION TEMPLATE PAGES -->
+	<definition name=".master-layout" extends=".head" template="/WEB-INF/pages/layouts/master-layout.jsp">
+		<put-attribute name="title" value="POAS - Piano Organizzativo Aziendale Strategico" />
+		<put-attribute name="header" value="/WEB-INF/pages/commons/header.jsp" />
+		<put-attribute name="menu" value="/WEB-INF/pages/commons/menu.jsp" />
+		<put-attribute name="message" value="/WEB-INF/pages/commons/message.jsp" />
+		<put-attribute name="body" value="/WEB-INF/pages/commons/blank.jsp" />
+		<put-attribute name="footer" value="/WEB-INF/pages/commons/footer.jsp" />
+	</definition>
+	
+	<definition name=".message-layout" extends=".head" template="/WEB-INF/pages/layouts/message-layout.jsp">
+		<put-attribute name="title" value="POAS - Piano Organizzativo Aziendale Strategico" />
+		<put-attribute name="header" value="/WEB-INF/pages/commons/header.jsp" />
+		<put-attribute name="body" value="/WEB-INF/pages/commons/blank.jsp" />
+		<put-attribute name="footer" value="/WEB-INF/pages/commons/footer.jsp" />
+	</definition>
+	<!-- END - DEFINITION TEMPLATE PAGES -->
+	
+	
+	<!-- START - DEFINITION COMMON PAGES -->
+	<definition name=".unauthorized" extends=".message-layout">
+		<put-attribute name="subtitle" value=" - Accesso Negato" />
+		<put-attribute name="body" value="/WEB-INF/pages/commons/unauthorized.jsp" />
+	</definition>
+	
+	<definition name=".global-error" extends=".message-layout">
+		<put-attribute name="subtitle" value=" - Errore" />
+		<put-attribute name="body" value="/WEB-INF/pages/commons/global-error.jsp" />
+	</definition>
+	
+	<definition name=".error" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Errore" />
+		<put-attribute name="message" value="/WEB-INF/pages/commons/blank.jsp" />
+		<put-attribute name="body" value="/WEB-INF/pages/commons/error.jsp" />
+	</definition>
+	
+	<definition name=".logout" extends=".message-layout">
+		<put-attribute name="subtitle" value=" - Sessione Terminata" />
+		<put-attribute name="js-custom" value="/static/js/commons/logout.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/commons/logout.jsp" />
+	</definition>
+	
+	<definition name=".ruoli" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Ruoli Utente" />
+		<put-attribute name="js-custom" value="/static/js/commons/ruoli.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/commons/ruoli.jsp" />
+	</definition>
+	
+	<definition name=".riferimenti" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Riferente Ente" />
+		<put-attribute name="js-custom" value="/static/js/customs/riferimenti.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/riferimenti.jsp">
+				<put-attribute name="js-riepilogo" expression="/static/js/customs/riepilogo-ente.js" />
+				<put-attribute name="body-riepilogo">
+					<definition templateExpression="/WEB-INF/pages/customs/riepilogo-ente.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".riferimento" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Riferente Ente" />
+		<put-attribute name="js-custom" value="/static/js/customs/riferimento.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/riferimento.jsp">
+				<put-attribute name="js-riepilogo" expression="/static/js/customs/riepilogo-ente.js" />
+				<put-attribute name="body-riepilogo">
+					<definition templateExpression="/WEB-INF/pages/customs/riepilogo-ente.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION COMMON PAGES -->
+	
+	
+	<!-- START - DEFINITION - HOME -->
+	<definition name=".avvisi" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Avvisi" />
+		<put-attribute name="js-custom" value="/static/js/customs/avvisi.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/avvisi.jsp" />
+	</definition>
+	<!-- END - DEFINITION - HOME -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - DIPARTIMENTI GESTIONALI -->
+	<definition name=".dipartimenti-gestionali" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Dipartimenti Gestionali" />
+		<put-attribute name="js-custom" value="/static/js/customs/dipartimenti-gestionali.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/dipartimenti-gestionali.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".dipartimento-gestionale" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Dipartimento Gestionale" />
+		<put-attribute name="js-custom" value="/static/js/customs/dipartimento-gestionale.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/dipartimento-gestionale.jsp">
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - DIPARTIMENTI GESTIONALI -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - STRUTTURE DIPARTIMENTALI -->
+	<definition name=".unita-organizzative-dipartimentali" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Unità Organizzative Dipartimentali" />
+		<put-attribute name="js-custom" value="/static/js/customs/unita-organizzative-dipartimentali.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/unita-organizzative-dipartimentali.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".unita-organizzativa-dipartimentale" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Unità Organizzativa Dipartimentale" />
+		<put-attribute name="js-custom" value="/static/js/customs/unita-organizzativa-dipartimentale.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/unita-organizzativa-dipartimentale.jsp">
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - STRUTTURE DIPARTIMENTALI -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - STRUTTURE DIREZIONALI -->
+	<definition name=".unita-organizzative-direzionali" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Unità Organizzative Direzionali" />
+		<put-attribute name="js-custom" value="/static/js/customs/unita-organizzative-direzionali.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/unita-organizzative-direzionali.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".unita-organizzativa-direzionale" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Unità Organizzativa Direzionale" />
+		<put-attribute name="js-custom" value="/static/js/customs/unita-organizzativa-direzionale.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/unita-organizzativa-direzionale.jsp">
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - STRUTTURE DIREZIONALI -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - FUNZIONI DIPARTIMENTALI -->
+	<definition name=".funzioni-dipartimentali" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Funzioni" />
+		<put-attribute name="js-custom" value="/static/js/customs/funzioni-dipartimentali.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/funzioni-dipartimentali.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".funzione-dipartimentale" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Funzione" />
+		<put-attribute name="js-custom" value="/static/js/customs/funzione-dipartimentale.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/funzione-dipartimentale.jsp">
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - FUNZIONI DIPARTIMENTALI -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - FUNZIONI DIREZIONALI -->
+	<definition name=".funzioni-direzionali" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Funzioni" />
+		<put-attribute name="js-custom" value="/static/js/customs/funzioni-direzionali.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/funzioni-direzionali.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".funzione-direzionale" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Funzione" />
+		<put-attribute name="js-custom" value="/static/js/customs/funzione-direzionale.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/funzione-direzionale.jsp">
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - FUNZIONI DIREZIONALI -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - DIPARTIMENTI FUNZIONALI AZIENDALI -->
+	<definition name=".dipartimenti-funzionali-aziendali" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Dipartimenti Funzionali Aziendali" />
+		<put-attribute name="js-custom" value="/static/js/customs/dipartimenti-funzionali-aziendali.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/dipartimenti-funzionali-aziendali.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".dipartimento-funzionale-aziendale" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Dipartimento Funzionale Aziendale" />
+		<put-attribute name="js-custom" value="/static/js/customs/dipartimento-funzionale-aziendale.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/dipartimento-funzionale-aziendale.jsp">
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - DIPARTIMENTI FUNZIONALI AZIENDALI -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - DIPARTIMENTI FUNZIONALI INTERAZIENDALI -->
+	<definition name=".dipartimenti-funzionali-interaziendali" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Dipartimenti Funzionali Interaziendali" />
+		<put-attribute name="js-custom" value="/static/js/customs/dipartimenti-funzionali-interaziendali.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/dipartimenti-funzionali-interaziendali.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".dipartimento-funzionale-interaziendale" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Dipartimento Funzionale Interaziendale" />
+		<put-attribute name="js-custom" value="/static/js/customs/dipartimento-funzionale-interaziendale.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/dipartimento-funzionale-interaziendale.jsp">
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - DIPARTIMENTI FUNZIONALI INTERAZIENDALI -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - CONTROLLI -->
+	<definition name=".controlli" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Controlli" />
+		<put-attribute name="js-custom" value="/static/js/customs/controlli.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/controlli.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".giustificazioni" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Giustificazioni" />
+		<put-attribute name="js-custom" value="/static/js/customs/giustificazioni.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/giustificazioni.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".giustificazione" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Giustificazione" />
+		<put-attribute name="js-custom" value="/static/js/customs/giustificazione.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/giustificazione.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - CONTROLLI -->
+	
+	
+	<!-- START - DEFINITION - PROPOSTA - DOCUMENTI -->
+	<definition name=".moduli-da-protocollare" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Moduli da Protocollare" />
+		<put-attribute name="js-custom" value="/static/js/customs/moduli-da-protocollare.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/moduli-da-protocollare.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".moduli-di-qualita" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Moduli di Qualità" />
+		<put-attribute name="js-custom" value="/static/js/customs/moduli-di-qualita.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/moduli-di-qualita.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".moduli-per-accreditamento" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Moduli per Accreditamento" />
+		<put-attribute name="js-custom" value="/static/js/customs/moduli-per-accreditamento.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/moduli-per-accreditamento.jsp">
+				<put-attribute name="js-custom" value="/static/js/customs/riepilogo-piano-organizzativo.js" />
+				<put-attribute name="body">
+					<definition template="/WEB-INF/pages/customs/riepilogo-piano-organizzativo.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PROPOSTA - DOCUMENTI -->
+	
+	
+	<!-- START - DEFINITION - MONITORAGGIO COPERTURA - COPERTURE DIPARTIMENTI -->
+	<definition name=".coperture-dipartimenti" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Coperture Dipartimenti" />
+		<put-attribute name="js-custom" value="/static/js/customs/coperture-dipartimenti.js" />		
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/coperture-dipartimenti.jsp">
+				<put-attribute name="js-riepilogo" value="/static/js/customs/riepilogo-rilevazione.js" />
+				<put-attribute name="body-riepilogo">
+					<definition template="/WEB-INF/pages/customs/riepilogo-rilevazione.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".copertura-dipartimento" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Copertura Dipartimento" />
+		<put-attribute name="js-custom" value="/static/js/customs/copertura-dipartimento.js" />		
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/copertura-dipartimento.jsp">
+				<put-attribute name="js-riepilogo" value="/static/js/customs/riepilogo-rilevazione.js" />
+				<put-attribute name="body-riepilogo">
+					<definition template="/WEB-INF/pages/customs/riepilogo-rilevazione.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - MONITORAGGIO COPERTURA - COPERTURE DIPARTIMENTI -->
+	
+	
+	<!-- START - DEFINITION - MONITORAGGIO COPERTURA - COPERTURE STRUTTURE -->
+	<definition name=".coperture-unita-organizzative" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Coperture Unita Organizzative" />
+		<put-attribute name="js-custom" value="/static/js/customs/coperture-unita-organizzative.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/coperture-unita-organizzative.jsp">
+				<put-attribute name="js-riepilogo" value="/static/js/customs/riepilogo-rilevazione.js" />
+				<put-attribute name="body-riepilogo">
+					<definition template="/WEB-INF/pages/customs/riepilogo-rilevazione.jsp">
+						<put-attribute name="flag-ente-disabled" value="N" />
+					</definition>
+				</put-attribute>
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".copertura-unita-organizzativa" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Copertura Unita Organizzativa" />
+		<put-attribute name="js-custom" value="/static/js/customs/copertura-unita-organizzativa.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/copertura-unita-organizzativa.jsp">
+				<put-attribute name="js-riepilogo" value="/static/js/customs/riepilogo-rilevazione.js" />
+				<put-attribute name="body-riepilogo">
+					<definition template="/WEB-INF/pages/customs/riepilogo-rilevazione.jsp">
+						<put-attribute name="flag-ente-disabled" value="Y" />
+					</definition>
+				</put-attribute>
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - MONITORAGGIO COPERTURA - COPERTURE STRUTTURE -->
+	
+	
+	<!-- START - DEFINITION - CONFIGURAZIONE - GESTIONE DOCUMENTI -->
+	<definition name=".documenti" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Documenti" />
+		<put-attribute name="js-custom" value="/static/js/customs/documenti.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/documenti.jsp">
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".documento" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Documento" />
+		<put-attribute name="js-custom" value="/static/js/customs/documento.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/documento.jsp" />
+	</definition>
+	<!-- END - DEFINITION - CONFIGURAZIONE - GESTIONE DOCUMENTI -->
+	
+	
+	<!-- START - DEFINITION - CONFIGURAZIONE - PARAMETRI -->
+	<definition name=".parametri" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Parametri" />
+		<put-attribute name="js-custom" value="/static/js/customs/parametri.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/parametri.jsp">
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".parametro" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Parametro" />
+		<put-attribute name="js-custom" value="/static/js/customs/parametro.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/parametro.jsp" />
+	</definition>
+	<!-- END - DEFINITION - CONFIGURAZIONE - PARAMETRI -->
+	
+	
+	<!-- START - DEFINITION - CONFIGURAZIONE - RILEVAZIONI -->
+	<definition name=".rilevazioni" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Rilevazioni" />
+		<put-attribute name="js-custom" value="/static/js/customs/rilevazioni.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/rilevazioni.jsp">
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".rilevazione" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Rilevazione" />
+		<put-attribute name="js-custom" value="/static/js/customs/rilevazione.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/rilevazione.jsp" />
+	</definition>
+	<!-- END - DEFINITION - CONFIGURAZIONE - RILEVAZIONI -->
+	
+	
+	<!-- START - DEFINITION - PIANO di ORGANIZZAZIONE - GESTIONE PIANO di ORGANIZZAZIONE -->
+	<definition name=".piani-organizzativi" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Piani Organizzativi" />
+		<put-attribute name="js-custom" value="/static/js/customs/piani-organizzativi.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/piani-organizzativi.jsp">
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".piano-organizzativo" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Piano Organizzativo" />
+		<put-attribute name="js-custom" value="/static/js/customs/piano-organizzativo.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/piano-organizzativo.jsp" />
+	</definition>
+	
+	<definition name=".piano-organizzativo-step*" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Nuovo Piano Organizzativo" />
+		<put-attribute name="js-custom" value="/static/js/customs/piano-organizzativo-step{1}.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/piano-organizzativo-step{1}.jsp" />
+		<put-attribute name="steps" value="/WEB-INF/pages/customs/piano-organizzativo-steps.jsp" cascade="true" />
+	</definition>
+	<!-- END - DEFINITION - PIANO di ORGANIZZAZIONE - GESTIONE PIANO di ORGANIZZAZIONE -->
+	
+	
+	<!-- START - DEFINITION - PIANO di ORGANIZZAZIONE - GESTIONE STATO -->
+	<definition name=".piano-organizzativo-stato" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Cambio Stato" />
+		<put-attribute name="js-custom" value="/static/js/customs/piano-organizzativo-stato.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/piano-organizzativo-stato.jsp" />
+	</definition>
+	<!-- END - DEFINITION - PIANO di ORGANIZZAZIONE - GESTIONE STATO -->
+	
+	
+	<!-- START - DEFINITION - PIANO di ORGANIZZAZIONE - CRONOLOGIA DOCUMENTI -->
+	<definition name=".cronologia-documenti" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Cronologia Documenti" />
+		<put-attribute name="js-custom" value="/static/js/customs/cronologia-documenti.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/cronologia-documenti.jsp">
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - PIANO di ORGANIZZAZIONE - CRONOLOGIA DOCUMENTI -->
+	
+	
+	<!-- START - DEFINITION - MONITORAGGIO - MONITORAGGIO COPERTURE -->
+	<definition name=".monitoraggio-coperture" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Monitoraggio Coperture" />
+		<put-attribute name="js-custom" value="/static/js/customs/monitoraggio-coperture.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/monitoraggio-coperture.jsp">
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	
+	<definition name=".monitoraggio-copertura" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Monitoraggio Copertura" />
+		<put-attribute name="js-custom" value="/static/js/customs/monitoraggio-copertura.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/monitoraggio-copertura.jsp" />
+	</definition>
+	<!-- END - DEFINITION - MONITORAGGIO - MONITORAGGIO COPERTURE -->
+	
+	
+	<!-- START - DEFINITION - REPORTISTICA - EXPORT PIANO di ORGANIZZAZIONE -->
+	<definition name=".report-export-piano-organizzativo" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Esporta Piano di Organizzazione" />
+		<put-attribute name="js-custom" value="/static/js/customs/report-export-piano-organizzativo.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/report-export-piano-organizzativo.jsp" />
+	</definition>
+	<!-- END - DEFINITION - REPORTISTICA - EXPORT PIANO di ORGANIZZAZIONE -->
+	
+	
+	<!-- START - DEFINITION - REPORTISTICA - EXPORT PIANO di ORGANIZZAZIONE HERM -->
+	<definition name=".report-export-piano-organizzativo-herm" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Esporta Piano di Organizzazione Herm" />
+		<put-attribute name="js-custom" value="/static/js/customs/report-export-piano-organizzativo-herm.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/report-export-piano-organizzativo-herm.jsp" />
+	</definition>
+	<!-- END - DEFINITION - REPORTISTICA - EXPORT PIANO di ORGANIZZAZIONE HERM -->
+	
+	
+	<!-- START - DEFINITION - REPORTISTICA - EXPORT STRUTTURE PIANO di ORGANIZZAZIONE -->
+	<definition name=".report-export-strutture-piano-organizzativo" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Esporta Strutture Piano di Organizzazione" />
+		<put-attribute name="js-custom" value="/static/js/customs/report-export-strutture-piano-organizzativo.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/report-export-strutture-piano-organizzativo.jsp" />
+	</definition>
+	<!-- END - DEFINITION - REPORTISTICA - EXPORT STRUTTURE PIANO di ORGANIZZAZIONE -->
+	
+	
+	<!-- START - DEFINITION - REPORTISTICA - EXPORT STRUTTURE per ACCREDITAMENTO -->
+	<definition name=".report-export-strutture-accreditamento" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Esporta Strutture Accreditamento" />
+		<put-attribute name="js-custom" value="/static/js/customs/report-export-strutture-accreditamento.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/report-export-strutture-accreditamento.jsp" />
+	</definition>
+	<!-- END - DEFINITION - REPORTISTICA - EXPORT STRUTTURE per ACCREDITAMENTO -->
+	
+	
+	<!-- START - DEFINITION - REPORTISTICA - EXPORT REPORT CONTEGGIO STRUTTURE -->
+	<definition name=".report-export-conteggio-strutture" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Report Conteggio Strutture" />
+		<put-attribute name="js-custom" value="/static/js/customs/report-export-conteggio-strutture.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/report-export-conteggio-strutture.jsp" />
+	</definition>
+	<!-- END - DEFINITION - REPORTISTICA - EXPORT REPORT CONTEGGIO STRUTTURE -->
+	
+	
+	<!-- START - DEFINITION - REPORTISTICA - EXPORT MONITORAGGIO COPERTURA -->
+	<definition name=".report-export-monitoraggio-copertura" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Esporta Monitoraggio Copertura" />
+		<put-attribute name="js-custom" value="/static/js/customs/report-export-monitoraggio-copertura.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/report-export-monitoraggio-copertura.jsp" />
+	</definition>
+	<!-- END - DEFINITION - REPORTISTICA - EXPORT MONITORAGGIO COPERTURA -->
+	
+	
+	<!-- START - DEFINITION - REPORTISTICA - EXPORT REPORT CONTEGGIO STRUTTURE -->
+	<definition name=".report-export-conteggio-coperture" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Report Conteggio Coperture" />
+		<put-attribute name="js-custom" value="/static/js/customs/report-export-conteggio-coperture.js" />
+		<put-attribute name="body" value="/WEB-INF/pages/customs/report-export-conteggio-coperture.jsp" />
+	</definition>
+	<!-- END - DEFINITION - REPORTISTICA - EXPORT REPORT CONTEGGIO STRUTTURE -->
+	
+	
+	<!-- START - DEFINITION - REPORTISTICA - EXPORT RIFERIMENTI ENTE -->
+	<definition name=".report-export-riferimenti" extends=".master-layout">
+		<put-attribute name="subtitle" value=" - Esporta Riferimenti Ente" />
+		<put-attribute name="js-custom" value="/static/js/customs/report-export-riferimenti.js" />
+		<put-attribute name="body">
+			<definition template="/WEB-INF/pages/customs/report-export-riferimenti.jsp">
+				<put-attribute name="pagination" value="/WEB-INF/pages/commons/pagination.jsp" />
+			</definition>
+		</put-attribute>
+	</definition>
+	<!-- END - DEFINITION - REPORTISTICA - EXPORT RIFERIMENTI ENTE -->
+</tiles-definitions>

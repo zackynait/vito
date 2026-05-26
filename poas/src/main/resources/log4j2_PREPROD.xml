@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Configuration>
+	<Appenders>
+		<RollingFile 
+			name="FILE" 
+			fileName="./logs/localhost_poas_web.log" filePattern="./logs/localhost_poas_web_%d{yyyy-MM-dd}.log" 
+			createOnDemand="true" append="true">
+			
+			<PatternLayout>
+				<Pattern>%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %logger{36} - %msg%n</Pattern>
+			</PatternLayout>
+			
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1" modulate="true" />
+			</Policies>
+			
+			<DefaultRolloverStrategy />
+		</RollingFile>
+	</Appenders>
+	
+	<Loggers>
+		<Logger name="org.springframework.jdbc.core" level="warn" additivity="false">
+			<AppenderRef ref="FILE" />
+		</Logger>
+		<Logger name="org.apache.struts2" level="warn" additivity="false">
+			<AppenderRef ref="FILE" />
+		</Logger>
+		<Logger name="org.apache.struts2.util" level="error" additivity="false">
+			<AppenderRef ref="FILE" />
+		</Logger>
+		<Logger name="org.hibernate" level="warn" additivity="false">
+			<AppenderRef ref="FILE" />
+		</Logger>
+		<Logger name="org.hibernate.SQL" level="debug" additivity="false">
+			<AppenderRef ref="FILE" />
+		</Logger>
+		<Logger name="org.hibernate.type.descriptor.sql" level="debug" additivity="false">
+			<AppenderRef ref="FILE" />
+		</Logger>
+		
+		<Root level="info">
+			<AppenderRef ref="FILE" />
+		</Root>
+	</Loggers>
+</Configuration>

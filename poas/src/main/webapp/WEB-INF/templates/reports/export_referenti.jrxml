@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final utlizzo versione della libreria JasperReports6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="export_referenti" pageWidth="1191" pageHeight="842" orientation="Landscape" columnWidth="1191" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="0eea9227-cb27-48f6-a09b-043aac22d6b4">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="647"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="353"/>
+	<property name="net.sf.jasperreports.export.character.encoding" value="ISO-8859-1"/>
+	<property name="net.sf.jasperreports.export.xls.one.page.per.sheet" value="true"/>
+	<property name="net.sf.jasperreports.page.break.no.pagination" value="apply"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.rows" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.sheet.names.1" value="Contatti POAS"/>
+	<property name="net.sf.jasperreports.export.xls.sheet.names.2" value="Contatti Monitoraggio Copertura"/>
+	<subDataset name="Dataset_Contatti_PianoOrganizzativo" whenResourceMissingType="Empty" uuid="572ca038-9275-48bd-b181-9856cbfd806a">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="PARAM_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_COGNOME_FILTER" class="java.lang.String"/>
+		<parameter name="PARAM_NOME_FILTER" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	TIPO_ENTE.TIPOLOGIA_ENTE_DESC, 
+	E.ENTE_COD, 
+	E.ENTE_DESC, 
+	C.CONT_NOME, 
+	C.CONT_COGNOME, 
+	C.CONT_TELEFONO, 
+	C.CONT_EMAIL
+FROM PS_CONTATTO_T C
+	INNER JOIN PS_ENTE_T E ON C.CONT_ENTE_KEY=E.ENTE_KEY
+	INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO_ENTE ON E.ENTE_TIPOLOGIA_ENTE_KEY=TIPO_ENTE.TIPOLOGIA_ENTE_KEY
+WHERE 
+	C.CONT_TIPO_CONTATTO_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='TIPO_CONTATTO_POAS')
+	AND E.ENTE_FLAG_REALE='Y' AND E.ENTE_FLAG_LOMBARDO='Y'
+	$P!{PARAM_ENTE_KEY}
+	$P!{PARAM_COGNOME_FILTER}
+	$P!{PARAM_NOME_FILTER}
+ORDER BY E.ENTE_COD ASC, C.CONT_COGNOME ASC]]>
+		</queryString>
+		<field name="TIPOLOGIA_ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_DESC"/>
+		</field>
+		<field name="ENTE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_COD"/>
+		</field>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="CONT_NOME" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="CONT_NOME"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONT_NOME"/>
+		</field>
+		<field name="CONT_COGNOME" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="CONT_COGNOME"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONT_COGNOME"/>
+		</field>
+		<field name="CONT_TELEFONO" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="CONT_TELEFONO"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONT_TELEFONO"/>
+		</field>
+		<field name="CONT_EMAIL" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="CONT_EMAIL"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONT_EMAIL"/>
+		</field>
+	</subDataset>
+	<subDataset name="Dataset_Contatti_Coperture" whenResourceMissingType="Empty" uuid="b5652949-404d-4036-950d-4b036173a3e0">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="POAS_APP"/>
+		<parameter name="PARAM_ENTE_KEY" class="java.lang.String"/>
+		<parameter name="PARAM_COGNOME_FILTER" class="java.lang.String"/>
+		<parameter name="PARAM_NOME_FILTER" class="java.lang.String"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+	TIPO_ENTE.TIPOLOGIA_ENTE_DESC, 
+	E.ENTE_COD, 
+	E.ENTE_DESC, 
+	C.CONT_NOME, 
+	C.CONT_COGNOME, 
+	C.CONT_TELEFONO, 
+	C.CONT_EMAIL
+FROM PS_CONTATTO_T C
+	INNER JOIN PS_ENTE_T E ON C.CONT_ENTE_KEY=E.ENTE_KEY
+	INNER JOIN PS_TIPOLOGIA_ENTE_T TIPO_ENTE ON E.ENTE_TIPOLOGIA_ENTE_KEY=TIPO_ENTE.TIPOLOGIA_ENTE_KEY
+WHERE 
+	C.CONT_TIPO_CONTATTO_KEY=(SELECT CONFIG_REFERENCE_COD FROM PS_CONFIG_T WHERE CONFIG_COD='TIPO_CONTATTO_MON_COPERTURA')
+	AND E.ENTE_FLAG_REALE='Y' AND E.ENTE_FLAG_LOMBARDO='Y'
+	$P!{PARAM_ENTE_KEY}
+	$P!{PARAM_COGNOME_FILTER}
+	$P!{PARAM_NOME_FILTER}	
+ORDER BY E.ENTE_COD ASC, C.CONT_COGNOME ASC]]>
+		</queryString>
+		<field name="TIPOLOGIA_ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="TIPOLOGIA_ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="TIPOLOGIA_ENTE_DESC"/>
+		</field>
+		<field name="ENTE_COD" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_COD"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_COD"/>
+		</field>
+		<field name="ENTE_DESC" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ENTE_DESC"/>
+			<property name="com.jaspersoft.studio.field.label" value="ENTE_DESC"/>
+		</field>
+		<field name="CONT_NOME" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="CONT_NOME"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONT_NOME"/>
+		</field>
+		<field name="CONT_COGNOME" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="CONT_COGNOME"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONT_COGNOME"/>
+		</field>
+		<field name="CONT_TELEFONO" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="CONT_TELEFONO"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONT_TELEFONO"/>
+		</field>
+		<field name="CONT_EMAIL" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="CONT_EMAIL"/>
+			<property name="com.jaspersoft.studio.field.label" value="CONT_EMAIL"/>
+		</field>
+	</subDataset>
+	<parameter name="PARAM_DATA_ELABORAZIONE" class="java.lang.String"/>
+	<parameter name="PARAM_ENTE_KEY" class="java.lang.String"/>
+	<parameter name="PARAM_COGNOME_FILTER" class="java.lang.String"/>
+	<parameter name="PARAM_NOME_FILTER" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT 1 AS FLAG_EXIST FROM DUAL]]>
+	</queryString>
+	<field name="FLAG_EXIST" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="FLAG_EXIST"/>
+		<property name="com.jaspersoft.studio.field.label" value="FLAG_EXIST"/>
+	</field>
+	<group name="Gruppo1" isResetPageNumber="true" keepTogether="true">
+		<groupHeader>
+			<band height="56">
+				<break>
+					<reportElement x="0" y="55" width="1180" height="1" uuid="bd58c4e7-632d-4b70-9cb0-e905e26e00f2"/>
+				</break>
+				<componentElement>
+					<reportElement x="0" y="0" width="1191" height="52" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="68e98bbf-75b4-4b49-9221-2cca67ff97bb">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="AllSectionsNoDetail">
+						<datasetRun subDataset="Dataset_Contatti_PianoOrganizzativo" uuid="d36fa5ab-a35f-4855-b426-76c021446d3e">
+							<datasetParameter name="PARAM_ENTE_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_ENTE_KEY} == null || $P{PARAM_ENTE_KEY}.equals("") ? "AND 1=1" : "AND E.ENTE_KEY='" + $P{PARAM_ENTE_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_COGNOME_FILTER">
+								<datasetParameterExpression><![CDATA[$P{PARAM_COGNOME_FILTER} == null || $P{PARAM_COGNOME_FILTER}.equals("") ? "AND 1=1" : "AND UPPER(C.CONT_COGNOME) LIKE UPPER('" + $P{PARAM_COGNOME_FILTER} + "%')"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_NOME_FILTER">
+								<datasetParameterExpression><![CDATA[$P{PARAM_NOME_FILTER} == null || $P{PARAM_NOME_FILTER}.equals("") ? "AND 1=1" : "AND UPPER(C.CONT_NOME) LIKE UPPER('" + $P{PARAM_NOME_FILTER} + "%')"]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="50" uuid="9b94f05f-0a11-4d2f-a1d2-6a3124f01524">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="1d1fb720-11d0-4643-b753-ad88143be90e"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipologia Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" evaluationTime="Master" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="55713e73-895e-4d91-b4f4-5d8d87bfd59f"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TIPOLOGIA_ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="50" uuid="727c5b75-beb6-408e-81ac-75eec82423a7">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="80f40b68-b1b7-4fb0-ab1b-7701f666a64c"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="79383d80-c84d-4c9f-b4ae-9f81f4210c9f"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="320" uuid="cf896ca6-bd79-458d-9050-92ad5bfd42da">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="320" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="95a362ae-bcc6-46e0-8931-7fa03d542c0b"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="320" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="30a93f7c-4fab-4f5f-a175-5ece4530e4c8"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="170" uuid="1bebab1d-ba64-4098-b917-048db2547028">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="170" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="b7242762-9058-4de8-8cb8-db7e2f167282"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Cognome"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="170" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="fe539b45-a4fd-452f-90f2-2fc5dc55c926"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{CONT_COGNOME}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="130" uuid="3776fc4d-0081-4020-9212-fb7f616c9f71">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="130" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="ecfe001f-1607-420f-adc4-d835dd7ac088"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Nome"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="130" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3b6c1e25-0682-4536-9284-f03aaa3bb395"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{CONT_NOME}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="180" uuid="11aa6a06-6cd2-4e0b-9318-fb66b0ebd083">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="180" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="3d494370-022c-4a41-bbf0-aec9f1b91da8"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Telefono"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="180" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="a3b71106-7471-478f-b05a-51e9f22111ac"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{CONT_TELEFONO}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="210" uuid="72b48fff-1f94-487c-8969-404ba3318618">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="210" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="731aa439-5b67-48ef-a389-fd6d3409581b"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Email"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<box>
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="210" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3da40f3c-8603-4d29-ab96-290a6f7f0a7b"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{CONT_EMAIL}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Gruppo2" isResetPageNumber="true" keepTogether="true">
+		<groupHeader>
+			<band height="56">
+				<break>
+					<reportElement x="0" y="55" width="1178" height="1" uuid="d5f47b9e-762e-4363-ac37-5cf86bfd4243"/>
+				</break>
+				<componentElement>
+					<reportElement x="0" y="0" width="1191" height="52" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="2519fb8a-2530-49a8-bee1-c5bb411ea2fd">
+						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+						<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="AllSectionsNoDetail">
+						<datasetRun subDataset="Dataset_Contatti_Coperture" uuid="e5294e70-f34f-4ac1-a423-6f7f5434126d">
+							<datasetParameter name="PARAM_ENTE_KEY">
+								<datasetParameterExpression><![CDATA[$P{PARAM_ENTE_KEY} == null || $P{PARAM_ENTE_KEY}.equals("") ? "AND 1=1" : "AND E.ENTE_KEY='" + $P{PARAM_ENTE_KEY} + "'"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_COGNOME_FILTER">
+								<datasetParameterExpression><![CDATA[$P{PARAM_COGNOME_FILTER} == null || $P{PARAM_COGNOME_FILTER}.equals("") ? "AND 1=1" : "AND UPPER(C.CONT_COGNOME) LIKE UPPER('" + $P{PARAM_COGNOME_FILTER} + "%')"]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="PARAM_NOME_FILTER">
+								<datasetParameterExpression><![CDATA[$P{PARAM_NOME_FILTER} == null || $P{PARAM_NOME_FILTER}.equals("") ? "AND 1=1" : "AND UPPER(C.CONT_NOME) LIKE UPPER('" + $P{PARAM_NOME_FILTER} + "%')"]]></datasetParameterExpression>
+							</datasetParameter>
+							<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+						</datasetRun>
+						<jr:column width="50" uuid="d4bf462e-3949-4a4a-ae56-638ab77cb99f">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna1"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="e934153b-e225-46d6-99a5-0d29a4225640"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Tipologia Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField textAdjust="ScaleFont" evaluationTime="Master" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="cfd06827-4a48-44ec-9c0b-264211bcbb8a"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{TIPOLOGIA_ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="50" uuid="3c9cf868-9a72-4d8a-9800-4e853b4a7f19">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna2"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="50" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="76194cbb-e0ed-4af1-a076-69a99bf9de06"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Codice Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="50" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0cd15716-1bd6-4d10-9e97-96caa20d8f42"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_COD}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="320" uuid="083a2550-a4d1-4d52-9a07-0973e3ab52e6">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna3"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="320" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="e4033f57-97a1-4ddc-baae-c00d2066707b"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Descrizione Ente"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="320" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="64983902-06a4-4eb4-942b-6758862f1c87"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{ENTE_DESC}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="170" uuid="0147c227-ce84-4d45-b57a-29755cc61cdc">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna4"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="170" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="d4ce7b17-fdef-42d6-bc84-b133eaebf604"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Cognome"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="170" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="d486b157-c422-4539-9b71-70788fd9c59c"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{CONT_COGNOME}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="130" uuid="2ac4f7f1-e9ab-4610-b709-ae1514e5ae70">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna5"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="130" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="da22255e-18b2-44dc-b418-8f5eda5195d1"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Nome"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="130" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="05e6cd04-6af9-48b2-a18c-aa1efcfc25db"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{CONT_NOME}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="180" uuid="c74728e3-f081-4051-b433-d9354d5aad17">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna6"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="180" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="46480805-704a-485f-88a5-6c5fb6c36987"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Telefono"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="180" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="94087009-2688-4656-b801-a6b95103b08e"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{CONT_TELEFONO}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="210" uuid="31f344ef-aadd-493b-bc14-e144ed3dcaa9">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Colonna7"/>
+							<jr:tableHeader height="30" rowSpan="1">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement mode="Opaque" x="0" y="0" width="210" height="30" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" backcolor="#20A842" uuid="2e0aa2ee-5b46-4672-913d-e5786e2d5d8d"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle">
+										<font fontName="Arial" size="8" isBold="true"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Email"]]></textFieldExpression>
+								</textField>
+							</jr:tableHeader>
+							<jr:detailCell height="20">
+								<textField textAdjust="ScaleFont" isBlankWhenNull="true">
+									<reportElement x="0" y="0" width="210" height="20" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="8e0bb1be-9f39-4824-98a7-289c843409eb"/>
+									<textElement textAlignment="Left" verticalAlignment="Middle">
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{CONT_EMAIL}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:table>
+				</componentElement>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="30" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="0" y="0" width="1191" height="30" uuid="d9a6aadd-2a3f-4c0b-b424-e4e7e038d02e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Estrazione del " + $P{PARAM_DATA_ELABORAZIONE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

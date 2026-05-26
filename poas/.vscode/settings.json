@@ -1,0 +1,31 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.format.settings.url": ".vscode/java-formatter.xml",
+    "maven.terminal.favorites": [
+        {
+            "command": "clean package -U -Plocal",
+            "debug": false
+        },
+        {
+            "command": "clean package -U -Ppreprod",
+            "debug": false
+        },
+        {
+            "command": "clean package -U -Pprod",
+            "debug": false
+        }
+    ],
+    "java.jdt.ls.java.home": "C:\\Program Files\\Java\\jdk1.8.0_351",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-1.8",
+            "path": "C:\\Program Files\\Java\\jdk1.8.0_351",
+            "default": true
+        }
+    ],
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "C:\\Program Files\\Java\\jdk1.8.0_351",
+        "PATH": "C:\\Program Files\\Java\\jdk1.8.0_351\\bin;${env:PATH}"
+    },
+    "java.configuration.updateBuildConfiguration": "automatic"
+}
